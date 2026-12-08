@@ -133,49 +133,69 @@
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- ==========================================================================
-         PANTALLA 1: REGISTRO POR NOMBRE COMPLETO Y DESBLOQUEO PROGRESIVO (0 A 5)
+         PANTALLA 1: LISTA DE ESTUDIANTES REGISTRADOS + NUEVO INGRESO + NIVELES 0 A 5
          ========================================================================== -->
-    <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-hidden">
+    <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-y-auto">
         <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
 
-        <div class="max-w-2xl w-full bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border-4 border-amber-400 text-center relative z-10">
+        <div class="max-w-2xl w-full bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border-4 border-amber-400 text-center relative z-10 my-6">
             <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
 
             <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
-                🚀 Odisea Matemática • Niveles 0 a 5 (Desbloqueo Progresivo)
+                🚀 Odisea Matemática • Niveles 0 a 5
             </span>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
                 Las Misiones del Aventurero
             </h1>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Escribe tu <strong>nombre completo</strong>. Al iniciar por primera vez comenzarás en el <strong>Nivel 0</strong> e irás desbloqueando los siguientes niveles uno por uno:
+                Elige tu usuario de la lista o escribe tu <strong>nombre completo</strong> si entras por primera vez:
             </p>
 
-            <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
-                <input
-                    id="student-name-input"
-                    type="text"
-                    maxlength="48"
-                    placeholder="Ej: Sofía Valentina Gómez..."
-                    autocomplete="off"
-                    class="flex-1 text-center sm:text-left text-lg sm:text-xl font-bold text-indigo-950 bg-amber-50/90 border-4 border-amber-400 focus:border-indigo-500 focus:bg-white rounded-2xl py-3 px-4 outline-none shadow-inner transition-all placeholder:text-slate-400 placeholder:font-normal placeholder:text-base"
-                />
-                <button onclick="identifyStudentProfile()" class="btn-3d btn-emerald py-3 px-6 rounded-2xl text-lg font-extrabold flex items-center justify-center gap-2">
-                    <span>Entrar</span>
-                    <span>➔</span>
-                </button>
+            <!-- LISTA AUTOMÁTICA DE TODOS LOS ESTUDIANTES GUARDADOS -->
+            <div id="registered-students-section" class="hidden mt-4 bg-slate-50 border-2 border-indigo-200 rounded-2xl p-3.5 text-left">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-900">
+                        👥 Estudiantes Registrados (Toca tu nombre para continuar)
+                    </span>
+                    <span id="registered-count-badge" class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
+                        0
+                    </span>
+                </div>
+                <div id="registered-students-list" class="max-h-48 overflow-y-auto space-y-2 pr-1"></div>
+            </div>
+
+            <!-- CAMPO PARA NUEVO ESTUDIANTE O BÚSQUEDA -->
+            <div class="mt-4 text-left">
+                <label for="student-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
+                    ✨ Registrar nuevo estudiante (o escribir nombre):
+                </label>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <input
+                        id="student-name-input"
+                        type="text"
+                        maxlength="48"
+                        placeholder="Ej: Sofía Valentina Gómez..."
+                        autocomplete="off"
+                        class="flex-1 text-center sm:text-left text-lg sm:text-xl font-bold text-indigo-950 bg-amber-50/90 border-4 border-amber-400 focus:border-indigo-500 focus:bg-white rounded-2xl py-3 px-4 outline-none shadow-inner transition-all placeholder:text-slate-400 placeholder:font-normal placeholder:text-base"
+                    />
+                    <button onclick="identifyStudentProfile()" class="btn-3d btn-emerald py-3 px-6 rounded-2xl text-lg font-extrabold flex items-center justify-center gap-2">
+                        <span>Entrar</span>
+                        <span>➔</span>
+                    </button>
+                </div>
             </div>
             <p id="name-error-msg" class="hidden text-rose-600 font-bold text-sm mt-2">
-                👆 ¡Por favor escribe tu nombre completo para continuar!
+                👆 ¡Por favor selecciona un estudiante de la lista o escribe un nombre completo!
             </p>
 
-            <!-- PANEL DE NIVELES 0 A 5 CON BLOQUEO PROGRESIVO -->
+            <!-- PANEL DEL ESTUDIANTE SELECCIONADO CON NIVELES 0 A 5 -->
             <div id="student-hub-panel" class="hidden mt-6 pt-5 border-t-2 border-slate-200 text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-2xl p-3 mb-4">
                     <div>
-                        <span class="text-xs font-bold uppercase text-indigo-600 block">Aventurero identificado</span>
+                        <span class="text-xs font-bold uppercase text-indigo-600 block">Aventurero activo</span>
                         <span id="hub-student-fullname" class="text-base sm:text-lg font-extrabold text-slate-900"></span>
+                        <span id="hub-student-summary-line" class="text-xs font-semibold text-indigo-800 block mt-0.5"></span>
                     </div>
                     <button onclick="openFinalReportScreen()" class="btn-3d btn-purple text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl">
                         📋 Ver Informe General
@@ -479,7 +499,7 @@
         }
 
         /* ==========================================================================
-           PERSISTENCIA POR NOMBRE COMPLETO Y DESBLOQUEO SECUENCIAL (0 -> 1 -> ... -> 5)
+           PERSISTENCIA POR NOMBRE COMPLETO Y LISTA DE TODOS LOS ESTUDIANTES
            ========================================================================== */
         const STORAGE_KEY = 'odisea_levels_0_5_progressive_v1';
 
@@ -520,13 +540,86 @@
             return !!(prevProg && prevProg.completed);
         }
 
+        function getHighestUnlockedLevel(progressObj) {
+            let maxLvl = 0;
+            for (let i = 1; i <= 5; i++) {
+                if (progressObj && progressObj[i - 1] && progressObj[i - 1].completed) {
+                    maxLvl = i;
+                } else {
+                    break;
+                }
+            }
+            return maxLvl;
+        }
+
+        function renderRegisteredStudentsList() {
+            const all = loadAllProfiles();
+            const profiles = Object.values(all).sort((a, b) => {
+                const tA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+                const tB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+                return tB - tA;
+            });
+
+            const section = document.getElementById('registered-students-section');
+            const listEl = document.getElementById('registered-students-list');
+            const countBadge = document.getElementById('registered-count-badge');
+
+            if (profiles.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            countBadge.textContent = `${profiles.length} ${profiles.length === 1 ? 'estudiante' : 'estudiantes'}`;
+            listEl.innerHTML = '';
+
+            profiles.forEach((prof) => {
+                const prog = prof.levelProgress || {};
+                const completedCount = Object.values(prog).filter(p => p && p.completed).length;
+                const totalCorrect = Object.values(prog).reduce((acc, p) => acc + (p && p.correct ? p.correct : 0), 0);
+                const maxUnlocked = getHighestUnlockedLevel(prog);
+                const isSelected = state.studentName && normKey(state.studentName) === normKey(prof.fullName);
+
+                const itemBtn = document.createElement('button');
+                itemBtn.type = 'button';
+                itemBtn.className = `w-full p-3 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 ${
+                    isSelected
+                        ? 'bg-indigo-100 border-indigo-500 shadow-xs'
+                        : 'bg-white hover:bg-indigo-50 border-slate-200'
+                }`;
+
+                itemBtn.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-sm sm:text-base text-slate-900 truncate">
+                            🧑‍🚀 ${prof.fullName}
+                        </div>
+                        <div class="text-xs font-semibold text-slate-600 mt-0.5">
+                            Completados: <strong class="text-emerald-700">${completedCount}/6 niveles</strong> • Aciertos: <strong class="text-indigo-700">${totalCorrect}</strong> • Desbloqueado hasta: <strong>Nivel ${maxUnlocked}</strong>
+                        </div>
+                    </div>
+                    <span class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
+                        Elegir ➔
+                    </span>
+                `;
+
+                itemBtn.onclick = () => selectStudentFromList(prof.fullName);
+                listEl.appendChild(itemBtn);
+            });
+        }
+
+        function selectStudentFromList(fullName) {
+            document.getElementById('student-name-input').value = fullName;
+            document.getElementById('name-error-msg').classList.add('hidden');
+            identifyStudentProfile();
+        }
+
         /* ==========================================================================
            ESTADO GLOBAL
            ========================================================================== */
         const state = {
             studentName: '',
             levelsData: [],
-            levelProgress: {}, // { 0: { completed: true, correct: 8, missed: 2 }, ... }
+            levelProgress: {},
             currentLevel: 0,
             currentExerciseIdx: 0,
             attemptsLeft: 2,
@@ -675,8 +768,11 @@
             const saved = getProfile(name);
             state.levelProgress = saved?.levelProgress || {};
 
-            if (!saved) saveProfile(name, { levelProgress: {} });
+            if (!saved) {
+                saveProfile(name, { levelProgress: {} });
+            }
 
+            renderRegisteredStudentsList();
             renderLevelsHub();
             playTone('ok');
         }
@@ -685,6 +781,13 @@
             document.getElementById('student-hub-panel').classList.remove('hidden');
             document.getElementById('hub-student-fullname').textContent = state.studentName;
             document.getElementById('hub-lock-notice').classList.add('hidden');
+
+            const completedCount = Object.values(state.levelProgress).filter(p => p && p.completed).length;
+            const totalCorrect = Object.values(state.levelProgress).reduce((acc, p) => acc + (p && p.correct ? p.correct : 0), 0);
+            const maxUnlocked = getHighestUnlockedLevel(state.levelProgress);
+
+            document.getElementById('hub-student-summary-line').textContent =
+                `Completados: ${completedCount}/6 niveles • Aciertos totales: ${totalCorrect} • Siguiente disponible: Nivel ${maxUnlocked}`;
 
             const grid = document.getElementById('levels-0-to-5-grid');
             grid.innerHTML = '';
@@ -743,6 +846,7 @@
             document.getElementById('screen-report').classList.add('hidden');
             document.getElementById('screen-report').classList.remove('flex');
             document.getElementById('screen-welcome').classList.remove('hidden');
+            renderRegisteredStudentsList();
             renderLevelsHub();
         }
 
@@ -1054,6 +1158,8 @@
             document.getElementById('welcome-leo-svg').innerHTML = leo;
             document.getElementById('level-leo-svg').innerHTML = leo;
             document.getElementById('report-leo-svg').innerHTML = leo;
+
+            renderRegisteredStudentsList();
 
             const input = document.getElementById('student-name-input');
             input.addEventListener('keydown', (e) => {
