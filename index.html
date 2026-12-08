@@ -1,0 +1,2661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Las Misiones del Aventurero: Odisea Matemática</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-focus: #F4F6FB;
+            --text-dark: #1E293B;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--bg-focus);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-3d {
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
+            cursor: pointer;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(5px) scale(0.97);
+            box-shadow: 0 0px 0 0 transparent !important;
+        }
+        .btn-emerald {
+            background: linear-gradient(180deg, #34D399 0%, #10B981 100%);
+            box-shadow: 0 6px 0 0 #047857;
+            color: white;
+        }
+        .btn-blue {
+            background: linear-gradient(180deg, #60A5FA 0%, #3B82F6 100%);
+            box-shadow: 0 6px 0 0 #1D4ED8;
+            color: white;
+        }
+        .btn-amber {
+            background: linear-gradient(180deg, #FBBF24 0%, #F59E0B 100%);
+            box-shadow: 0 6px 0 0 #B45309;
+            color: #0F172A;
+        }
+        .btn-purple {
+            background: linear-gradient(180deg, #A78BFA 0%, #8B5CF6 100%);
+            box-shadow: 0 6px 0 0 #5B21B6;
+            color: white;
+        }
+        .btn-rose {
+            background: linear-gradient(180deg, #FB7185 0%, #F43F5E 100%);
+            box-shadow: 0 6px 0 0 #BE123C;
+            color: white;
+        }
+        .btn-locked {
+            background: #94A3B8;
+            box-shadow: 0 6px 0 0 #475569;
+            color: #F8FAFC;
+            cursor: not-allowed;
+        }
+
+        .comic-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 3px solid #6366F1;
+            border-radius: 1.5rem;
+            box-shadow: 0 6px 0 0 #C7D2FE;
+        }
+
+        @keyframes floatIdle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-7px) rotate(2deg); }
+        }
+        .leo-float {
+            animation: floatIdle 2.8s ease-in-out infinite;
+        }
+
+        .ten-rod {
+            display: inline-flex;
+            flex-direction: column;
+            border: 2px solid #0284C7;
+            background-color: #38BDF8;
+            border-radius: 5px;
+            padding: 2px;
+            gap: 1.5px;
+            margin: 2px;
+            box-shadow: 0 3px 0 #0369A1;
+        }
+        .ten-rod-unit {
+            width: 13px;
+            height: 4px;
+            background-color: #E0F2FE;
+            border-radius: 1px;
+        }
+        .unit-cube {
+            display: inline-block;
+            width: 17px;
+            height: 17px;
+            background-color: #FACC15;
+            border: 2px solid #CA8A04;
+            border-radius: 4px;
+            margin: 2px;
+            box-shadow: 0 3px 0 #A16207;
+        }
+        .crossed-out {
+            position: relative;
+            opacity: 0.3;
+            filter: grayscale(60%);
+        }
+        .crossed-out::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -15%;
+            width: 130%;
+            height: 4px;
+            background-color: #EF4444;
+            transform: rotate(-35deg);
+            border-radius: 4px;
+        }
+
+        #game-canvas {
+            position: absolute;
+            inset: 0;
+            touch-action: none;
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="selection:bg-amber-200">
+
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- ==========================================================================
+         PANTALLA 1: REGISTRO POR NOMBRE COMPLETO Y HUB DE ACCESO
+         ========================================================================== -->
+    <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
+
+        <div class="max-w-lg w-full bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border-4 border-amber-400 text-center relative z-10">
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
+
+            <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
+                🚀 Odisea Matemática • Pre-Test + 14 Niveles
+            </span>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
+                Las Misiones del Aventurero
+            </h1>
+            <p class="text-slate-600 font-medium text-base sm:text-lg mt-1">
+                Escribe tu <strong>nombre completo</strong> para identificarte y guardar tu progreso:
+            </p>
+
+            <div class="mt-5">
+                <label for="student-name-input" class="block text-sm font-bold text-indigo-900 uppercase tracking-wider mb-2">
+                    ✨ Nombre Completo del Estudiante ✨
+                </label>
+                <input
+                    id="student-name-input"
+                    type="text"
+                    maxlength="48"
+                    placeholder="Ej: Sofía Valentina Gómez..."
+                    autocomplete="off"
+                    class="w-full text-center text-xl sm:text-2xl font-bold text-indigo-950 bg-amber-50/90 border-4 border-amber-400 focus:border-indigo-500 focus:bg-white rounded-2xl py-3.5 px-4 outline-none shadow-inner transition-all placeholder:text-slate-400 placeholder:font-normal placeholder:text-base"
+                />
+                <p id="name-error-msg" class="hidden text-rose-600 font-bold text-sm mt-2">
+                    👆 ¡Por favor escribe tu nombre completo para continuar!
+                </p>
+            </div>
+
+            <button onclick="identifyStudentProfile()" class="btn-3d btn-emerald w-full py-4 rounded-2xl text-xl font-extrabold mt-5 flex items-center justify-center gap-2">
+                <span>Continuar</span>
+                <span>➔</span>
+            </button>
+
+            <!-- PANEL DE DOS BOTONES DESPUÉS DE IDENTIFICARSE -->
+            <div id="student-hub-panel" class="hidden mt-6 pt-5 border-t-2 border-slate-200 text-left">
+                <div class="flex items-center justify-between bg-indigo-50 border border-indigo-200 rounded-2xl p-3 mb-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-indigo-600 block">Estudiante identificado</span>
+                        <span id="hub-student-fullname" class="text-base sm:text-lg font-extrabold text-slate-900"></span>
+                    </div>
+                    <span id="hub-status-badge" class="text-xs font-bold px-3 py-1 rounded-full"></span>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3">
+                    <button id="btn-hub-m0" onclick="enterMissionZeroFromHub()" class="btn-3d btn-blue w-full p-4 rounded-2xl flex items-center justify-between text-left">
+                        <div>
+                            <div id="hub-m0-subtitle" class="text-xs uppercase tracking-wider text-sky-100 font-bold">Diagnóstico Inicial (10 Puntos)</div>
+                            <div class="text-lg sm:text-xl font-extrabold">🧭 Misión Cero: Pre-Test</div>
+                        </div>
+                        <span id="hub-m0-icon" class="text-2xl">📝</span>
+                    </button>
+
+                    <button id="btn-hub-levels" onclick="enterMainLevelsFromHub()" class="btn-3d btn-locked w-full p-4 rounded-2xl flex items-center justify-between text-left">
+                        <div>
+                            <div id="hub-levels-subtitle" class="text-xs uppercase tracking-wider font-bold">Completa primero la Misión Cero</div>
+                            <div class="text-lg sm:text-xl font-extrabold">🎮 Los 14 Niveles de Aventura</div>
+                        </div>
+                        <span id="hub-levels-icon" class="text-2xl">🔒</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PANTALLA 2: MISIÓN CERO (PRE-TEST DIAGNÓSTICO DE 10 EJERCICIOS = 10 PUNTOS)
+         ========================================================================== -->
+    <section id="screen-mission-zero" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-sky-950 via-indigo-950 to-slate-900 text-white">
+        <div class="max-w-2xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-cyan-400 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="bg-cyan-100 text-cyan-900 border border-cyan-300 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase">
+                    🧭 Misión Cero • Pre-Test (1 pt c/u)
+                </span>
+                <div class="flex items-center gap-2">
+                    <span id="m0-attempts-badge" class="bg-amber-100 text-amber-900 border border-amber-300 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                        Intentos: 2 / 2
+                    </span>
+                    <span id="m0-progress-badge" class="bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm px-3 py-1 rounded-full">
+                        Ejercicio 1 de 10
+                    </span>
+                </div>
+            </div>
+
+            <div class="comic-bubble p-4 sm:p-5 flex items-center gap-3.5 mb-5">
+                <div id="m0-leo-svg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex-shrink-0 leo-float"></div>
+                <div class="flex-1">
+                    <p id="m0-question-text" class="text-lg sm:text-2xl font-medium text-slate-800 leading-snug"></p>
+                    <p class="text-xs sm:text-sm font-normal text-indigo-700 mt-1">
+                        Tienes 2 intentos. Cada ejercicio correcto vale 1 punto.
+                    </p>
+                </div>
+            </div>
+
+            <div id="m0-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <div id="m0-hint-box" class="hidden mt-4 bg-amber-50 border-3 border-amber-400 rounded-2xl p-4 text-slate-900">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-base mb-1">
+                    <span>💡</span>
+                    <span>Pista (Te queda 1 intento):</span>
+                </div>
+                <p id="m0-hint-text" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-2">
+                <button onclick="speakMissionZeroQuestion()" class="btn-3d btn-blue px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                    <span>🔊</span> <span>Escuchar ejercicio</span>
+                </button>
+                <span id="m0-live-score" class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    Puntos: 0 / 10
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PANTALLA 2.5: INFORME DE CALIFICACIÓN DE MISIÓN CERO (PRE-TEST)
+         ========================================================================== -->
+    <section id="screen-m0-report" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white overflow-y-auto">
+        <div class="max-w-3xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-cyan-400 shadow-2xl my-6">
+            <div class="text-center">
+                <span class="bg-cyan-100 text-cyan-900 border border-cyan-300 font-bold text-xs sm:text-sm px-4 py-1 rounded-full uppercase">
+                    📊 Informe de Calificación • Misión Cero (Pre-Test)
+                </span>
+                <h2 id="m0-report-student" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"></h2>
+                <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
+                    Resultados del diagnóstico inicial de suma y resta (1 punto por ejercicio):
+                </p>
+
+                <div class="grid grid-cols-3 gap-3 my-5">
+                    <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3">
+                        <div class="text-xs font-bold text-indigo-700 uppercase">Calificación</div>
+                        <div id="m0-report-grade" class="text-2xl sm:text-4xl font-extrabold text-indigo-900 mt-1">0 / 10</div>
+                    </div>
+                    <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+                        <div class="text-xs font-bold text-emerald-700 uppercase">Aciertos</div>
+                        <div id="m0-report-correct" class="text-2xl sm:text-4xl font-extrabold text-emerald-800 mt-1">0</div>
+                    </div>
+                    <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3">
+                        <div class="text-xs font-bold text-rose-700 uppercase">Errores / No superados</div>
+                        <div id="m0-report-wrong" class="text-2xl sm:text-4xl font-extrabold text-rose-800 mt-1">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-4 max-h-72 overflow-y-auto space-y-2.5 text-left" id="m0-report-details"></div>
+
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button onclick="proceedFromM0ReportToLevels()" class="btn-3d btn-emerald w-full py-4 rounded-2xl text-lg sm:text-xl font-extrabold flex items-center justify-center gap-2">
+                    <span>🔓 ¡Ir a los 14 Niveles Desbloqueados!</span>
+                    <span>🚀</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PANTALLA 3: JUEGO PRINCIPAL (14 NIVELES CON 2 ERRORES MÁXIMOS Y PISTAS)
+         ========================================================================== -->
+    <section id="screen-game" class="hidden flex-1 flex-col max-w-5xl w-full mx-auto px-2.5 sm:px-5 py-2 justify-between gap-2">
+
+        <header class="bg-white rounded-3xl p-2.5 sm:p-3.5 shadow-sm border-2 border-slate-200 flex flex-col gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <button onclick="openLevelMapModal()" class="btn-3d btn-purple px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>🗺️</span>
+                        <span>14 Niveles</span>
+                    </button>
+                    <div class="bg-indigo-50 border-2 border-indigo-200 text-indigo-950 px-3 py-1 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
+                        <span>🧑‍🚀</span>
+                        <span id="hud-student-name">Estudiante</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
+                    <div id="level-attempts-badge" class="bg-rose-50 border-2 border-rose-200 text-rose-800 px-3 py-1 rounded-2xl font-bold text-xs sm:text-sm">
+                        Intentos: 2 / 2
+                    </div>
+
+                    <div id="star-badge" class="bg-amber-100 border-2 border-amber-300 text-amber-900 px-3 py-1 rounded-2xl font-extrabold text-sm sm:text-base flex items-center gap-1">
+                        <span>⭐</span>
+                        <span id="hud-stars">0</span>
+                    </div>
+
+                    <button onclick="speakCurrentProblem()" title="Escuchar el problema" class="btn-3d btn-blue px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                        <span>🔊</span>
+                        <span class="hidden sm:inline">Escuchar</span>
+                    </button>
+
+                    <button onclick="toggleMute()" id="mute-btn" title="Silenciar o activar audio" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base border-2 border-slate-200">
+                        🔔
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <div class="flex-1 bg-slate-100 h-3.5 rounded-full overflow-hidden border border-slate-200 p-0.5">
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-400 via-teal-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 7%;"></div>
+                </div>
+                <span id="progress-text" class="text-xs font-extrabold text-slate-600 whitespace-nowrap">
+                    Misión 1 / 14
+                </span>
+            </div>
+        </header>
+
+        <div class="comic-bubble p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-3 bg-white">
+            <div onclick="pokeLeo()" class="flex-shrink-0 flex items-center gap-2 sm:flex-col cursor-pointer group">
+                <div id="game-leo-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex items-center justify-center shadow-md leo-float"></div>
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded-full">
+                    Leo Cósmico
+                </span>
+            </div>
+
+            <div class="flex-1 text-center sm:text-left min-w-0">
+                <div class="flex flex-wrap items-center justify-center sm:justify-between gap-1.5 mb-1">
+                    <span id="level-badge-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-xl">
+                        🕹️ Nivel
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="openVisualHint(false)" class="btn-3d btn-amber text-xs font-extrabold px-3 py-1 rounded-xl flex items-center gap-1">
+                            <span>💡</span> <span>¡Pista Visual!</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="problem-bubble-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug"></div>
+
+                <div id="leo-mini-feedback" class="text-xs sm:text-sm font-semibold text-indigo-700 mt-1">
+                    ✨ Resuelve el reto. Si cometes 2 errores seguidos pasarás al siguiente nivel.
+                </div>
+            </div>
+        </div>
+
+        <div id="visual-hint-panel" class="hidden bg-sky-50 border-3 border-sky-400 rounded-3xl p-3 sm:p-4 shadow-md transition-all">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">💡</span>
+                    <span id="hint-header-title" class="font-extrabold text-sky-950 text-sm sm:text-base">
+                        Pista de apoyo (sin revelar el resultado):
+                    </span>
+                </div>
+                <button onclick="closeVisualHint()" class="bg-sky-200 hover:bg-sky-300 text-sky-950 px-3 py-0.5 rounded-xl font-bold text-xs sm:text-sm">
+                    Entendido ✕
+                </button>
+            </div>
+            <p id="hint-text-desc" class="text-slate-800 font-semibold text-xs sm:text-base mb-2"></p>
+            <div id="hint-blocks-container" class="bg-white rounded-2xl p-2.5 border-2 border-sky-200 flex flex-wrap items-center justify-center gap-3"></div>
+        </div>
+
+        <main class="flex-1 flex flex-col bg-slate-900 rounded-3xl border-4 border-indigo-500 shadow-xl overflow-hidden relative min-h-[320px] sm:min-h-[370px]">
+            <div class="bg-slate-950/90 border-b border-indigo-500/40 px-3.5 py-1.5 flex items-center justify-between text-xs sm:text-sm font-bold text-amber-300 z-10">
+                <span id="arcade-instruction-banner">🕹️ ¡A jugar!</span>
+                <span id="arcade-sub-status" class="bg-indigo-600/80 text-white px-2.5 py-0.5 rounded-full text-xs">Misión 1 de 14</span>
+            </div>
+
+            <div class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden" id="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+
+                <!-- MODO DUOLINGO: OPCIONES A, B, C, D -->
+                <div id="duolingo-stage" class="hidden relative w-full h-full p-4 sm:p-6 flex-col items-center justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 z-10">
+                    <div id="duolingo-prompt-card" class="w-full max-w-2xl bg-indigo-900/80 border-2 border-indigo-400/60 rounded-2xl p-3.5 sm:p-4 text-center text-white mb-4">
+                        <div class="text-xs uppercase tracking-wider text-amber-300 font-bold mb-1">Estilo Duolingo • Elige A, B, C o D</div>
+                        <div id="duolingo-expression" class="text-2xl sm:text-3xl font-bold"></div>
+                    </div>
+                    <div id="duolingo-choices-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-2xl w-full"></div>
+                </div>
+
+                <!-- MODO EMPAREJAMIENTO: HILERA IZQUIERDA Y DERECHA -->
+                <div id="matching-stage" class="hidden relative w-full h-full p-3 sm:p-5 flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 z-10">
+                    <div class="text-center text-xs sm:text-sm font-bold text-amber-300 mb-3">
+                        🔗 Toca una PREGUNTA de la izquierda y luego su RESPUESTA en la fila de la derecha
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-6 max-w-2xl w-full items-center">
+                        <div id="matching-left-column" class="flex flex-col gap-2.5"></div>
+                        <div id="matching-right-column" class="flex flex-col gap-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- SUPERPOSICIÓN DE NIVEL SUPERADO -->
+                <div id="level-win-overlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-xs z-20 flex-col items-center justify-center p-4 text-center">
+                    <div id="overlay-card" class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full border-4 border-emerald-400 shadow-2xl">
+                        <div id="overlay-emoji" class="text-4xl sm:text-5xl mb-1">🎉⭐🎉</div>
+                        <h3 id="overlay-win-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                            ¡Nivel Superado!
+                        </h3>
+                        <p id="overlay-win-desc" class="text-slate-600 font-semibold text-sm sm:text-base mt-1"></p>
+                        <button onclick="goToNextLevel()" class="btn-3d btn-emerald w-full py-3.5 rounded-2xl text-lg sm:text-xl font-extrabold mt-4 flex items-center justify-center gap-2">
+                            <span id="overlay-next-btn-text">Siguiente Misión</span>
+                            <span>➔</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="touch-controls-bar" class="bg-slate-950 border-t border-indigo-500/40 px-3 py-2 flex items-center justify-center gap-2 z-10"></div>
+        </main>
+    </section>
+
+    <!-- ==========================================================================
+         PANTALLA 4: INFORME INFORMATIVO DE LOS 14 NIVELES (DESCARGABLE EN PNG)
+         ========================================================================== -->
+    <section id="screen-victory" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-950 text-white relative overflow-y-auto">
+        <div class="max-w-3xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-amber-400 shadow-2xl text-center my-6 relative z-10">
+
+            <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-14 mb-2 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="victory-leo-svg"></div>
+
+            <span class="bg-indigo-100 text-indigo-800 border border-indigo-300 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full uppercase tracking-wider">
+                📋 Informe Informativo • 14 Niveles Completados
+            </span>
+
+            <h1 id="victory-main-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
+                Informe de Recorrido de Aventura
+            </h1>
+            <p id="victory-sub-message" class="text-slate-600 font-semibold text-sm sm:text-base mt-1"></p>
+
+            <div class="grid grid-cols-3 gap-2.5 sm:gap-4 my-5">
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+                    <div class="text-2xl">⭐</div>
+                    <div id="final-stars-val" class="text-xl sm:text-3xl font-extrabold text-amber-800 mt-0.5">0</div>
+                    <div class="text-xs font-bold text-amber-700 uppercase">Estrellas Ganadas</div>
+                </div>
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+                    <div class="text-2xl">✅</div>
+                    <div id="final-passed-val" class="text-xl sm:text-3xl font-extrabold text-emerald-800 mt-0.5">0 / 14</div>
+                    <div class="text-xs font-bold text-emerald-700 uppercase">Niveles Superados</div>
+                </div>
+                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3">
+                    <div class="text-2xl">⚠️</div>
+                    <div id="final-failed-val" class="text-xl sm:text-3xl font-extrabold text-rose-800 mt-0.5">0</div>
+                    <div class="text-xs font-bold text-rose-700 uppercase">No Superados</div>
+                </div>
+            </div>
+
+            <div class="text-left mb-4">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                    Detalle informativo por nivel (Aciertos, Errores y Niveles no superados):
+                </h3>
+                <div id="levels-report-details" class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-3.5 max-h-64 overflow-y-auto space-y-2"></div>
+            </div>
+
+            <div class="my-4 bg-slate-100 p-2 rounded-2xl border-2 border-slate-300">
+                <canvas id="diploma-canvas" width="800" height="460" class="w-full h-auto rounded-xl shadow-sm"></canvas>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
+                <button onclick="downloadDiplomaPNG()" class="btn-3d btn-emerald w-full sm:flex-1 py-4 px-5 rounded-2xl text-base sm:text-lg font-extrabold flex items-center justify-center gap-2">
+                    <span>📥</span>
+                    <span>Descargar Informe Visual (PNG)</span>
+                </button>
+                <button onclick="returnToStudentHub()" class="btn-3d btn-blue w-full sm:w-auto py-4 px-6 rounded-2xl text-base sm:text-lg font-extrabold flex items-center justify-center gap-2">
+                    <span>🏠</span>
+                    <span>Volver al Inicio</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL DE MAPA DE NIVELES -->
+    <div id="map-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-4 border-indigo-400 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
+                    <span>🗺️</span> <span>Mapa de los 14 Niveles</span>
+                </h2>
+                <button onclick="closeLevelMapModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 w-9 h-9 rounded-xl font-bold text-lg">✕</button>
+            </div>
+            <div id="map-levels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+    </div>
+
+    <script>
+        function getLeoSVG() {
+            return `
+            <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
+                <circle cx="60" cy="68" r="42" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="3" />
+                <g class="leo-ears">
+                    <ellipse cx="42" cy="24" rx="10" ry="24" transform="rotate(-12 42 24)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+                    <ellipse cx="42" cy="25" rx="5" ry="16" transform="rotate(-12 42 25)" fill="#F472B6"/>
+                    <ellipse cx="78" cy="24" rx="10" ry="24" transform="rotate(12 78 24)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+                    <ellipse cx="78" cy="25" rx="5" ry="16" transform="rotate(12 78 25)" fill="#F472B6"/>
+                </g>
+                <line x1="60" y1="26" x2="60" y2="10" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="60" cy="8" r="6" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
+                <path d="M30 98 C30 82, 90 82, 90 98 Z" fill="#F59E0B" stroke="#D97706" stroke-width="3"/>
+                <circle cx="60" cy="92" r="7" fill="#38BDF8" stroke="#FFF" stroke-width="2"/>
+                <circle cx="60" cy="64" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
+                <ellipse cx="41" cy="68" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
+                <ellipse cx="79" cy="68" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
+                <circle cx="48" cy="58" r="5.5" fill="#0F172A"/>
+                <circle cx="46.5" cy="56" r="2" fill="#FFFFFF"/>
+                <circle cx="72" cy="58" r="5.5" fill="#0F172A"/>
+                <circle cx="70.5" cy="56" r="2" fill="#FFFFFF"/>
+                <polygon points="56,65 64,65 60,70" fill="#F43F5E"/>
+                <path d="M52 72 Q60 79 68 72" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                <rect x="57.5" y="74.5" width="5" height="4.5" rx="1.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+                <path d="M32 45 Q45 32 68 34" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
+            </svg>`;
+        }
+
+        /* ==========================================================================
+           MISIÓN CERO: PRE-TEST DIAGNÓSTICO DE 10 EJERCICIOS = 10 PUNTOS
+           ========================================================================== */
+        const MISSION_ZERO_PRETEST = [
+            {
+                title: 'Ejercicio 1 (Suma básica)',
+                prompt: (name) => `${name}, calcula la siguiente suma: 14 + 5 = ?`,
+                speech: () => `Ejercicio 1: calcula la suma 14 más 5.`,
+                options: ['18', '19', '20', '21'],
+                ans: '19',
+                hint: 'Empieza en 14 y cuenta 5 unidades hacia adelante.'
+            },
+            {
+                title: 'Ejercicio 2 (Resta básica)',
+                prompt: (name) => `${name}, calcula la siguiente resta: 18 − 6 = ?`,
+                speech: () => `Ejercicio 2: calcula la resta 18 menos 6.`,
+                options: ['11', '12', '13', '14'],
+                ans: '12',
+                hint: 'A las 8 unidades del 18 quítale 6 unidades, manteniendo la decena.'
+            },
+            {
+                title: 'Ejercicio 3 (Problema de ganar)',
+                prompt: (name) => `${name}, tenías 15 monedas y ganaste 9 monedas más. ¿Cuántas monedas tienes ahora?`,
+                speech: () => `Tenías 15 monedas y ganaste 9 monedas más. ¿Cuántas monedas tienes ahora?`,
+                options: ['22', '23', '24', '25'],
+                ans: '24',
+                hint: 'Como ganaste monedas, debes juntar 15 y 9. Prueba sumar primero 15 + 5 y luego agregar 4.'
+            },
+            {
+                title: 'Ejercicio 4 (Problema de gastar)',
+                prompt: (name) => `${name}, tenías 25 puntos y gastaste 8 puntos en una herramienta. ¿Cuántos puntos te quedan?`,
+                speech: () => `Tenías 25 puntos y gastaste 8 puntos. ¿Cuántos puntos te quedan?`,
+                options: ['16', '17', '18', '19'],
+                ans: '17',
+                hint: 'Gastar significa quitar. Resta primero 5 a 25 para llegar a 20 y luego quita 3 más.'
+            },
+            {
+                title: 'Ejercicio 5 (Suma de dos cifras)',
+                prompt: (name) => `${name}, resuelve: 23 + 16 = ?`,
+                speech: () => `Resuelve la suma 23 más 16.`,
+                options: ['38', '39', '40', '49'],
+                ans: '39',
+                hint: 'Suma primero las decenas (20 + 10) y luego suma las unidades (3 + 6).'
+            },
+            {
+                title: 'Ejercicio 6 (Resta de dos cifras)',
+                prompt: (name) => `${name}, resuelve: 47 − 15 = ?`,
+                speech: () => `Resuelve la resta 47 menos 15.`,
+                options: ['31', '32', '33', '42'],
+                ans: '32',
+                hint: 'Resta las decenas (40 menos 10) y luego resta las unidades (7 menos 5).'
+            },
+            {
+                title: 'Ejercicio 7 (Problema de colección)',
+                prompt: (name) => `${name}, en una caja había 28 estrellas y agregaron 14 estrellas más. ¿Cuántas hay en total?`,
+                speech: () => `En una caja había 28 estrellas y agregaron 14 más. ¿Cuántas hay en total?`,
+                options: ['32', '41', '42', '44'],
+                ans: '42',
+                hint: 'Al sumar las unidades 8 + 4 se forma una nueva decena que se suma a 20 + 10.'
+            },
+            {
+                title: 'Ejercicio 8 (Problema de diferencia)',
+                prompt: (name) => `${name}, un cohete necesita 50 litros de energía y ya tiene 24 litros. ¿Cuántos litros le faltan?`,
+                speech: () => `Un cohete necesita 50 litros y ya tiene 24 litros. ¿Cuántos litros le faltan?`,
+                options: ['24', '26', '34', '36'],
+                ans: '26',
+                hint: 'Para saber cuánto falta de 24 a 50, puedes restar 50 menos 20 y luego quitar 4.'
+            },
+            {
+                title: 'Ejercicio 9 (Suma llevando)',
+                prompt: (name) => `${name}, calcula: 37 + 26 = ?`,
+                speech: () => `Calcula 37 más 26.`,
+                options: ['53', '62', '63', '64'],
+                ans: '63',
+                hint: 'Suma 30 + 20 por un lado y 7 + 6 por otro; luego junta ambos resultados.'
+            },
+            {
+                title: 'Ejercicio 10 (Resta prestando)',
+                prompt: (name) => `${name}, calcula: 62 − 18 = ?`,
+                speech: () => `Calcula 62 menos 18.`,
+                options: ['44', '46', '54', '56'],
+                ans: '44',
+                hint: 'A 62 quítale primero 10 y al resultado quítale 8.'
+            }
+        ];
+
+        /* ==========================================================================
+           CATÁLOGO DE LOS 14 NIVELES DE AVENTURA
+           ========================================================================== */
+        const ALL_LEVELS_CATALOG = [
+            {
+                id: 1,
+                type: 'pacman',
+                title: 'Pac-Mate en el Laberinto',
+                banner: '🕹️ Mueve a Pac-Leo por el laberinto y cómete al fantasma con el resultado correcto',
+                getProblemHTML: (name) => `¡Hola <strong class="text-indigo-600">${name}</strong>! En el laberinto Pac-Leo recolectó <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">24 semillas</strong> y luego encontró <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 semillas más</strong>. ¿Cuántas semillas tiene en total?`,
+                getSpeech: () => `En el laberinto, Pac-Leo recolectó 24 semillas y luego encontró 15 semillas más. ¿Cuántas semillas tiene en total?`,
+                num1: 24, num2: 15, op: '+', ans: 39,
+                options: [39, 29, 49],
+                itemEmoji: '🌱',
+                hintText: () => `Junta las decenas (20 + 10) por un lado y las unidades (4 + 5) por otro.`
+            },
+            {
+                id: 2,
+                type: 'bubbles',
+                title: 'Burbujas Cósmicas Rebotando',
+                banner: '🫧 ¡Toca o haz clic sobre el círculo que rebota con la respuesta correcta!',
+                getProblemHTML: (name) => `¡Mira <strong class="text-indigo-600">${name}</strong>! Flotan <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">32 burbujas azules</strong> y <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">16 burbujas rosas</strong>. ¿Cuántas burbujas flotan en total?`,
+                getSpeech: () => `Flotan 32 burbujas azules y 16 burbujas rosas. ¿Cuántas burbujas flotan en total?`,
+                num1: 32, num2: 16, op: '+', ans: 48,
+                options: [48, 38, 46, 52, 28],
+                itemEmoji: '🫧',
+                hintText: () => `Suma primero las barras de decena (30 + 10) y luego añade los cubos sueltos (2 + 6).`
+            },
+            {
+                id: 3,
+                type: 'whack',
+                title: 'Topos Galácticos en la Luna',
+                banner: '🔨 ¡Toca al marcianito que asoma del cráter con el cartel correcto!',
+                getProblemHTML: (name) => `¡Atención <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">48 rocas lunares</strong> y se llevaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">15 rocas</strong>. ¿Cuántas rocas quedan?`,
+                getSpeech: () => `Había 48 rocas lunares y se llevaron 15 rocas. ¿Cuántas rocas quedan?`,
+                num1: 48, num2: 15, op: '-', ans: 33,
+                options: [33, 43, 23, 35],
+                itemEmoji: '🪨',
+                hintText: () => `A 48 quítale primero 1 decena (10) y después quítale 5 unidades.`
+            },
+            {
+                id: 4,
+                type: 'meteor',
+                title: 'Lluvia de Meteoritos Dorados',
+                banner: '🛸 Mueve la nave de Leo para atrapar el meteorito con el resultado correcto',
+                getProblemHTML: (name) => `¡Piloto <strong class="text-indigo-600">${name}</strong>! Tenías <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">56 cristales</strong> y usaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">24 cristales</strong>. ¿Cuántos cristales quedan?`,
+                getSpeech: () => `Tenías 56 cristales y usaste 24 cristales. ¿Cuántos cristales quedan?`,
+                num1: 56, num2: 24, op: '-', ans: 32,
+                options: [32, 42, 22, 36],
+                itemEmoji: '💎',
+                hintText: () => `Resta las decenas (50 menos 20) y aparte resta las unidades (6 menos 4).`
+            },
+            {
+                id: 5,
+                type: 'detective',
+                title: 'Detective Láser (Dato Intruso)',
+                banner: '🕵️ Fase 1: Dispara al DATO INTRUSO. Fase 2: Dispara al resultado correcto.',
+                getProblemHTML: (name) => `¡Ojo de detective, <strong class="text-indigo-600">${name}</strong>! Hay <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">25 baterías verdes</strong>, <span id="intruder-span" class="bg-amber-200 text-amber-950 px-2 rounded-lg font-extrabold">🐱 4 gatos durmiendo</span> y <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">13 baterías más</strong>. ¿Cuántas baterías hay?`,
+                getSpeech: () => `Hay 25 baterías verdes, 4 gatos durmiendo y 13 baterías más. ¿Cuántas baterías hay?`,
+                num1: 25, num2: 13, op: '+', ans: 38,
+                intruderLabel: '🐱 4 gatos',
+                options: [38, 28, 42],
+                itemEmoji: '🔋',
+                hintText: () => `Ignora los 4 gatos porque no son baterías y suma solamente 25 + 13.`
+            },
+            {
+                id: 6,
+                type: 'river',
+                title: 'Salto en el Río (2 Pasos)',
+                banner: '🐸 ¡Toca el nenúfar del Paso 1 y luego el del Paso 2 para cruzar el río!',
+                getProblemHTML: (name) => `<span class="text-purple-700 font-extrabold">[Paso 1 de 2]</span> <strong class="text-indigo-600">${name}</strong>, tenías <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">20 monedas</strong> y ganaste <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 más</strong>. ¿Cuántas tienes?`,
+                getProblemStep2HTML: (name) => `<span class="text-emerald-700 font-extrabold">[Paso 2 de 2]</span> ¡Genial <strong class="text-indigo-600">${name}</strong>! Tienes <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">35 monedas</strong> y gastas <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">12 monedas</strong>. ¿Cuántas quedan?`,
+                getSpeech: () => `Paso 1: tenías 20 monedas y ganaste 15 monedas más. ¿Cuántas tienes ahora?`,
+                getSpeechStep2: () => `Paso 2: tienes 35 monedas y gastas 12 monedas. ¿Cuántas monedas quedan?`,
+                num1: 20, num2: 15, op: '+', ans: 35,
+                step1Options: [35, 25, 45],
+                step2: { num1: 35, num2: 12, op: '-', ans: 23, options: [23, 33, 27] },
+                itemEmoji: '🪙',
+                hintText: () => `En el Paso 1 junta 20 y 15. En el Paso 2 quita 12 al resultado anterior.`
+            },
+            {
+                id: 7,
+                type: 'claw',
+                title: 'La Grúa Espacial Arcade',
+                banner: '🏗️ Mueve la garra y presiona "¡BAJAR GARRA!" sobre la esfera correcta',
+                getProblemHTML: (name) => `¡Turno de la grúa, <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">34 peluches</strong> y pusieron <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">22 peluches más</strong>. ¿Cuántos hay ahora?`,
+                getSpeech: () => `Había 34 peluches y pusieron 22 peluches más. ¿Cuántos peluches hay ahora?`,
+                num1: 34, num2: 22, op: '+', ans: 56,
+                options: [46, 56, 66, 52],
+                itemEmoji: '🧸',
+                hintText: () => `Suma primero las decenas (30 + 20) y luego añade las unidades (4 + 2).`
+            },
+            {
+                id: 8,
+                type: 'kart',
+                title: 'Carrera Turbo de Karts',
+                banner: '🏎️ ¡Cambia de carril para cruzar el portal con la respuesta correcta!',
+                getProblemHTML: (name) => `¡Acelera <strong class="text-indigo-600">${name}</strong>! La pista mide <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">67 km</strong> y ya avanzaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">25 km</strong>. ¿Cuántos kilómetros faltan?`,
+                getSpeech: () => `La pista mide 67 kilómetros y ya avanzaste 25 kilómetros. ¿Cuántos kilómetros faltan?`,
+                num1: 67, num2: 25, op: '-', ans: 42,
+                options: [32, 42, 52],
+                itemEmoji: '🏁',
+                hintText: () => `Resta 2 decenas a 60 y resta 5 unidades a 7.`
+            },
+            {
+                id: 9,
+                type: 'balloons',
+                title: 'Globos Aerostáticos del Cielo',
+                banner: '🎈 ¡Toca el globo aerostático que sube con la respuesta correcta!',
+                getProblemHTML: (name) => `¡Mira el cielo, <strong class="text-indigo-600">${name}</strong>! Subieron <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">31 globos dorados</strong> y luego <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">18 globos más</strong>. ¿Cuántos globos vuelan?`,
+                getSpeech: () => `Subieron 31 globos dorados y luego 18 globos más. ¿Cuántos globos vuelan en total?`,
+                num1: 31, num2: 18, op: '+', ans: 49,
+                options: [49, 39, 59, 47],
+                itemEmoji: '🎈',
+                hintText: () => `Agrupa 30 + 10 por un lado y suma 1 + 8 en las unidades.`
+            },
+            {
+                id: 10,
+                type: 'pinball',
+                title: 'Pinball del Guardián Cósmico',
+                banner: '⚡ ¡Apunta y lanza la esfera hacia el cristal con el resultado correcto!',
+                getProblemHTML: (name) => `¡Gran reto, <strong class="text-indigo-600">${name}</strong>! El Guardián tiene <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">45 estrellas</strong> y tú sumas <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">23 estrellas más</strong>. ¿Cuántas estrellas son?`,
+                getSpeech: () => `Hay 45 estrellas y se suman 23 estrellas más. ¿Cuántas estrellas son en total?`,
+                num1: 45, num2: 23, op: '+', ans: 68,
+                options: [58, 68, 78],
+                itemEmoji: '🌟',
+                hintText: () => `Suma 40 + 20 en las decenas y luego 5 + 3 en las unidades.`
+            },
+            {
+                id: 11,
+                type: 'duolingo',
+                title: 'Reto Duolingo: Suma Estelar (A, B, C, D)',
+                banner: '🅰️🅱️🅾️🅳️ Elige la opción correcta A, B, C o D estilo Duolingo',
+                expression: '29 + 14 = ?',
+                getProblemHTML: (name) => `¡Modo Duolingo, <strong class="text-indigo-600">${name}</strong>! Se reunieron <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">29 cometas</strong> y luego <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">14 cometas más</strong>. ¿Cuál opción (A, B, C o D) es correcta?`,
+                getSpeech: () => `Se reunieron 29 cometas y luego 14 cometas más. ¿Cuál opción es correcta, A, B, C o D?`,
+                num1: 29, num2: 14, op: '+', ans: 43,
+                choices: [
+                    { letter: 'A', value: 33 },
+                    { letter: 'B', value: 43 },
+                    { letter: 'C', value: 53 },
+                    { letter: 'D', value: 41 }
+                ],
+                itemEmoji: '☄️',
+                hintText: () => `Suma primero 29 + 10 y al resultado añádele las 4 unidades restantes.`
+            },
+            {
+                id: 12,
+                type: 'matching',
+                title: 'Conecta Filas: Preguntas y Respuestas',
+                banner: '🔗 Toca una pregunta en la hilera izquierda y su respuesta en la hilera derecha',
+                getProblemHTML: (name) => `¡A conectar, <strong class="text-indigo-600">${name}</strong>! Relaciona cada pregunta de la <strong>hilera izquierda</strong> con su resultado en la <strong>hilera derecha</strong>.`,
+                getSpeech: () => `Relaciona cada pregunta de la hilera izquierda con su respuesta en la hilera derecha.`,
+                num1: 15, num2: 10, op: '+', ans: 25,
+                pairs: [
+                    { id: 'p1', question: '15 + 10', answer: '25' },
+                    { id: 'p2', question: '30 − 12', answer: '18' },
+                    { id: 'p3', question: '22 + 14', answer: '36' }
+                ],
+                itemEmoji: '🧩',
+                hintText: () => `Resuelve decenas y unidades por separado en cada fila antes de unirlas.`
+            },
+            {
+                id: 13,
+                type: 'duolingo',
+                title: 'Reto Duolingo: Resta Galáctica (A, B, C, D)',
+                banner: '🅰️🅱️🅾️🅳️ Selecciona la letra A, B, C o D con el resultado exacto',
+                expression: '74 − 28 = ?',
+                getProblemHTML: (name) => `¡Desafío Duolingo, <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-sky-100 text-sky-900 px-2 rounded-lg">74 cápsulas</strong> y se enviaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">28 cápsulas</strong>. Elige A, B, C o D.`,
+                getSpeech: () => `Había 74 cápsulas y se enviaron 28 cápsulas. ¿Cuál opción es correcta, A, B, C o D?`,
+                num1: 74, num2: 28, op: '-', ans: 46,
+                choices: [
+                    { letter: 'A', value: 54 },
+                    { letter: 'B', value: 44 },
+                    { letter: 'C', value: 46 },
+                    { letter: 'D', value: 56 }
+                ],
+                itemEmoji: '🛸',
+                hintText: () => `Quita primero 20 a 74 y luego resta 8 unidades más.`
+            },
+            {
+                id: 14,
+                type: 'matching',
+                title: 'Gran Final de Conexión: Hileras Cósmicas',
+                banner: '⚡ Relaciona las 3 preguntas de la izquierda con las 3 respuestas de la derecha',
+                getProblemHTML: (name) => `¡Último reto de conexión, <strong class="text-indigo-600">${name}</strong>! Une cada cálculo de la <strong>fila izquierda</strong> con su resultado en la <strong>fila derecha</strong>.`,
+                getSpeech: () => `Une cada cálculo de la fila izquierda con su respuesta en la fila derecha.`,
+                num1: 40, num2: 16, op: '+', ans: 56,
+                pairs: [
+                    { id: 'q1', question: '40 + 16', answer: '56' },
+                    { id: 'q2', question: '55 − 20', answer: '35' },
+                    { id: 'q3', question: '19 + 21', answer: '40' }
+                ],
+                itemEmoji: '👑',
+                hintText: () => `Calcula cada operación de la izquierda usando decenas y unidades para encontrar su pareja.`
+            }
+        ];
+
+        /* ==========================================================================
+           PERSISTENCIA POR NOMBRE COMPLETO EN LOCALSTORAGE
+           ========================================================================== */
+        const STORAGE_KEY = 'odisea_matematica_profiles_v2';
+
+        function normalizeStudentKey(fullName) {
+            return fullName.trim().toLowerCase().replace(/\s+/g, ' ');
+        }
+
+        function loadSavedProfiles() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveStudentProfile(fullName, profileData) {
+            try {
+                const all = loadSavedProfiles();
+                const key = normalizeStudentKey(fullName);
+                all[key] = {
+                    ...(all[key] || {}),
+                    fullName: fullName.trim(),
+                    ...profileData,
+                    updatedAt: new Date().toISOString()
+                };
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+            } catch (e) {}
+        }
+
+        function getStudentProfile(fullName) {
+            const all = loadSavedProfiles();
+            return all[normalizeStudentKey(fullName)] || null;
+        }
+
+        /* ==========================================================================
+           ESTADO GLOBAL DEL JUEGO
+           ========================================================================== */
+        const state = {
+            studentName: '',
+            m0UnlockedLevels: false,
+            m0Index: 0,
+            m0Score: 0,
+            m0AttemptsLeft: 2,
+            m0LockedCurrent: false,
+            m0ReportLog: [],
+            levelIndex: 0,
+            levelErrorsCurrent: 0,
+            stars: 0,
+            soundEnabled: true,
+            completedLevels: {},
+            levelsReportLog: [],
+            preferredVoice: null,
+            levelTransitionLock: false,
+            matchSelectedLeft: null,
+            matchSolvedIds: []
+        };
+
+        /* ==========================================================================
+           MOTOR DE VOZ EN ESPAÑOL
+           ========================================================================== */
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function selectFriendlySpanishVoice() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices || voices.length === 0) return;
+            const esVoices = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+            if (esVoices.length === 0) return;
+            const preferredNames = ['Google español', 'Paulina', 'Sabina', 'Helena', 'Mónica', 'Dalia', 'Elvira'];
+            for (const pref of preferredNames) {
+                const match = esVoices.find(v => v.name.toLowerCase().includes(pref.toLowerCase()));
+                if (match) { state.preferredVoice = match; return; }
+            }
+            state.preferredVoice = esVoices[0];
+        }
+
+        if ('speechSynthesis' in window) {
+            selectFriendlySpanishVoice();
+            window.speechSynthesis.onvoiceschanged = selectFriendlySpanishVoice;
+        }
+
+        function speakFriendlyText(text) {
+            if (!state.soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                if (!state.preferredVoice) selectFriendlySpanishVoice();
+                const utter = new SpeechSynthesisUtterance(text);
+                if (state.preferredVoice) utter.voice = state.preferredVoice;
+                utter.lang = state.preferredVoice ? state.preferredVoice.lang : 'es-MX';
+                utter.pitch = 1.1;
+                utter.rate = 0.96;
+                window.speechSynthesis.speak(utter);
+            } catch (e) {}
+        }
+
+        function playSound(effect) {
+            if (!state.soundEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                if (effect === 'pop') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(380, now);
+                    osc.frequency.exponentialRampToValueAtTime(880, now + 0.11);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                } else if (effect === 'win') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.setValueAtTime(783.99, now + 0.12);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(330, now);
+                    osc.frequency.setValueAtTime(280, now + 0.12);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                }
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+            } catch (e) {}
+        }
+
+        function toggleMute() {
+            state.soundEnabled = !state.soundEnabled;
+            document.getElementById('mute-btn').textContent = state.soundEnabled ? '🔔' : '🔕';
+            if (!state.soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+        }
+
+        function pokeLeo() {
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+            if (lvl) speakFriendlyText(lvl.hintText());
+        }
+
+        /* ==========================================================================
+           CONFETI
+           ========================================================================== */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function fireConfetti(amount = 50) {
+            const colors = ['#10B981', '#3B82F6', '#F59E0B', '#EC4899', '#8B5CF6'];
+            for (let i = 0; i < amount; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth / 2 + (Math.random() - 0.5) * 240,
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -(Math.random() * 12 + 4),
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    opacity: 1
+                });
+            }
+            if (!confettiAnimId) updateConfetti();
+        }
+
+        function updateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35;
+                p.opacity -= 0.02;
+                confettiCtx.save();
+                confettiCtx.globalAlpha = Math.max(0, p.opacity);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+                confettiCtx.restore();
+            });
+            confettiParticles = confettiParticles.filter(p => p.opacity > 0 && p.y < confettiCanvas.height + 20);
+            if (confettiParticles.length > 0) confettiAnimId = requestAnimationFrame(updateConfetti);
+            else { confettiAnimId = null; confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
+        }
+
+        /* ==========================================================================
+           PANTALLA 1: IDENTIFICACIÓN DEL ESTUDIANTE Y HUB DE DOS BOTONES
+           ========================================================================== */
+        function identifyStudentProfile() {
+            initAudioContext();
+            const input = document.getElementById('student-name-input');
+            const rawName = input.value.trim();
+
+            if (!rawName || rawName.length < 3) {
+                document.getElementById('name-error-msg').classList.remove('hidden');
+                playSound('hint');
+                input.focus();
+                return;
+            }
+
+            state.studentName = rawName;
+            document.getElementById('hud-student-name').textContent = state.studentName;
+
+            const existingProfile = getStudentProfile(state.studentName);
+            state.m0UnlockedLevels = !!(existingProfile && existingProfile.m0Completed);
+            state.m0Score = existingProfile?.lastM0Grade ?? 0;
+            state.m0ReportLog = existingProfile?.m0ReportLog ?? [];
+
+            if (!existingProfile) {
+                saveStudentProfile(state.studentName, { m0Completed: false });
+            }
+
+            renderStudentHub();
+            playSound('pop');
+        }
+
+        function renderStudentHub() {
+            const hub = document.getElementById('student-hub-panel');
+            hub.classList.remove('hidden');
+
+            document.getElementById('hub-student-fullname').textContent = state.studentName;
+
+            const statusBadge = document.getElementById('hub-status-badge');
+            const btnM0 = document.getElementById('btn-hub-m0');
+            const m0Sub = document.getElementById('hub-m0-subtitle');
+            const m0Icon = document.getElementById('hub-m0-icon');
+
+            const btnLevels = document.getElementById('btn-hub-levels');
+            const levelsSub = document.getElementById('hub-levels-subtitle');
+            const levelsIcon = document.getElementById('hub-levels-icon');
+
+            if (state.m0UnlockedLevels) {
+                statusBadge.textContent = `✅ Pre-Test: ${state.m0Score}/10`;
+                statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+
+                btnM0.className = 'btn-3d bg-slate-700 text-white w-full p-4 rounded-2xl flex items-center justify-between text-left';
+                m0Sub.textContent = `Ya presentado (${state.m0Score}/10) • Ver calificación`;
+                m0Icon.textContent = '📊';
+
+                btnLevels.className = 'btn-3d btn-emerald w-full p-4 rounded-2xl flex items-center justify-between text-left';
+                levelsSub.textContent = 'Desbloqueado • Acceso directo disponible';
+                levelsIcon.textContent = '🔓';
+            } else {
+                statusBadge.textContent = '🆕 Nuevo Usuario';
+                statusBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300';
+
+                btnM0.className = 'btn-3d btn-blue w-full p-4 rounded-2xl flex items-center justify-between text-left';
+                m0Sub.textContent = 'Diagnóstico Inicial (10 Puntos)';
+                m0Icon.textContent = '📝';
+
+                btnLevels.className = 'btn-3d btn-locked w-full p-4 rounded-2xl flex items-center justify-between text-left';
+                levelsSub.textContent = 'Bloqueado • Completa primero la Misión Cero';
+                levelsIcon.textContent = '🔒';
+            }
+        }
+
+        function enterMissionZeroFromHub() {
+            playSound('pop');
+            document.getElementById('screen-welcome').classList.add('hidden');
+
+            if (state.m0UnlockedLevels) {
+                showM0ReportScreen();
+                return;
+            }
+
+            const m0Screen = document.getElementById('screen-mission-zero');
+            m0Screen.classList.remove('hidden');
+            m0Screen.classList.add('flex');
+
+            state.m0Index = 0;
+            state.m0Score = 0;
+            state.m0ReportLog = [];
+            renderMissionZeroQuestion();
+        }
+
+        function enterMainLevelsFromHub() {
+            if (!state.m0UnlockedLevels) {
+                playSound('hint');
+                alert('🔒 Primero debes completar la Misión Cero (Pre-Test) para desbloquear los 14 niveles.');
+                return;
+            }
+            playSound('win');
+            document.getElementById('screen-welcome').classList.add('hidden');
+            startMain14Levels();
+        }
+
+        function returnToStudentHub() {
+            if (gameLoopId) {
+                cancelAnimationFrame(gameLoopId);
+                gameLoopId = null;
+            }
+            document.getElementById('screen-victory').classList.add('hidden');
+            document.getElementById('screen-victory').classList.remove('flex');
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('flex');
+            document.getElementById('screen-m0-report').classList.add('hidden');
+            document.getElementById('screen-m0-report').classList.remove('flex');
+
+            document.getElementById('screen-welcome').classList.remove('hidden');
+            renderStudentHub();
+        }
+
+        /* ==========================================================================
+           MISIÓN CERO (PRE-TEST): 10 EJERCICIOS, 1 PUNTO C/U, 2 INTENTOS, PISTAS
+           ========================================================================== */
+        function renderMissionZeroQuestion() {
+            state.m0AttemptsLeft = 2;
+            state.m0LockedCurrent = false;
+
+            const q = MISSION_ZERO_PRETEST[state.m0Index];
+            document.getElementById('m0-progress-badge').textContent = `Ejercicio ${state.m0Index + 1} de ${MISSION_ZERO_PRETEST.length}`;
+            document.getElementById('m0-attempts-badge').textContent = `Intentos: ${state.m0AttemptsLeft} / 2`;
+            document.getElementById('m0-question-text').textContent = q.prompt(state.studentName);
+            document.getElementById('m0-live-score').textContent = `Puntos: ${state.m0Score} / ${MISSION_ZERO_PRETEST.length}`;
+            document.getElementById('m0-hint-box').classList.add('hidden');
+
+            const grid = document.getElementById('m0-options-grid');
+            grid.innerHTML = '';
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.value = String(opt);
+                btn.className = 'btn-3d btn-blue py-4 px-5 rounded-2xl text-2xl font-semibold flex items-center justify-center';
+                btn.textContent = opt;
+                btn.onclick = () => handleMissionZeroChoice(opt, btn);
+                grid.appendChild(btn);
+            });
+
+            speakFriendlyText(q.speech());
+        }
+
+        function speakMissionZeroQuestion() {
+            const q = MISSION_ZERO_PRETEST[state.m0Index];
+            speakFriendlyText(q.speech());
+        }
+
+        function handleMissionZeroChoice(chosen, clickedBtn) {
+            if (state.m0LockedCurrent) return;
+
+            const q = MISSION_ZERO_PRETEST[state.m0Index];
+            const isCorrect = chosen === q.ans;
+
+            if (isCorrect) {
+                state.m0LockedCurrent = true;
+                state.m0Score += 1;
+                playSound('pop');
+                fireConfetti(25);
+
+                clickedBtn.className = 'py-4 px-5 rounded-2xl text-2xl font-semibold bg-emerald-500 text-white border-2 border-emerald-700 flex items-center justify-center';
+                document.querySelectorAll('#m0-options-grid button').forEach(b => b.disabled = true);
+                document.getElementById('m0-live-score').textContent = `Puntos: ${state.m0Score} / ${MISSION_ZERO_PRETEST.length}`;
+
+                state.m0ReportLog.push({
+                    number: state.m0Index + 1,
+                    title: q.title,
+                    status: 'superado',
+                    points: 1,
+                    attemptsUsed: 3 - state.m0AttemptsLeft,
+                    note: `Superado correctamente (+1 punto).`
+                });
+
+                setTimeout(() => goNextMissionZeroQuestion(), 850);
+            } else {
+                state.m0AttemptsLeft -= 1;
+                clickedBtn.disabled = true;
+                clickedBtn.className = 'py-4 px-5 rounded-2xl text-2xl font-semibold bg-rose-500 text-white opacity-60 flex items-center justify-center';
+                playSound('hint');
+
+                if (state.m0AttemptsLeft > 0) {
+                    document.getElementById('m0-attempts-badge').textContent = `Intentos: 1 / 2`;
+                    document.getElementById('m0-hint-text').textContent = q.hint;
+                    document.getElementById('m0-hint-box').classList.remove('hidden');
+                    speakFriendlyText(q.hint);
+                } else {
+                    state.m0LockedCurrent = true;
+                    document.getElementById('m0-attempts-badge').textContent = `Intentos: 0 / 2`;
+                    document.querySelectorAll('#m0-options-grid button').forEach(b => b.disabled = true);
+
+                    state.m0ReportLog.push({
+                        number: state.m0Index + 1,
+                        title: q.title,
+                        status: 'no_superado',
+                        points: 0,
+                        attemptsUsed: 2,
+                        note: `No superado tras 2 intentos consecutivos (0 puntos).`
+                    });
+
+                    setTimeout(() => goNextMissionZeroQuestion(), 900);
+                }
+            }
+        }
+
+        function goNextMissionZeroQuestion() {
+            if (state.m0Index + 1 < MISSION_ZERO_PRETEST.length) {
+                state.m0Index += 1;
+                renderMissionZeroQuestion();
+            } else {
+                finishMissionZeroAndShowGradeReport();
+            }
+        }
+
+        function finishMissionZeroAndShowGradeReport() {
+            state.m0UnlockedLevels = true;
+            saveStudentProfile(state.studentName, {
+                m0Completed: true,
+                lastM0Grade: state.m0Score,
+                m0ReportLog: state.m0ReportLog
+            });
+
+            document.getElementById('screen-mission-zero').classList.add('hidden');
+            document.getElementById('screen-mission-zero').classList.remove('flex');
+
+            showM0ReportScreen();
+            playSound('win');
+            fireConfetti(80);
+        }
+
+        function showM0ReportScreen() {
+            const repScreen = document.getElementById('screen-m0-report');
+            repScreen.classList.remove('hidden');
+            repScreen.classList.add('flex');
+
+            const total = MISSION_ZERO_PRETEST.length;
+            const wrongCount = total - state.m0Score;
+
+            document.getElementById('m0-report-student').textContent = `Estudiante: ${state.studentName}`;
+            document.getElementById('m0-report-grade').textContent = `${state.m0Score} / ${total}`;
+            document.getElementById('m0-report-correct').textContent = `${state.m0Score}`;
+            document.getElementById('m0-report-wrong').textContent = `${wrongCount}`;
+
+            const detailsBox = document.getElementById('m0-report-details');
+            detailsBox.innerHTML = '';
+
+            state.m0ReportLog.forEach(item => {
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-xl border flex items-center justify-between gap-2 ${
+                    item.status === 'superado'
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                        : 'bg-rose-50 border-rose-200 text-rose-950'
+                }`;
+                row.innerHTML = `
+                    <div>
+                        <div class="font-bold text-sm">Ejercicio ${item.number}: ${item.title}</div>
+                        <div class="text-xs font-medium mt-0.5">${item.note}</div>
+                    </div>
+                    <span class="font-extrabold text-sm px-2.5 py-1 rounded-lg ${
+                        item.status === 'superado' ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'
+                    }">
+                        ${item.points} pt
+                    </span>
+                `;
+                detailsBox.appendChild(row);
+            });
+        }
+
+        function proceedFromM0ReportToLevels() {
+            playSound('pop');
+            document.getElementById('screen-m0-report').classList.add('hidden');
+            document.getElementById('screen-m0-report').classList.remove('flex');
+            startMain14Levels();
+        }
+
+        /* ==========================================================================
+           14 NIVELES: SOLO PISTAS (SIN RESPUESTA), 2 FALLOS -> AVANZA AUTOMÁTICAMENTE
+           ========================================================================== */
+        function startMain14Levels() {
+            state.levelIndex = 0;
+            state.stars = 0;
+            state.completedLevels = {};
+            state.levelsReportLog = [];
+
+            document.getElementById('hud-stars').textContent = '0';
+            document.getElementById('hud-student-name').textContent = state.studentName;
+
+            const gameScreen = document.getElementById('screen-game');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex');
+
+            loadLevel(0);
+        }
+
+        function renderBase10Blocks(number, crossedCount = 0) {
+            const tens = Math.floor(number / 10);
+            const units = number % 10;
+            const crossedTens = Math.floor(crossedCount / 10);
+            const crossedUnits = crossedCount % 10;
+
+            let html = '<div class="flex flex-wrap items-end justify-center gap-1.5">';
+            for (let t = 0; t < tens; t++) {
+                const isCrossed = t >= (tens - crossedTens);
+                html += `<div class="ten-rod ${isCrossed ? 'crossed-out' : ''}">`;
+                for (let u = 0; u < 10; u++) html += '<div class="ten-rod-unit"></div>';
+                html += '</div>';
+            }
+            if (units > 0) {
+                html += '<div class="flex flex-wrap max-w-[110px] items-center justify-center p-1">';
+                for (let u = 0; u < units; u++) {
+                    const isCrossed = u >= (units - crossedUnits);
+                    html += `<div class="unit-cube ${isCrossed ? 'crossed-out' : ''}"></div>`;
+                }
+                html += '</div>';
+            }
+            html += '</div>';
+            return html;
+        }
+
+        function openVisualHint(fromError = false) {
+            playSound('hint');
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+            const panel = document.getElementById('visual-hint-panel');
+            const title = document.getElementById('hint-header-title');
+            const desc = document.getElementById('hint-text-desc');
+            const blocksBox = document.getElementById('hint-blocks-container');
+
+            panel.classList.remove('hidden');
+
+            let n1 = lvl.num1, n2 = lvl.num2, op = lvl.op;
+            if (lvl.type === 'river' && mgState.riverStep === 2) {
+                n1 = lvl.step2.num1;
+                n2 = lvl.step2.num2;
+                op = lvl.step2.op;
+            }
+
+            title.textContent = fromError
+                ? '💡 Pista tras el intento (te queda 1 intento más):'
+                : '💡 Pista visual de apoyo (calcula el total):';
+
+            const hintStr = lvl.hintText();
+            desc.textContent = hintStr;
+            if (fromError) speakFriendlyText(hintStr);
+
+            if (op === '+') {
+                blocksBox.innerHTML = `
+                    <div class="flex flex-col items-center bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-slate-700 mb-1">${n1} ${lvl.itemEmoji}</span>
+                        ${renderBase10Blocks(n1, 0)}
+                    </div>
+                    <div class="text-2xl font-extrabold text-emerald-600 bg-emerald-100 w-9 h-9 rounded-full flex items-center justify-center">+</div>
+                    <div class="flex flex-col items-center bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-slate-700 mb-1">${n2} ${lvl.itemEmoji}</span>
+                        ${renderBase10Blocks(n2, 0)}
+                    </div>
+                    <div class="text-base font-extrabold text-indigo-900 bg-indigo-100 px-3 py-1.5 rounded-xl border border-indigo-300">
+                        Cuenta las barras y cubos = ?
+                    </div>
+                `;
+            } else {
+                blocksBox.innerHTML = `
+                    <div class="flex flex-col items-center bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
+                        <span class="text-xs font-bold text-slate-700 mb-1">A ${n1} ${lvl.itemEmoji} le tachamos ${n2}:</span>
+                        ${renderBase10Blocks(n1, n2)}
+                    </div>
+                    <div class="text-base font-extrabold text-indigo-900 bg-indigo-100 px-3 py-1.5 rounded-xl border border-indigo-300">
+                        Cuenta los que quedaron sin tachar = ?
+                    </div>
+                `;
+            }
+        }
+
+        function closeVisualHint() {
+            document.getElementById('visual-hint-panel').classList.add('hidden');
+        }
+
+        /* ==========================================================================
+           CANVAS Y MODOS INTERACTIVOS
+           ========================================================================== */
+        const canvas = document.getElementById('game-canvas');
+        const ctx = canvas.getContext('2d');
+        let gameLoopId = null;
+        let mgState = {};
+
+        function resizeGameCanvas() {
+            const wrapper = document.getElementById('canvas-wrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            canvas.width = Math.max(320, Math.floor(rect.width));
+            canvas.height = Math.max(250, Math.floor(rect.height));
+        }
+        window.addEventListener('resize', resizeGameCanvas);
+
+        function loadLevel(index) {
+            state.levelIndex = index;
+            state.levelErrorsCurrent = 0;
+            state.levelTransitionLock = false;
+            closeVisualHint();
+
+            document.getElementById('level-win-overlay').classList.add('hidden');
+            document.getElementById('level-win-overlay').classList.remove('flex');
+            document.getElementById('level-attempts-badge').textContent = `Intentos: 2 / 2`;
+
+            const lvl = ALL_LEVELS_CATALOG[index];
+            const total = ALL_LEVELS_CATALOG.length;
+
+            document.getElementById('level-badge-title').textContent = `🕹️ Nivel ${index + 1}: ${lvl.title}`;
+            document.getElementById('problem-bubble-text').innerHTML = lvl.getProblemHTML(state.studentName);
+            document.getElementById('arcade-instruction-banner').textContent = lvl.banner;
+            document.getElementById('arcade-sub-status').textContent = `Misión ${index + 1} de ${total}`;
+            document.getElementById('leo-mini-feedback').textContent = `✨ Tienes 2 intentos. Si necesitas ayuda, toca "¡Pista Visual!".`;
+
+            const pct = Math.round((index / total) * 100);
+            document.getElementById('progress-bar-fill').style.width = `${Math.max(7, pct)}%`;
+            document.getElementById('progress-text').textContent = `Misión ${index + 1} / ${total}`;
+
+            const duoStage = document.getElementById('duolingo-stage');
+            const matchStage = document.getElementById('matching-stage');
+
+            duoStage.classList.add('hidden');
+            duoStage.classList.remove('flex');
+            matchStage.classList.add('hidden');
+            matchStage.classList.remove('flex');
+            canvas.classList.remove('hidden');
+
+            resizeGameCanvas();
+
+            if (lvl.type === 'duolingo') {
+                canvas.classList.add('hidden');
+                duoStage.classList.remove('hidden');
+                duoStage.classList.add('flex');
+                setupDuolingoLevel(lvl);
+            } else if (lvl.type === 'matching') {
+                canvas.classList.add('hidden');
+                matchStage.classList.remove('hidden');
+                matchStage.classList.add('flex');
+                setupMatchingLevel(lvl);
+            } else {
+                initMinigameForLevel(lvl);
+                if (!gameLoopId) {
+                    gameLoopId = requestAnimationFrame(masterGameLoop);
+                }
+            }
+
+            buildTouchControlsForLevel(lvl);
+            speakFriendlyText(lvl.getSpeech());
+        }
+
+        function setupDuolingoLevel(lvl) {
+            document.getElementById('duolingo-expression').textContent = lvl.expression;
+            const grid = document.getElementById('duolingo-choices-grid');
+            grid.innerHTML = '';
+
+            lvl.choices.forEach((choice) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `duo-btn-${choice.letter}`;
+                btn.className = 'btn-3d btn-blue p-4 rounded-2xl flex items-center justify-between text-xl sm:text-2xl font-semibold';
+                btn.innerHTML = `
+                    <span class="bg-black/20 px-3 py-1 rounded-xl text-base sm:text-lg">${choice.letter}</span>
+                    <span>${choice.value}</span>
+                `;
+                btn.onclick = () => {
+                    if (state.levelTransitionLock) return;
+                    if (choice.value === lvl.ans) {
+                        playSound('pop');
+                        completeCurrentLevel();
+                    } else {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-45');
+                        registerLevelError(choice.value);
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function setupMatchingLevel(lvl) {
+            state.matchSelectedLeft = null;
+            state.matchSolvedIds = [];
+
+            const leftCol = document.getElementById('matching-left-column');
+            const rightCol = document.getElementById('matching-right-column');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            lvl.pairs.forEach((pair) => {
+                const qBtn = document.createElement('button');
+                qBtn.type = 'button';
+                qBtn.id = `match-q-${pair.id}`;
+                qBtn.className = 'btn-3d btn-blue py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl flex items-center justify-between';
+                qBtn.innerHTML = `<span>${pair.question}</span><span>❓</span>`;
+                qBtn.onclick = () => {
+                    if (state.matchSolvedIds.includes(pair.id) || state.levelTransitionLock) return;
+                    playSound('pop');
+                    state.matchSelectedLeft = pair.id;
+                    document.querySelectorAll('[id^="match-q-"]').forEach(el => el.classList.remove('ring-4', 'ring-amber-300'));
+                    qBtn.classList.add('ring-4', 'ring-amber-300');
+                };
+                leftCol.appendChild(qBtn);
+            });
+
+            const shuffledAnswers = [...lvl.pairs].sort(() => Math.random() - 0.5);
+            shuffledAnswers.forEach((pair) => {
+                const aBtn = document.createElement('button');
+                aBtn.type = 'button';
+                aBtn.id = `match-a-${pair.id}`;
+                aBtn.className = 'btn-3d btn-amber py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl flex items-center justify-between';
+                aBtn.innerHTML = `<span>${pair.answer}</span><span>🎯</span>`;
+                aBtn.onclick = () => {
+                    if (state.matchSolvedIds.includes(pair.id) || state.levelTransitionLock) return;
+                    if (!state.matchSelectedLeft) {
+                        document.getElementById('leo-mini-feedback').textContent = '👆 Primero toca una pregunta en la hilera de la izquierda.';
+                        return;
+                    }
+                    if (state.matchSelectedLeft === pair.id) {
+                        playSound('win');
+                        fireConfetti(20);
+                        state.matchSolvedIds.push(pair.id);
+                        state.matchSelectedLeft = null;
+
+                        const qEl = document.getElementById(`match-q-${pair.id}`);
+                        const aEl = document.getElementById(`match-a-${pair.id}`);
+                        qEl.className = 'py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl bg-emerald-500 text-white flex items-center justify-between opacity-90';
+                        qEl.innerHTML = `<span>${pair.question}</span><span>✅</span>`;
+                        aEl.className = 'py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl bg-emerald-500 text-white flex items-center justify-between opacity-90';
+                        aEl.innerHTML = `<span>${pair.answer}</span><span>✅</span>`;
+
+                        if (state.matchSolvedIds.length === lvl.pairs.length) {
+                            completeCurrentLevel();
+                        }
+                    } else {
+                        registerLevelError(pair.answer);
+                    }
+                };
+                rightCol.appendChild(aBtn);
+            });
+        }
+
+        function speakCurrentProblem() {
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+            if (lvl.type === 'river' && mgState.riverStep === 2) {
+                speakFriendlyText(lvl.getSpeechStep2());
+            } else {
+                speakFriendlyText(lvl.getSpeech());
+            }
+        }
+
+        function registerLevelError(wrongValue) {
+            if (state.levelTransitionLock) return;
+
+            state.levelErrorsCurrent += 1;
+            const remaining = Math.max(0, 2 - state.levelErrorsCurrent);
+            document.getElementById('level-attempts-badge').textContent = `Intentos: ${remaining} / 2`;
+
+            if (state.levelErrorsCurrent === 1) {
+                document.getElementById('leo-mini-feedback').textContent = `💡 El ${wrongValue} no corresponde. Revisa la pista (te queda 1 intento).`;
+                openVisualHint(true);
+            } else {
+                state.levelTransitionLock = true;
+                playSound('hint');
+                closeVisualHint();
+
+                const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+                recordLevelOutcome(lvl, false, state.levelErrorsCurrent);
+
+                document.getElementById('leo-mini-feedback').textContent = `⏭️ Tras 2 errores consecutivos avanzamos automáticamente al siguiente nivel.`;
+
+                setTimeout(() => {
+                    goToNextLevel();
+                }, 1100);
+            }
+        }
+
+        function recordLevelOutcome(lvl, passed, errorsMade) {
+            state.levelsReportLog = state.levelsReportLog.filter(r => r.levelId !== lvl.id);
+            state.levelsReportLog.push({
+                levelId: lvl.id,
+                levelNumber: state.levelIndex + 1,
+                title: lvl.title,
+                passed: passed,
+                errors: errorsMade,
+                starsEarned: passed ? 3 : 0,
+                summary: passed
+                    ? `Superado con ${errorsMade === 0 ? 'acierto directo (0 errores)' : '1 error previo y acierto en el segundo intento'}.`
+                    : `El estudiante no pudo superar este nivel tras cometer 2 errores consecutivos.`
+            });
+        }
+
+        function completeCurrentLevel() {
+            if (state.levelTransitionLock) return;
+            state.levelTransitionLock = true;
+
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+            const total = ALL_LEVELS_CATALOG.length;
+            playSound('win');
+            fireConfetti(70);
+            closeVisualHint();
+
+            if (!state.completedLevels[lvl.id]) {
+                state.completedLevels[lvl.id] = true;
+                state.stars += 3;
+            }
+
+            recordLevelOutcome(lvl, true, state.levelErrorsCurrent);
+
+            document.getElementById('hud-stars').textContent = state.stars;
+            const pct = Math.round(((state.levelIndex + 1) / total) * 100);
+            document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+            const winOverlay = document.getElementById('level-win-overlay');
+            document.getElementById('overlay-win-title').textContent = `¡Nivel ${state.levelIndex + 1} Superado!`;
+            document.getElementById('overlay-win-desc').textContent = `Ganaste +3 estrellas cósmicas.`;
+            document.getElementById('overlay-next-btn-text').textContent =
+                state.levelIndex < total - 1 ? `Ir al Nivel ${state.levelIndex + 2}` : '📋 Ver Informe Final';
+
+            winOverlay.classList.remove('hidden');
+            winOverlay.classList.add('flex');
+        }
+
+        function goToNextLevel() {
+            if (state.levelIndex + 1 < ALL_LEVELS_CATALOG.length) {
+                loadLevel(state.levelIndex + 1);
+            } else {
+                showFinalLevelsReportScreen();
+            }
+        }
+
+        /* ==========================================================================
+           MINIJUEGOS EN CANVAS (NIVELES 1 AL 10)
+           ========================================================================== */
+        function initMinigameForLevel(lvl) {
+            const w = canvas.width;
+            const h = canvas.height;
+            mgState = { type: lvl.type, time: 0 };
+
+            if (lvl.type === 'pacman') {
+                mgState.pac = { x: w * 0.14, y: h * 0.5, vx: 0, vy: 0, speed: 3.6, radius: 20, dirAngle: 0 };
+                mgState.dots = [];
+                for (let gx = 0.25; gx <= 0.75; gx += 0.1) {
+                    for (let gy = 0.22; gy <= 0.78; gy += 0.28) {
+                        mgState.dots.push({ x: w * gx, y: h * gy, eaten: false });
+                    }
+                }
+                const ghostColors = ['#F43F5E', '#38BDF8', '#A855F7'];
+                mgState.ghosts = lvl.options.map((val, i) => ({
+                    val,
+                    x: w * 0.82,
+                    y: h * (0.22 + i * 0.28),
+                    vx: (i % 2 === 0 ? 1 : -1) * 1.1,
+                    vy: (i === 1 ? 1 : -1) * 0.9,
+                    color: ghostColors[i % ghostColors.length],
+                    radius: 24,
+                    cooldown: 0
+                }));
+            } else if (lvl.type === 'bubbles') {
+                const palette = ['#EC4899', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6'];
+                mgState.bubbles = lvl.options.map((val, i) => ({
+                    val,
+                    x: w * (0.18 + i * 0.16),
+                    y: h * (0.3 + (i % 2) * 0.35),
+                    vx: (i % 2 === 0 ? 1 : -1) * (2.1 + i * 0.25),
+                    vy: (i % 3 === 0 ? -1 : 1) * (1.8 + i * 0.2),
+                    r: Math.min(w, h) * 0.125,
+                    color: palette[i % palette.length],
+                    popped: false
+                }));
+            } else if (lvl.type === 'whack') {
+                mgState.holes = [];
+                const cols = 3, rows = 2;
+                let idx = 0;
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        mgState.holes.push({
+                            x: w * (0.22 + c * 0.28),
+                            y: h * (0.38 + r * 0.38),
+                            val: lvl.options[idx % lvl.options.length],
+                            upProgress: Math.random(),
+                            dir: 1,
+                            speed: 0.012 + (idx % 3) * 0.004
+                        });
+                        idx++;
+                    }
+                }
+            } else if (lvl.type === 'meteor') {
+                mgState.shipX = w * 0.5;
+                mgState.shipVx = 0;
+                mgState.meteors = lvl.options.map((val, i) => ({
+                    val,
+                    x: w * (0.18 + i * 0.22),
+                    y: -30 - i * 65,
+                    vy: 1.55 + (i % 2) * 0.35,
+                    r: 26
+                }));
+            } else if (lvl.type === 'detective') {
+                mgState.phase = 1;
+                mgState.lasers = [];
+                mgState.targets = [
+                    { label: '🔋 25 baterías', isIntruder: false, x: w * 0.22, y: h * 0.28, r: 34, color: '#10B981' },
+                    { label: lvl.intruderLabel, isIntruder: true, x: w * 0.5, y: h * 0.24, r: 38, color: '#F59E0B' },
+                    { label: '🔋 13 baterías', isIntruder: false, x: w * 0.78, y: h * 0.28, r: 34, color: '#10B981' }
+                ];
+            } else if (lvl.type === 'river') {
+                mgState.riverStep = 1;
+                mgState.leoPos = { x: w * 0.12, y: h * 0.5 };
+                mgState.targetPos = { x: w * 0.12, y: h * 0.5 };
+                mgState.row1Pads = lvl.step1Options.map((val, i) => ({
+                    val,
+                    x: w * 0.46,
+                    y: h * (0.22 + i * 0.28),
+                    r: 28
+                }));
+                mgState.row2Pads = lvl.step2.options.map((val, i) => ({
+                    val,
+                    x: w * 0.80,
+                    y: h * (0.22 + i * 0.28),
+                    r: 28
+                }));
+            } else if (lvl.type === 'claw') {
+                mgState.clawX = w * 0.5;
+                mgState.clawY = 38;
+                mgState.clawState = 'IDLE';
+                mgState.grabbedPrize = null;
+                const colors = ['#F43F5E', '#10B981', '#3B82F6', '#A855F7'];
+                mgState.prizes = lvl.options.map((val, i) => ({
+                    val,
+                    x: w * (0.20 + i * 0.20),
+                    y: h - 38,
+                    r: 27,
+                    color: colors[i % colors.length]
+                }));
+            } else if (lvl.type === 'kart') {
+                mgState.lane = 1;
+                mgState.roadOffset = 0;
+                mgState.gateY = -40;
+                mgState.gates = lvl.options.map((val, laneIdx) => ({
+                    val,
+                    lane: laneIdx
+                }));
+            } else if (lvl.type === 'balloons') {
+                const colors = ['#F59E0B', '#EC4899', '#10B981', '#3B82F6'];
+                mgState.balloons = lvl.options.map((val, i) => ({
+                    val,
+                    x: w * (0.18 + i * 0.21),
+                    y: h * (0.35 + (i % 2) * 0.28),
+                    vy: -1.15 - (i % 3) * 0.2,
+                    r: 30,
+                    color: colors[i % colors.length],
+                    boosted: false
+                }));
+            } else if (lvl.type === 'pinball') {
+                mgState.aimAngle = -Math.PI / 2;
+                mgState.ball = { x: w * 0.5, y: h - 30, vx: 0, vy: 0, active: false, r: 12 };
+                mgState.crystals = lvl.options.map((val, i) => ({
+                    val,
+                    x: w * (0.24 + i * 0.26),
+                    y: h * 0.22,
+                    r: 30
+                }));
+            }
+        }
+
+        function buildTouchControlsForLevel(lvl) {
+            const bar = document.getElementById('touch-controls-bar');
+            bar.innerHTML = '';
+
+            if (lvl.type === 'pacman') {
+                bar.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <button onclick="setPacDir(-1, 0)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">◀ Izq</button>
+                        <button onclick="setPacDir(0, -1)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">▲ Arriba</button>
+                        <button onclick="setPacDir(0, 1)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">▼ Abajo</button>
+                        <button onclick="setPacDir(1, 0)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Der ▶</button>
+                    </div>`;
+            } else if (lvl.type === 'meteor') {
+                bar.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <button onmousedown="mgState.shipVx=-5" onmouseup="mgState.shipVx=0" ontouchstart="mgState.shipVx=-5" ontouchend="mgState.shipVx=0" class="btn-3d btn-blue px-6 py-2 rounded-xl font-extrabold text-base">◀ Izquierda</button>
+                        <button onmousedown="mgState.shipVx=5" onmouseup="mgState.shipVx=0" ontouchstart="mgState.shipVx=5" ontouchend="mgState.shipVx=0" class="btn-3d btn-blue px-6 py-2 rounded-xl font-extrabold text-base">Derecha ▶</button>
+                    </div>`;
+            } else if (lvl.type === 'claw') {
+                bar.innerHTML = `
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button onclick="nudgeClaw(-45)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">◀ Izq</button>
+                        <button onclick="dropArcadeClaw()" class="btn-3d btn-amber px-6 py-2 rounded-xl font-extrabold text-base">🕹️ ¡BAJAR GARRA!</button>
+                        <button onclick="nudgeClaw(45)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Der ▶</button>
+                    </div>`;
+            } else if (lvl.type === 'kart') {
+                bar.innerHTML = `
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button onclick="setKartLane(0)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">⬅️ Izquierda</button>
+                        <button onclick="setKartLane(1)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">⬆️ Centro</button>
+                        <button onclick="setKartLane(2)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">➡️ Derecha</button>
+                    </div>`;
+            } else if (lvl.type === 'pinball') {
+                bar.innerHTML = `
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <button onclick="aimPinball(-0.22)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">◀ Izq</button>
+                        <button onclick="launchPinball()" class="btn-3d btn-emerald px-6 py-2 rounded-xl font-extrabold text-base">⚡ ¡LANZAR!</button>
+                        <button onclick="aimPinball(0.22)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Der ▶</button>
+                    </div>`;
+            } else if (lvl.type === 'duolingo') {
+                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-amber-300">⌨️ Pulsa A, B, C o D para responder</span>`;
+            } else if (lvl.type === 'matching') {
+                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-cyan-300">🔗 Relaciona cada pregunta de la izquierda con su respuesta de la derecha</span>`;
+            } else {
+                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-slate-300">👆 Toca directamente sobre los elementos en la pantalla</span>`;
+            }
+        }
+
+        function setPacDir(dx, dy) {
+            if (mgState.type !== 'pacman') return;
+            mgState.pac.vx = dx * mgState.pac.speed;
+            mgState.pac.vy = dy * mgState.pac.speed;
+            mgState.pac.dirAngle = Math.atan2(dy, dx);
+        }
+
+        function nudgeClaw(dx) {
+            if (mgState.type !== 'claw' || mgState.clawState !== 'IDLE') return;
+            mgState.clawX = Math.max(40, Math.min(canvas.width - 40, mgState.clawX + dx));
+        }
+
+        function dropArcadeClaw() {
+            if (mgState.type !== 'claw' || mgState.clawState !== 'IDLE') return;
+            mgState.clawState = 'DROPPING';
+        }
+
+        function setKartLane(laneIdx) {
+            if (mgState.type !== 'kart') return;
+            mgState.lane = laneIdx;
+        }
+
+        function aimPinball(delta) {
+            if (mgState.type !== 'pinball') return;
+            mgState.aimAngle = Math.max(-Math.PI * 0.82, Math.min(-Math.PI * 0.18, mgState.aimAngle + delta));
+        }
+
+        function launchPinball() {
+            if (mgState.type !== 'pinball' || mgState.ball.active) return;
+            mgState.ball.active = true;
+            mgState.ball.x = canvas.width * 0.5;
+            mgState.ball.y = canvas.height - 32;
+            const speed = 7.2;
+            mgState.ball.vx = Math.cos(mgState.aimAngle) * speed;
+            mgState.ball.vy = Math.sin(mgState.aimAngle) * speed;
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            if (state.levelTransitionLock) return;
+            const rect = canvas.getBoundingClientRect();
+            const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+            handleCanvasTap(px, py);
+        });
+
+        canvas.addEventListener('pointermove', (e) => {
+            if (state.levelTransitionLock) return;
+            const rect = canvas.getBoundingClientRect();
+            const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+            if (mgState.type === 'meteor') mgState.shipX = Math.max(35, Math.min(canvas.width - 35, px));
+            else if (mgState.type === 'claw' && mgState.clawState === 'IDLE' && e.buttons > 0) mgState.clawX = Math.max(40, Math.min(canvas.width - 40, px));
+            else if (mgState.type === 'pinball' && !mgState.ball.active) {
+                const dx = px - canvas.width * 0.5;
+                const dy = py - (canvas.height - 30);
+                if (dy < -10) mgState.aimAngle = Math.atan2(dy, dx);
+            }
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (state.levelTransitionLock) return;
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+            if (!lvl) return;
+
+            if (lvl.type === 'duolingo') {
+                const key = e.key.toUpperCase();
+                const map = { 'A': 'A', '1': 'A', 'B': 'B', '2': 'B', 'C': 'C', '3': 'C', 'D': 'D', '4': 'D' };
+                if (map[key]) {
+                    const btn = document.getElementById(`duo-btn-${map[key]}`);
+                    if (btn && !btn.disabled) btn.click();
+                }
+                return;
+            }
+
+            if (mgState.type === 'pacman') {
+                if (e.key === 'ArrowLeft') setPacDir(-1, 0);
+                if (e.key === 'ArrowRight') setPacDir(1, 0);
+                if (e.key === 'ArrowUp') setPacDir(0, -1);
+                if (e.key === 'ArrowDown') setPacDir(0, 1);
+            } else if (mgState.type === 'meteor') {
+                if (e.key === 'ArrowLeft') mgState.shipX = Math.max(35, mgState.shipX - 28);
+                if (e.key === 'ArrowRight') mgState.shipX = Math.min(canvas.width - 35, mgState.shipX + 28);
+            } else if (mgState.type === 'claw') {
+                if (e.key === 'ArrowLeft') nudgeClaw(-35);
+                if (e.key === 'ArrowRight') nudgeClaw(35);
+                if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowDown') dropArcadeClaw();
+            } else if (mgState.type === 'kart') {
+                if (e.key === 'ArrowLeft') setKartLane(Math.max(0, mgState.lane - 1));
+                if (e.key === 'ArrowRight') setKartLane(Math.min(2, mgState.lane + 1));
+            } else if (mgState.type === 'pinball') {
+                if (e.key === 'ArrowLeft') aimPinball(-0.18);
+                if (e.key === 'ArrowRight') aimPinball(0.18);
+                if (e.key === ' ' || e.key === 'Enter') launchPinball();
+            }
+        });
+
+        function handleCanvasTap(px, py) {
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+
+            if (lvl.type === 'pacman') {
+                const dx = px - mgState.pac.x;
+                const dy = py - mgState.pac.y;
+                const dist = Math.hypot(dx, dy) || 1;
+                mgState.pac.vx = (dx / dist) * mgState.pac.speed;
+                mgState.pac.vy = (dy / dist) * mgState.pac.speed;
+                mgState.pac.dirAngle = Math.atan2(dy, dx);
+            } else if (lvl.type === 'bubbles') {
+                for (const b of mgState.bubbles) {
+                    if (b.popped) continue;
+                    if (Math.hypot(px - b.x, py - b.y) <= b.r + 10) {
+                        if (b.val === lvl.ans) {
+                            b.popped = true;
+                            completeCurrentLevel();
+                        } else {
+                            b.vx = -b.vx * 1.2;
+                            b.vy = -b.vy * 1.2;
+                            registerLevelError(b.val);
+                        }
+                        break;
+                    }
+                }
+            } else if (lvl.type === 'whack') {
+                for (const h of mgState.holes) {
+                    const moleY = h.y - h.upProgress * 32;
+                    if (Math.hypot(px - h.x, py - moleY) <= 42) {
+                        if (h.val === lvl.ans) completeCurrentLevel();
+                        else {
+                            h.upProgress = 0;
+                            registerLevelError(h.val);
+                        }
+                        break;
+                    }
+                }
+            } else if (lvl.type === 'meteor') {
+                mgState.shipX = Math.max(35, Math.min(canvas.width - 35, px));
+            } else if (lvl.type === 'detective') {
+                mgState.lasers.push({ x1: canvas.width * 0.5, y1: canvas.height - 25, x2: px, y2: py, alpha: 1 });
+                for (let i = mgState.targets.length - 1; i >= 0; i--) {
+                    const t = mgState.targets[i];
+                    if (Math.hypot(px - t.x, py - t.y) <= t.r + 12) {
+                        if (mgState.phase === 1) {
+                            if (t.isIntruder) {
+                                playSound('win');
+                                const intrSpan = document.getElementById('intruder-span');
+                                if (intrSpan) intrSpan.classList.add('line-through', 'opacity-40');
+                                mgState.phase = 2;
+                                const w = canvas.width, h = canvas.height;
+                                mgState.targets = lvl.options.map((val, idx) => ({
+                                    val,
+                                    label: `${val} 🔋`,
+                                    x: w * (0.24 + idx * 0.26),
+                                    y: h * 0.30,
+                                    r: 35,
+                                    color: '#3B82F6'
+                                }));
+                            } else {
+                                registerLevelError('dato válido');
+                            }
+                        } else {
+                            if (t.val === lvl.ans) completeCurrentLevel();
+                            else registerLevelError(t.val);
+                        }
+                        break;
+                    }
+                }
+            } else if (lvl.type === 'river') {
+                const pads = mgState.riverStep === 1 ? mgState.row1Pads : mgState.row2Pads;
+                const expectedAns = mgState.riverStep === 1 ? lvl.ans : lvl.step2.ans;
+                for (const pad of pads) {
+                    if (Math.hypot(px - pad.x, py - pad.y) <= pad.r + 14) {
+                        if (pad.val === expectedAns) {
+                            mgState.targetPos = { x: pad.x, y: pad.y };
+                            if (mgState.riverStep === 1) {
+                                mgState.riverStep = 2;
+                                document.getElementById('problem-bubble-text').innerHTML = lvl.getProblemStep2HTML(state.studentName);
+                                speakFriendlyText(lvl.getSpeechStep2());
+                            } else {
+                                setTimeout(() => completeCurrentLevel(), 350);
+                            }
+                        } else {
+                            registerLevelError(pad.val);
+                        }
+                        break;
+                    }
+                }
+            } else if (lvl.type === 'claw' && mgState.clawState === 'IDLE') {
+                mgState.clawX = Math.max(40, Math.min(canvas.width - 40, px));
+                if (py > canvas.height * 0.5) dropArcadeClaw();
+            } else if (lvl.type === 'kart') {
+                const laneWidth = canvas.width / 3;
+                setKartLane(Math.min(2, Math.max(0, Math.floor(px / laneWidth))));
+            } else if (lvl.type === 'balloons') {
+                for (const b of mgState.balloons) {
+                    if (Math.hypot(px - b.x, py - b.y) <= b.r + 14) {
+                        if (b.val === lvl.ans) {
+                            b.boosted = true;
+                            completeCurrentLevel();
+                        } else {
+                            registerLevelError(b.val);
+                        }
+                        break;
+                    }
+                }
+            } else if (lvl.type === 'pinball') {
+                const dx = px - canvas.width * 0.5;
+                const dy = py - (canvas.height - 30);
+                if (dy < -10) mgState.aimAngle = Math.atan2(dy, dx);
+                launchPinball();
+            }
+        }
+
+        function masterGameLoop() {
+            mgState.time = (mgState.time || 0) + 0.05;
+            const lvl = ALL_LEVELS_CATALOG[state.levelIndex];
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx.clearRect(0, 0, w, h);
+
+            if (lvl) {
+                if (lvl.type === 'pacman') updateAndDrawPacman(lvl, w, h);
+                else if (lvl.type === 'bubbles') updateAndDrawBubbles(lvl, w, h);
+                else if (lvl.type === 'whack') updateAndDrawWhack(lvl, w, h);
+                else if (lvl.type === 'meteor') updateAndDrawMeteor(lvl, w, h);
+                else if (lvl.type === 'detective') updateAndDrawDetective(lvl, w, h);
+                else if (lvl.type === 'river') updateAndDrawRiver(lvl, w, h);
+                else if (lvl.type === 'claw') updateAndDrawClaw(lvl, w, h);
+                else if (lvl.type === 'kart') updateAndDrawKart(lvl, w, h);
+                else if (lvl.type === 'balloons') updateAndDrawBalloons(lvl, w, h);
+                else if (lvl.type === 'pinball') updateAndDrawPinball(lvl, w, h);
+            }
+            gameLoopId = requestAnimationFrame(masterGameLoop);
+        }
+
+        function updateAndDrawPacman(lvl, w, h) {
+            ctx.fillStyle = '#090D16';
+            ctx.fillRect(0, 0, w, h);
+            ctx.strokeStyle = '#3B82F6';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(10, 10, w - 20, h - 20);
+
+            mgState.dots.forEach(d => {
+                if (!d.eaten) {
+                    ctx.fillStyle = '#FDE047';
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (Math.hypot(mgState.pac.x - d.x, mgState.pac.y - d.y) < mgState.pac.radius) d.eaten = true;
+                }
+            });
+
+            const p = mgState.pac;
+            p.x = Math.max(30, Math.min(w - 30, p.x + p.vx));
+            p.y = Math.max(30, Math.min(h - 30, p.y + p.vy));
+            const mouthOpen = 0.15 + Math.abs(Math.sin(mgState.time * 3)) * 0.25;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.dirAngle);
+            ctx.fillStyle = '#FACC15';
+            ctx.beginPath();
+            ctx.arc(0, 0, p.radius, mouthOpen * Math.PI, (2 - mouthOpen) * Math.PI);
+            ctx.lineTo(0, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+
+            mgState.ghosts.forEach(g => {
+                if (g.cooldown > 0) g.cooldown--;
+                g.x += g.vx;
+                g.y += g.vy;
+                if (g.x < w * 0.52 || g.x > w - 36) g.vx *= -1;
+                if (g.y < 36 || g.y > h - 36) g.vy *= -1;
+
+                ctx.fillStyle = g.color;
+                ctx.beginPath();
+                ctx.arc(g.x, g.y - 4, g.radius, Math.PI, 0, false);
+                ctx.lineTo(g.x + g.radius, g.y + g.radius);
+                ctx.lineTo(g.x - g.radius, g.y + g.radius);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 20px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(g.val, g.x, g.y + 3);
+
+                if (!state.levelTransitionLock && g.cooldown === 0 && Math.hypot(p.x - g.x, p.y - g.y) < p.radius + g.radius - 4) {
+                    if (g.val === lvl.ans) completeCurrentLevel();
+                    else {
+                        g.cooldown = 50;
+                        p.vx = -p.vx;
+                        p.vy = -p.vy;
+                        registerLevelError(g.val);
+                    }
+                }
+            });
+        }
+
+        function updateAndDrawBubbles(lvl, w, h) {
+            mgState.bubbles.forEach(b => {
+                if (b.popped) return;
+                b.x += b.vx;
+                b.y += b.vy;
+                if (b.x - b.r < 8 || b.x + b.r > w - 8) b.vx *= -1;
+                if (b.y - b.r < 8 || b.y + b.r > h - 8) b.vy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fillStyle = b.color;
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `bold ${Math.round(b.r * 0.78)}px Fredoka`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(b.val, b.x, b.y);
+            });
+        }
+
+        function updateAndDrawWhack(lvl, w, h) {
+            mgState.holes.forEach(hole => {
+                hole.upProgress += hole.dir * hole.speed;
+                if (hole.upProgress >= 1) { hole.upProgress = 1; hole.dir = -1; }
+                if (hole.upProgress <= 0.15) { hole.upProgress = 0.15; hole.dir = 1; }
+
+                ctx.fillStyle = '#334155';
+                ctx.beginPath();
+                ctx.ellipse(hole.x, hole.y + 18, 46, 16, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                const my = hole.y - hole.upProgress * 30;
+                ctx.fillStyle = '#22C55E';
+                ctx.beginPath();
+                ctx.arc(hole.x, my, 28, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#DCFCE7';
+                ctx.stroke();
+
+                ctx.fillStyle = '#FEF08A';
+                ctx.fillRect(hole.x - 24, my - 14, 48, 28);
+                ctx.fillStyle = '#0F172A';
+                ctx.font = 'bold 20px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(hole.val, hole.x, my + 1);
+            });
+        }
+
+        function updateAndDrawMeteor(lvl, w, h) {
+            mgState.shipX = Math.max(40, Math.min(w - 40, mgState.shipX + mgState.shipVx));
+            const shipY = h - 34;
+
+            ctx.fillStyle = '#38BDF8';
+            ctx.beginPath();
+            ctx.moveTo(mgState.shipX, shipY - 22);
+            ctx.lineTo(mgState.shipX + 34, shipY + 16);
+            ctx.lineTo(mgState.shipX - 34, shipY + 16);
+            ctx.closePath();
+            ctx.fill();
+
+            mgState.meteors.forEach(m => {
+                m.y += m.vy;
+                if (m.y > h + 30) m.y = -30;
+
+                ctx.fillStyle = '#F59E0B';
+                ctx.beginPath();
+                ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#FEF08A';
+                ctx.stroke();
+
+                ctx.fillStyle = '#0F172A';
+                ctx.font = 'bold 21px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(m.val, m.x, m.y);
+
+                if (!state.levelTransitionLock && Math.hypot(m.x - mgState.shipX, m.y - shipY) < m.r + 22) {
+                    if (m.val === lvl.ans) completeCurrentLevel();
+                    else {
+                        m.y = -40;
+                        registerLevelError(m.val);
+                    }
+                }
+            });
+        }
+
+        function updateAndDrawDetective(lvl, w, h) {
+            ctx.fillStyle = '#E2E8F0';
+            ctx.font = 'bold 15px Fredoka';
+            ctx.textAlign = 'center';
+            ctx.fillText(
+                mgState.phase === 1
+                    ? '🕵️ FASE 1: ¡Toca el asteroide con el DATO INTRUSO (los gatos)!'
+                    : '🚀 FASE 2: ¡Dispara al asteroide con el total correcto!',
+                w * 0.5,
+                h - 62
+            );
+
+            mgState.targets.forEach((t, i) => {
+                const floatY = t.y + Math.sin(mgState.time + i) * 6;
+                ctx.fillStyle = t.color;
+                ctx.beginPath();
+                ctx.arc(t.x, floatY, t.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 16px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(t.label, t.x, floatY);
+            });
+
+            mgState.lasers.forEach(l => {
+                ctx.strokeStyle = `rgba(56, 189, 248, ${l.alpha})`;
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.moveTo(l.x1, l.y1);
+                ctx.lineTo(l.x2, l.y2);
+                ctx.stroke();
+                l.alpha -= 0.08;
+            });
+            mgState.lasers = mgState.lasers.filter(l => l.alpha > 0);
+        }
+
+        function updateAndDrawRiver(lvl, w, h) {
+            ctx.fillStyle = '#0284C7';
+            ctx.fillRect(0, 0, w, h);
+            ctx.fillStyle = '#16A34A';
+            ctx.fillRect(0, 0, w * 0.22, h);
+            ctx.fillRect(w * 0.90, 0, w * 0.10, h);
+
+            const drawPads = (pads, activeRow) => {
+                pads.forEach(p => {
+                    ctx.fillStyle = activeRow ? '#4ADE80' : '#15803D';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.lineWidth = 3;
+                    ctx.strokeStyle = activeRow ? '#FEF08A' : '#86EFAC';
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0F172A';
+                    ctx.font = 'bold 20px Fredoka';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(p.val, p.x, p.y);
+                });
+            };
+
+            drawPads(mgState.row1Pads, mgState.riverStep === 1);
+            drawPads(mgState.row2Pads, mgState.riverStep === 2);
+
+            mgState.leoPos.x += (mgState.targetPos.x - mgState.leoPos.x) * 0.18;
+            mgState.leoPos.y += (mgState.targetPos.y - mgState.leoPos.y) * 0.18;
+
+            ctx.font = '32px Fredoka';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🐰', mgState.leoPos.x, mgState.leoPos.y);
+        }
+
+        function updateAndDrawClaw(lvl, w, h) {
+            ctx.fillStyle = '#475569';
+            ctx.fillRect(0, 12, w, 8);
+
+            if (mgState.clawState === 'DROPPING') {
+                mgState.clawY += 4.5;
+                for (const pr of mgState.prizes) {
+                    if (Math.hypot(mgState.clawX - pr.x, mgState.clawY - pr.y) < pr.r + 12) {
+                        mgState.grabbedPrize = pr;
+                        mgState.clawState = 'RISING';
+                        break;
+                    }
+                }
+                if (mgState.clawY >= h - 34) mgState.clawState = 'RISING';
+            } else if (mgState.clawState === 'RISING') {
+                mgState.clawY -= 4.5;
+                if (mgState.grabbedPrize) {
+                    mgState.grabbedPrize.x = mgState.clawX;
+                    mgState.grabbedPrize.y = mgState.clawY + 22;
+                }
+                if (mgState.clawY <= 38) {
+                    mgState.clawY = 38;
+                    mgState.clawState = 'IDLE';
+                    if (mgState.grabbedPrize) {
+                        const chosen = mgState.grabbedPrize;
+                        mgState.grabbedPrize = null;
+                        if (chosen.val === lvl.ans) completeCurrentLevel();
+                        else {
+                            chosen.y = h - 38;
+                            registerLevelError(chosen.val);
+                        }
+                    }
+                }
+            }
+
+            ctx.strokeStyle = '#CBD5E1';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(mgState.clawX, 16);
+            ctx.lineTo(mgState.clawX, mgState.clawY);
+            ctx.stroke();
+
+            mgState.prizes.forEach(pr => {
+                ctx.fillStyle = pr.color;
+                ctx.beginPath();
+                ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 20px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(pr.val, pr.x, pr.y);
+            });
+        }
+
+        function updateAndDrawKart(lvl, w, h) {
+            const laneW = w / 3;
+            mgState.roadOffset = (mgState.roadOffset + 4) % 40;
+            ctx.fillStyle = '#1E293B';
+            ctx.fillRect(0, 0, w, h);
+
+            mgState.gateY += 1.65;
+            const kartY = h - 46;
+
+            mgState.gates.forEach(g => {
+                const gx = laneW * g.lane + laneW * 0.5;
+                ctx.fillStyle = '#6366F1';
+                ctx.fillRect(gx - 38, mgState.gateY - 18, 76, 36);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 21px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(g.val, gx, mgState.gateY);
+            });
+
+            if (mgState.gateY >= kartY - 14 && mgState.gateY <= kartY + 14) {
+                const hitGate = mgState.gates.find(g => g.lane === mgState.lane);
+                if (hitGate) {
+                    if (hitGate.val === lvl.ans) completeCurrentLevel();
+                    else {
+                        mgState.gateY = -40;
+                        registerLevelError(hitGate.val);
+                    }
+                }
+            }
+            if (mgState.gateY > h + 30) mgState.gateY = -40;
+
+            const kx = laneW * mgState.lane + laneW * 0.5;
+            ctx.font = '28px Fredoka';
+            ctx.textAlign = 'center';
+            ctx.fillText('🏎️', kx, kartY);
+        }
+
+        function updateAndDrawBalloons(lvl, w, h) {
+            ctx.fillStyle = '#0C4A6E';
+            ctx.fillRect(0, 0, w, h);
+
+            mgState.balloons.forEach(b => {
+                b.y += b.boosted ? -7 : b.vy;
+                if (b.y < -40 && !b.boosted) b.y = h + 35;
+
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 21px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(b.val, b.x, b.y);
+            });
+        }
+
+        function updateAndDrawPinball(lvl, w, h) {
+            mgState.crystals.forEach(c => {
+                ctx.fillStyle = '#8B5CF6';
+                ctx.beginPath();
+                ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = '#FDE047';
+                ctx.stroke();
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 22px Fredoka';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(c.val, c.x, c.y);
+            });
+
+            const lx = w * 0.5, ly = h - 26;
+            if (!mgState.ball.active) {
+                ctx.strokeStyle = '#38BDF8';
+                ctx.setLineDash([6, 6]);
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(lx, ly);
+                ctx.lineTo(lx + Math.cos(mgState.aimAngle) * 95, ly + Math.sin(mgState.aimAngle) * 95);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            const ball = mgState.ball;
+            if (ball.active) {
+                ball.x += ball.vx;
+                ball.y += ball.vy;
+                if (ball.x < 15 || ball.x > w - 15) ball.vx *= -1;
+                if (ball.y < 15) ball.vy *= -1;
+
+                for (const c of mgState.crystals) {
+                    if (Math.hypot(ball.x - c.x, ball.y - c.y) < ball.r + c.r) {
+                        ball.active = false;
+                        if (c.val === lvl.ans) completeCurrentLevel();
+                        else registerLevelError(c.val);
+                        break;
+                    }
+                }
+                if (ball.y > h + 20) ball.active = false;
+            } else {
+                ball.x = lx;
+                ball.y = ly;
+            }
+
+            ctx.fillStyle = '#FDE047';
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        /* ==========================================================================
+           INFORME FINAL DE LOS 14 NIVELES (DESCARGABLE EN PNG, SIN CALIFICACIÓN)
+           ========================================================================== */
+        function showFinalLevelsReportScreen() {
+            if (gameLoopId) {
+                cancelAnimationFrame(gameLoopId);
+                gameLoopId = null;
+            }
+
+            document.getElementById('screen-game').classList.add('hidden');
+            document.getElementById('screen-game').classList.remove('flex');
+
+            const vic = document.getElementById('screen-victory');
+            vic.classList.remove('hidden');
+            vic.classList.add('flex');
+
+            const passedCount = state.levelsReportLog.filter(r => r.passed).length;
+            const failedCount = state.levelsReportLog.filter(r => !r.passed).length;
+
+            document.getElementById('victory-main-heading').textContent = `Informe de Recorrido • ${state.studentName}`;
+            document.getElementById('victory-sub-message').textContent = `Resumen informativo del desempeño en los 14 niveles (sin calificación numérica):`;
+            document.getElementById('final-stars-val').textContent = state.stars;
+            document.getElementById('final-passed-val').textContent = `${passedCount} / 14`;
+            document.getElementById('final-failed-val').textContent = `${failedCount}`;
+
+            const detailsBox = document.getElementById('levels-report-details');
+            detailsBox.innerHTML = '';
+
+            state.levelsReportLog.forEach(item => {
+                const row = document.createElement('div');
+                row.className = `p-3 rounded-xl border flex items-center justify-between gap-2 ${
+                    item.passed
+                        ? 'bg-emerald-50 border-emerald-200 text-emerald-950'
+                        : 'bg-rose-50 border-rose-200 text-rose-950'
+                }`;
+                row.innerHTML = `
+                    <div>
+                        <div class="font-bold text-sm">Nivel ${item.levelNumber}: ${item.title}</div>
+                        <div class="text-xs font-medium mt-0.5">${item.summary}</div>
+                    </div>
+                    <span class="font-bold text-xs px-2.5 py-1 rounded-lg whitespace-nowrap ${
+                        item.passed ? 'bg-emerald-200 text-emerald-900' : 'bg-rose-200 text-rose-900'
+                    }">
+                        ${item.passed ? `⭐ +${item.starsEarned}` : 'No superado'}
+                    </span>
+                `;
+                detailsBox.appendChild(row);
+            });
+
+            renderInformativeCanvas(passedCount, failedCount);
+            playSound('win');
+            fireConfetti(100);
+        }
+
+        function renderInformativeCanvas(passedCount, failedCount) {
+            const dCanvas = document.getElementById('diploma-canvas');
+            const dCtx = dCanvas.getContext('2d');
+            const w = dCanvas.width;
+            const h = dCanvas.height;
+
+            const grad = dCtx.createLinearGradient(0, 0, w, h);
+            grad.addColorStop(0, '#1E1B4B');
+            grad.addColorStop(1, '#312E81');
+            dCtx.fillStyle = grad;
+            dCtx.fillRect(0, 0, w, h);
+
+            dCtx.strokeStyle = '#38BDF8';
+            dCtx.lineWidth = 8;
+            dCtx.strokeRect(20, 20, w - 40, h - 40);
+
+            dCtx.fillStyle = '#FDE047';
+            dCtx.font = 'bold 30px Fredoka, sans-serif';
+            dCtx.textAlign = 'center';
+            dCtx.fillText('📋 REPORTE INFORMATIVO • 14 MISIONES', w / 2, 85);
+
+            dCtx.fillStyle = '#E0E7FF';
+            dCtx.font = '22px Fredoka, sans-serif';
+            dCtx.fillText('Estudiante:', w / 2, 135);
+
+            dCtx.fillStyle = '#34D399';
+            dCtx.font = 'bold 42px Fredoka, sans-serif';
+            dCtx.fillText(state.studentName.toUpperCase(), w / 2, 190);
+
+            dCtx.fillStyle = '#FFFFFF';
+            dCtx.font = 'bold 26px Fredoka, sans-serif';
+            dCtx.fillText(`Estrellas acumuladas: ⭐ ${state.stars}   •   Pre-Test Misión 0: ${state.m0Score}/10`, w / 2, 255);
+
+            dCtx.fillStyle = '#BAE6FD';
+            dCtx.font = '22px Fredoka, sans-serif';
+            dCtx.fillText(`Niveles superados: ${passedCount}   •   Niveles no superados: ${failedCount}`, w / 2, 305);
+
+            const dateStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
+            dCtx.fillStyle = '#93C5FD';
+            dCtx.font = '18px Fredoka, sans-serif';
+            dCtx.fillText(`Fecha: ${dateStr}   |   Odisea Matemática`, w / 2, 390);
+        }
+
+        function downloadDiplomaPNG() {
+            const passedCount = state.levelsReportLog.filter(r => r.passed).length;
+            const failedCount = state.levelsReportLog.filter(r => !r.passed).length;
+            renderInformativeCanvas(passedCount, failedCount);
+            const dCanvas = document.getElementById('diploma-canvas');
+            const link = document.createElement('a');
+            const safeName = state.studentName.replace(/[^a-zA-Z0-9_-]/g, '_');
+            link.download = `Informe_14_Niveles_${safeName}.png`;
+            link.href = dCanvas.toDataURL('image/png');
+            link.click();
+        }
+
+        function openLevelMapModal() {
+            const grid = document.getElementById('map-levels-grid');
+            grid.innerHTML = '';
+            ALL_LEVELS_CATALOG.forEach((lvl, idx) => {
+                const isDone = !!state.completedLevels[lvl.id];
+                const isCurrent = idx === state.levelIndex;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `p-3 rounded-2xl border-2 text-left flex items-center justify-between transition ${
+                    isCurrent ? 'bg-amber-50 border-amber-400' : isDone ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200'
+                }`;
+                btn.innerHTML = `
+                    <div>
+                        <div class="text-xs font-extrabold text-indigo-600 uppercase">Nivel ${idx + 1}</div>
+                        <div class="text-sm font-bold text-slate-900">${lvl.title}</div>
+                    </div>
+                    <span class="text-xl">${isDone ? '⭐' : isCurrent ? '▶️' : '🕹️'}</span>
+                `;
+                btn.onclick = () => {
+                    closeLevelMapModal();
+                    loadLevel(idx);
+                };
+                grid.appendChild(btn);
+            });
+            const modal = document.getElementById('map-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLevelMapModal() {
+            const modal = document.getElementById('map-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.onload = function () {
+            const svgMarkup = getLeoSVG();
+            document.getElementById('welcome-leo-svg').innerHTML = svgMarkup;
+            document.getElementById('m0-leo-svg').innerHTML = svgMarkup;
+            document.getElementById('game-leo-avatar').innerHTML = svgMarkup;
+            document.getElementById('victory-leo-svg').innerHTML = svgMarkup;
+
+            const nameInput = document.getElementById('student-name-input');
+            nameInput.addEventListener('keydown', (e) => {
+                document.getElementById('name-error-msg').classList.add('hidden');
+                if (e.key === 'Enter') identifyStudentProfile();
+            });
+        };
+    </script>
+</body>
+</html>
