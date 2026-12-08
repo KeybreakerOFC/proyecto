@@ -133,7 +133,7 @@
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- ==========================================================================
-         PANTALLA 1: LISTA DE ESTUDIANTES REGISTRADOS + NUEVO INGRESO + NIVELES 0 A 5
+         PANTALLA 1: LISTA DE ESTUDIANTES + NUEVO INGRESO + NIVELES 0 A 5 + TIENDA
          ========================================================================== -->
     <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-y-auto">
         <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
@@ -149,7 +149,7 @@
                 Las Misiones del Aventurero
             </h1>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Elige tu usuario de la lista o escribe tu <strong>nombre completo</strong> si entras por primera vez:
+                Elige tu usuario de la lista o escribe tu <strong>nombre completo</strong> para ganar de <strong>0 a 5 estrellas</strong> por respuesta y vestir a tu conejito:
             </p>
 
             <!-- LISTA AUTOMÁTICA DE TODOS LOS ESTUDIANTES GUARDADOS -->
@@ -162,10 +162,10 @@
                         0
                     </span>
                 </div>
-                <div id="registered-students-list" class="max-h-48 overflow-y-auto space-y-2 pr-1"></div>
+                <div id="registered-students-list" class="max-h-44 overflow-y-auto space-y-2 pr-1"></div>
             </div>
 
-            <!-- CAMPO PARA NUEVO ESTUDIANTE O BÚSQUEDA -->
+            <!-- CAMPO PARA NUEVO ESTUDIANTE -->
             <div class="mt-4 text-left">
                 <label for="student-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
                     ✨ Registrar nuevo estudiante (o escribir nombre):
@@ -189,7 +189,7 @@
                 👆 ¡Por favor selecciona un estudiante de la lista o escribe un nombre completo!
             </p>
 
-            <!-- PANEL DEL ESTUDIANTE SELECCIONADO CON NIVELES 0 A 5 -->
+            <!-- PANEL DEL ESTUDIANTE SELECCIONADO CON NIVELES 0 A 5 Y TIENDA -->
             <div id="student-hub-panel" class="hidden mt-6 pt-5 border-t-2 border-slate-200 text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-2xl p-3 mb-4">
                     <div>
@@ -197,9 +197,14 @@
                         <span id="hub-student-fullname" class="text-base sm:text-lg font-extrabold text-slate-900"></span>
                         <span id="hub-student-summary-line" class="text-xs font-semibold text-indigo-800 block mt-0.5"></span>
                     </div>
-                    <button onclick="openFinalReportScreen()" class="btn-3d btn-purple text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl">
-                        📋 Ver Informe General
-                    </button>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openBunnyWardrobeModal()" class="btn-3d btn-amber text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl">
+                            🐰 Ropa y Gorros (<span id="hub-stars-count">0</span> ⭐)
+                        </button>
+                        <button onclick="openFinalReportScreen()" class="btn-3d btn-purple text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl">
+                            📋 Informe
+                        </button>
+                    </div>
                 </div>
 
                 <div id="levels-0-to-5-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -209,7 +214,7 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 2: EJERCICIOS DEL NIVEL ACTIVO (10 EJERCICIOS POR NIVEL)
+         PANTALLA 2: EJERCICIOS DEL NIVEL ACTIVO (0 A 5 ESTRELLAS POR RESPUESTA)
          ========================================================================== -->
     <section id="screen-level" class="hidden flex-1 flex-col max-w-4xl w-full mx-auto px-3 sm:px-5 py-3 justify-between gap-3">
         <header class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border-2 border-slate-200 flex flex-col gap-2.5">
@@ -224,10 +229,13 @@
                     </span>
                 </div>
 
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <span id="hud-attempts-badge" class="bg-amber-100 text-amber-900 border border-amber-300 px-3 py-1 rounded-2xl font-bold text-xs sm:text-sm">
                         Intentos: 2 / 2
                     </span>
+                    <button onclick="openBunnyWardrobeModal()" class="bg-amber-50 hover:bg-amber-100 text-amber-950 border-2 border-amber-300 px-3 py-1 rounded-2xl font-extrabold text-xs sm:text-sm">
+                        ⭐ <span id="hud-stars-total">0</span> • 🐰
+                    </button>
                     <span id="hud-level-score" class="bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-2xl font-extrabold text-xs sm:text-sm">
                         Aciertos: 0 / 10
                     </span>
@@ -266,7 +274,7 @@
                     <div class="flex-1">
                         <p id="exercise-prompt-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug"></p>
                         <p id="exercise-feedback-line" class="text-xs sm:text-sm font-semibold text-indigo-700 mt-1.5">
-                            ✨ Elige la respuesta correcta. Tienes 2 intentos por ejercicio.
+                            ✨ 1.er intento = 5 ⭐ (4 ⭐ con pista) • 2.do intento = 2 ⭐ • 2 errores = 0 ⭐ y salto automático.
                         </p>
                     </div>
                 </div>
@@ -300,14 +308,18 @@
             <p id="summary-level-desc" class="text-slate-600 font-semibold text-sm sm:text-base mt-1"></p>
             <p id="summary-unlock-msg" class="text-sm font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl py-2 px-3 mt-3"></p>
 
-            <div class="grid grid-cols-2 gap-3 my-5">
-                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
-                    <div class="text-xs font-bold text-emerald-800 uppercase">Aciertos en el Nivel</div>
-                    <div id="summary-correct-count" class="text-3xl font-extrabold text-emerald-900 mt-1">0 / 10</div>
+            <div class="grid grid-cols-3 gap-2.5 my-5">
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-emerald-800 uppercase">Aciertos</div>
+                    <div id="summary-correct-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-900 mt-1">0 / 10</div>
                 </div>
-                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5">
+                <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3">
                     <div class="text-xs font-bold text-rose-800 uppercase">Sin Superar</div>
-                    <div id="summary-missed-count" class="text-3xl font-extrabold text-rose-900 mt-1">0 / 10</div>
+                    <div id="summary-missed-count" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0 / 10</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-amber-800 uppercase">Estrellas Ganadas</div>
+                    <div id="summary-stars-earned" class="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-1">0 ⭐</div>
                 </div>
             </div>
 
@@ -315,7 +327,10 @@
                 <button id="btn-next-level-action" onclick="advanceToNextLevelOrReport()" class="btn-3d btn-emerald flex-1 py-4 px-5 rounded-2xl text-lg font-extrabold">
                     Siguiente Nivel ➔
                 </button>
-                <button onclick="backToLevelHub()" class="btn-3d btn-blue py-4 px-5 rounded-2xl text-base font-extrabold">
+                <button onclick="openBunnyWardrobeModal()" class="btn-3d btn-amber py-4 px-4 rounded-2xl text-base font-extrabold">
+                    🐰 Tienda
+                </button>
+                <button onclick="backToLevelHub()" class="btn-3d btn-blue py-4 px-4 rounded-2xl text-base font-extrabold">
                     Mapa 0–5
                 </button>
             </div>
@@ -335,7 +350,7 @@
 
             <h2 id="report-student-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"></h2>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Desempeño acumulado por nivel (10 ejercicios en cada nivel):
+                Desempeño acumulado por nivel (10 ejercicios en cada nivel, 0 a 5 estrellas por respuesta):
             </p>
 
             <div id="report-levels-list" class="my-5 space-y-2.5 text-left max-h-72 overflow-y-auto bg-slate-50 p-3.5 rounded-2xl border-2 border-slate-200"></div>
@@ -355,8 +370,90 @@
         </div>
     </section>
 
+    <!-- ==========================================================================
+         MODAL TIENDA DE SOMBREROS Y ROPA PARA EL CONEJITO
+         ========================================================================== -->
+    <div id="wardrobe-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-4 border-amber-400 shadow-2xl max-h-[90vh] overflow-y-auto text-slate-900">
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold flex items-center gap-2">
+                        <span>🐰</span> <span>Vestidor del Conejito</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-600">
+                        Usa tus estrellas para comprar y equipar sombreros o ropa:
+                    </p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="bg-amber-100 text-amber-950 border-2 border-amber-300 px-3 py-1 rounded-xl font-extrabold text-sm">
+                        ⭐ <span id="wardrobe-stars-balance">0</span>
+                    </span>
+                    <button onclick="closeBunnyWardrobeModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 w-9 h-9 rounded-xl font-bold text-lg">✕</button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center gap-4 bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5">
+                <div class="w-24 h-24 rounded-full bg-indigo-950 border-4 border-amber-400 p-1.5 flex-shrink-0 leo-float" id="wardrobe-leo-preview"></div>
+                <div class="text-center sm:text-left">
+                    <div id="wardrobe-equipped-label" class="font-extrabold text-indigo-950 text-base"></div>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+                        Responde bien al primer intento para ganar <strong>5 ⭐</strong> por pregunta.
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 mb-2">🎩 Sombreros</h3>
+            <div id="wardrobe-hats-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-5"></div>
+
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900 mb-2">👕 Ropa / Trajes</h3>
+            <div id="wardrobe-outfits-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+    </div>
+
     <script>
-        function getLeoSVG() {
+        /* ==========================================================================
+           CATÁLOGO DE SOMBREROS Y ROPA PARA EL CONEJITO
+           ========================================================================== */
+        const BUNNY_WARDROBE_ITEMS = [
+            { id: 'hat_none', slot: 'hat', name: 'Sin sombrero', price: 0, emoji: '🐇' },
+            { id: 'hat_cap', name: 'Gorra Espacial Azul', price: 10, emoji: '🧢' },
+            { id: 'hat_wizard', name: 'Sombrero Mágico', price: 20, emoji: '🎩' },
+            { id: 'hat_crown', name: 'Corona Dorada', price: 35, emoji: '👑' },
+
+            { id: 'outfit_none', slot: 'outfit', name: 'Traje Base Naranja', price: 0, emoji: '🧡' },
+            { id: 'outfit_emerald', name: 'Capa Esmeralda', price: 12, emoji: '🧥' },
+            { id: 'outfit_ruby', name: 'Traje Rubí Estelar', price: 25, emoji: '❤️' },
+            { id: 'outfit_royal', name: 'Túnica Violeta Real', price: 40, emoji: '💜' }
+        ];
+
+        function renderBunnySVG(hatId = 'hat_none', outfitId = 'outfit_none') {
+            const outfitColors = {
+                outfit_none: { fill: '#F59E0B', stroke: '#D97706' },
+                outfit_emerald: { fill: '#10B981', stroke: '#047857' },
+                outfit_ruby: { fill: '#F43F5E', stroke: '#BE123C' },
+                outfit_royal: { fill: '#8B5CF6', stroke: '#5B21B6' }
+            };
+            const suit = outfitColors[outfitId] || outfitColors.outfit_none;
+
+            let hatSVG = '';
+            if (hatId === 'hat_cap') {
+                hatSVG = `
+                    <path d="M36 42 C36 26, 84 26, 84 42 Z" fill="#2563EB" stroke="#1E40AF" stroke-width="3"/>
+                    <rect x="34" y="39" width="60" height="7" rx="3.5" fill="#38BDF8" stroke="#1D4ED8" stroke-width="2"/>
+                `;
+            } else if (hatId === 'hat_wizard') {
+                hatSVG = `
+                    <polygon points="60,4 32,40 88,40" fill="#7C3AED" stroke="#4C1D95" stroke-width="3"/>
+                    <ellipse cx="60" cy="40" rx="34" ry="7" fill="#A78BFA" stroke="#4C1D95" stroke-width="2.5"/>
+                    <circle cx="60" cy="24" r="4" fill="#FDE047"/>
+                `;
+            } else if (hatId === 'hat_crown') {
+                hatSVG = `
+                    <polygon points="36,40 32,18 48,30 60,14 72,30 88,18 84,40" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
+                    <circle cx="60" cy="31" r="4" fill="#EF4444"/>
+                `;
+            }
+
             return `
             <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
                 <circle cx="60" cy="68" r="42" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="3" />
@@ -364,9 +461,7 @@
                 <ellipse cx="42" cy="25" rx="5" ry="16" transform="rotate(-12 42 25)" fill="#F472B6"/>
                 <ellipse cx="78" cy="24" rx="10" ry="24" transform="rotate(12 78 24)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
                 <ellipse cx="78" cy="25" rx="5" ry="16" transform="rotate(12 78 25)" fill="#F472B6"/>
-                <line x1="60" y1="26" x2="60" y2="10" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="60" cy="8" r="6" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
-                <path d="M30 98 C30 82, 90 82, 90 98 Z" fill="#F59E0B" stroke="#D97706" stroke-width="3"/>
+                <path d="M28 98 C28 80, 92 80, 92 98 Z" fill="${suit.fill}" stroke="${suit.stroke}" stroke-width="3"/>
                 <circle cx="60" cy="92" r="7" fill="#38BDF8" stroke="#FFF" stroke-width="2"/>
                 <circle cx="60" cy="64" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
                 <circle cx="48" cy="58" r="5.5" fill="#0F172A"/>
@@ -375,12 +470,24 @@
                 <circle cx="70.5" cy="56" r="2" fill="#FFFFFF"/>
                 <polygon points="56,65 64,65 60,70" fill="#F43F5E"/>
                 <path d="M52 72 Q60 79 68 72" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+                ${hatSVG}
             </svg>`;
+        }
+
+        function refreshAllBunnyAvatars() {
+            const svg = renderBunnySVG(state.equippedHat, state.equippedOutfit);
+            ['welcome-leo-svg', 'level-leo-svg', 'report-leo-svg', 'wardrobe-leo-preview'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = svg;
+            });
+            const hubStars = document.getElementById('hub-stars-count');
+            if (hubStars) hubStars.textContent = state.stars;
+            const hudStars = document.getElementById('hud-stars-total');
+            if (hudStars) hudStars.textContent = state.stars;
         }
 
         /* ==========================================================================
            GENERADOR DE 6 NIVELES (NIVEL 0 A NIVEL 5) × 10 EJERCICIOS CADA UNO
-           DIFICULTAD PROGRESIVA POR NIVEL Y DENTRO DE CADA NIVEL
            ========================================================================== */
         const LEVEL_META = [
             { level: 0, name: 'Nivel 0 • Inicio Cósmico', desc: 'Sumas y restas básicas hasta 20', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
@@ -398,9 +505,7 @@
             while (set.size < 4) {
                 const d = deltas[idx % deltas.length] + (idx >= deltas.length ? idx : 0);
                 const candidate = correctVal + d;
-                if (candidate >= minVal && candidate !== correctVal) {
-                    set.add(candidate);
-                }
+                if (candidate >= minVal && candidate !== correctVal) set.add(candidate);
                 idx++;
             }
             return Array.from(set).sort((a, b) => a - b);
@@ -499,9 +604,9 @@
         }
 
         /* ==========================================================================
-           PERSISTENCIA POR NOMBRE COMPLETO Y LISTA DE TODOS LOS ESTUDIANTES
+           PERSISTENCIA POR NOMBRE COMPLETO (NIVELES + ESTRELLAS + ROPA/GORROS)
            ========================================================================== */
-        const STORAGE_KEY = 'odisea_levels_0_5_progressive_v1';
+        const STORAGE_KEY = 'odisea_levels_0_5_wardrobe_v1';
 
         function normKey(name) {
             return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -518,6 +623,17 @@
 
         function getProfile(name) {
             return loadAllProfiles()[normKey(name)] || null;
+        }
+
+        function persistCurrentStudent() {
+            if (!state.studentName) return;
+            saveProfile(state.studentName, {
+                levelProgress: state.levelProgress,
+                stars: state.stars,
+                ownedItems: state.ownedItems,
+                equippedHat: state.equippedHat,
+                equippedOutfit: state.equippedOutfit
+            });
         }
 
         function saveProfile(name, data) {
@@ -543,11 +659,8 @@
         function getHighestUnlockedLevel(progressObj) {
             let maxLvl = 0;
             for (let i = 1; i <= 5; i++) {
-                if (progressObj && progressObj[i - 1] && progressObj[i - 1].completed) {
-                    maxLvl = i;
-                } else {
-                    break;
-                }
+                if (progressObj && progressObj[i - 1] && progressObj[i - 1].completed) maxLvl = i;
+                else break;
             }
             return maxLvl;
         }
@@ -576,7 +689,7 @@
             profiles.forEach((prof) => {
                 const prog = prof.levelProgress || {};
                 const completedCount = Object.values(prog).filter(p => p && p.completed).length;
-                const totalCorrect = Object.values(prog).reduce((acc, p) => acc + (p && p.correct ? p.correct : 0), 0);
+                const starsVal = prof.stars ?? 0;
                 const maxUnlocked = getHighestUnlockedLevel(prog);
                 const isSelected = state.studentName && normKey(state.studentName) === normKey(prof.fullName);
 
@@ -594,7 +707,7 @@
                             🧑‍🚀 ${prof.fullName}
                         </div>
                         <div class="text-xs font-semibold text-slate-600 mt-0.5">
-                            Completados: <strong class="text-emerald-700">${completedCount}/6 niveles</strong> • Aciertos: <strong class="text-indigo-700">${totalCorrect}</strong> • Desbloqueado hasta: <strong>Nivel ${maxUnlocked}</strong>
+                            Niveles: <strong class="text-emerald-700">${completedCount}/6</strong> • ⭐ <strong class="text-amber-700">${starsVal}</strong> • Hasta Nivel <strong>${maxUnlocked}</strong>
                         </div>
                     </div>
                     <span class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
@@ -620,11 +733,17 @@
             studentName: '',
             levelsData: [],
             levelProgress: {},
+            stars: 0,
+            ownedItems: ['hat_none', 'outfit_none'],
+            equippedHat: 'hat_none',
+            equippedOutfit: 'outfit_none',
             currentLevel: 0,
             currentExerciseIdx: 0,
             attemptsLeft: 2,
+            hintUsedCurrent: false,
             levelCorrect: 0,
             levelMissed: 0,
+            levelStarsEarned: 0,
             lockedExercise: false,
             soundEnabled: true,
             preferredVoice: null
@@ -750,7 +869,7 @@
         }
 
         /* ==========================================================================
-           FLUJO DE NIVELES 0 A 5 CON BLOQUEO PROGRESIVO
+           FLUJO DE NIVELES 0 A 5 CON 0-5 ESTRELLAS POR RESPUESTA
            ========================================================================== */
         function identifyStudentProfile() {
             initAudio();
@@ -766,12 +885,16 @@
             state.studentName = name;
             state.levelsData = createLevelsData(name);
             const saved = getProfile(name);
+
             state.levelProgress = saved?.levelProgress || {};
+            state.stars = saved?.stars ?? 0;
+            state.ownedItems = saved?.ownedItems || ['hat_none', 'outfit_none'];
+            state.equippedHat = saved?.equippedHat || 'hat_none';
+            state.equippedOutfit = saved?.equippedOutfit || 'outfit_none';
 
-            if (!saved) {
-                saveProfile(name, { levelProgress: {} });
-            }
+            if (!saved) persistCurrentStudent();
 
+            refreshAllBunnyAvatars();
             renderRegisteredStudentsList();
             renderLevelsHub();
             playTone('ok');
@@ -781,13 +904,13 @@
             document.getElementById('student-hub-panel').classList.remove('hidden');
             document.getElementById('hub-student-fullname').textContent = state.studentName;
             document.getElementById('hub-lock-notice').classList.add('hidden');
+            refreshAllBunnyAvatars();
 
             const completedCount = Object.values(state.levelProgress).filter(p => p && p.completed).length;
-            const totalCorrect = Object.values(state.levelProgress).reduce((acc, p) => acc + (p && p.correct ? p.correct : 0), 0);
             const maxUnlocked = getHighestUnlockedLevel(state.levelProgress);
 
             document.getElementById('hub-student-summary-line').textContent =
-                `Completados: ${completedCount}/6 niveles • Aciertos totales: ${totalCorrect} • Siguiente disponible: Nivel ${maxUnlocked}`;
+                `Niveles: ${completedCount}/6 • Estrellas disponibles: ${state.stars} ⭐ • Siguiente: Nivel ${maxUnlocked}`;
 
             const grid = document.getElementById('levels-0-to-5-grid');
             grid.innerHTML = '';
@@ -807,7 +930,7 @@
                                 ${lvlObj.name}
                             </span>
                             <span class="text-xs font-extrabold text-emerald-700">
-                                ${prog && prog.completed ? `✅ ${prog.correct}/10` : '🔓 Disponible'}
+                                ${prog && prog.completed ? `✅ ${prog.correct}/10 (+${prog.starsEarned ?? 0}⭐)` : '🔓 Disponible'}
                             </span>
                         </div>
                         <div class="text-xs sm:text-sm font-semibold text-slate-600">${lvlObj.desc}</div>
@@ -860,6 +983,7 @@
             state.currentExerciseIdx = 0;
             state.levelCorrect = 0;
             state.levelMissed = 0;
+            state.levelStarsEarned = 0;
 
             document.getElementById('screen-welcome').classList.add('hidden');
             document.getElementById('screen-level-summary').classList.add('hidden');
@@ -869,11 +993,13 @@
             lvlSec.classList.remove('hidden');
             lvlSec.classList.add('flex');
 
+            refreshAllBunnyAvatars();
             loadExercise();
         }
 
         function loadExercise() {
             state.attemptsLeft = 2;
+            state.hintUsedCurrent = false;
             state.lockedExercise = false;
             hideExerciseHint();
 
@@ -883,13 +1009,14 @@
 
             document.getElementById('hud-level-badge').textContent = lvlObj.name;
             document.getElementById('hud-attempts-badge').textContent = `Intentos: 2 / 2`;
+            document.getElementById('hud-stars-total').textContent = state.stars;
             document.getElementById('hud-level-score').textContent = `Aciertos: ${state.levelCorrect} / ${totalInLevel}`;
             document.getElementById('exercise-topic-tag').textContent = `Nivel ${state.currentLevel} • Ejercicio ${state.currentExerciseIdx + 1} de ${totalInLevel}`;
             document.getElementById('level-progress-label').textContent = `Ejercicio ${state.currentExerciseIdx + 1} de ${totalInLevel}`;
             document.getElementById('level-progress-fill').style.width = `${((state.currentExerciseIdx + 1) / totalInLevel) * 100}%`;
 
             document.getElementById('exercise-prompt-text').textContent = ex.prompt;
-            document.getElementById('exercise-feedback-line').textContent = `✨ Tienes 2 intentos. Si fallas una vez, verás una pista.`;
+            document.getElementById('exercise-feedback-line').textContent = `✨ 1.er intento = 5 ⭐ (4 ⭐ con pista) • 2.do intento = 2 ⭐ • 2 errores = 0 ⭐ y salto automático.`;
 
             const grid = document.getElementById('exercise-options-grid');
             grid.innerHTML = '';
@@ -918,14 +1045,28 @@
             if (chosenVal === ex.ans) {
                 state.lockedExercise = true;
                 state.levelCorrect += 1;
-                playTone('ok');
-                burstConfetti(25);
 
+                // Cálculo de estrellas entre 0 y 5 según intento y pista
+                let earnedStars = 5;
+                if (state.attemptsLeft === 2) {
+                    earnedStars = state.hintUsedCurrent ? 4 : 5;
+                } else {
+                    earnedStars = 2;
+                }
+
+                state.stars += earnedStars;
+                state.levelStarsEarned += earnedStars;
+                persistCurrentStudent();
+
+                playTone('ok');
+                burstConfetti(20 + earnedStars * 6);
+
+                document.getElementById('hud-stars-total').textContent = state.stars;
                 btnEl.className = 'py-4 px-5 rounded-2xl text-xl sm:text-2xl font-bold bg-emerald-500 text-white border-2 border-emerald-700 flex items-center justify-center';
                 document.querySelectorAll('#exercise-options-grid button').forEach(b => b.disabled = true);
-                document.getElementById('exercise-feedback-line').textContent = `🎉 ¡Muy bien! Respuesta correcta: ${ex.ans}.`;
+                document.getElementById('exercise-feedback-line').textContent = `🎉 ¡Correcto! Ganaste +${earnedStars} ${earnedStars === 1 ? 'estrella' : 'estrellas'} ⭐.`;
 
-                setTimeout(() => goNextExercise(), 800);
+                setTimeout(() => goNextExercise(), 850);
             } else {
                 state.attemptsLeft -= 1;
                 btnEl.disabled = true;
@@ -934,16 +1075,16 @@
 
                 if (state.attemptsLeft > 0) {
                     document.getElementById('hud-attempts-badge').textContent = `Intentos: 1 / 2`;
-                    document.getElementById('exercise-feedback-line').textContent = `💡 ${chosenVal} no es. Revisa la pista y usa tu último intento.`;
+                    document.getElementById('exercise-feedback-line').textContent = `💡 ${chosenVal} no es. Si aciertas en el 2.do intento ganarás 2 ⭐.`;
                     showExerciseHint(true);
                 } else {
                     state.lockedExercise = true;
                     state.levelMissed += 1;
                     document.getElementById('hud-attempts-badge').textContent = `Intentos: 0 / 2`;
                     document.querySelectorAll('#exercise-options-grid button').forEach(b => b.disabled = true);
-                    document.getElementById('exercise-feedback-line').textContent = `⏭️ Sin intentos restantes. Pasamos al siguiente ejercicio.`;
+                    document.getElementById('exercise-feedback-line').textContent = `⏭️ 2 errores consecutivos: 0 ⭐ en este reto. Saltamos al siguiente ejercicio.`;
 
-                    setTimeout(() => goNextExercise(), 850);
+                    setTimeout(() => goNextExercise(), 900);
                 }
             }
         }
@@ -960,12 +1101,16 @@
 
         function finishCurrentLevel() {
             const lvlNum = state.currentLevel;
+            const prev = state.levelProgress[lvlNum];
+            const prevStars = prev?.starsEarned ?? 0;
+
             state.levelProgress[lvlNum] = {
                 completed: true,
                 correct: state.levelCorrect,
-                missed: state.levelMissed
+                missed: state.levelMissed,
+                starsEarned: Math.max(prevStars, state.levelStarsEarned)
             };
-            saveProfile(state.studentName, { levelProgress: state.levelProgress });
+            persistCurrentStudent();
 
             document.getElementById('screen-level').classList.add('hidden');
             document.getElementById('screen-level').classList.remove('flex');
@@ -980,12 +1125,13 @@
             document.getElementById('summary-level-desc').textContent = `Aventurero: ${state.studentName}`;
             document.getElementById('summary-correct-count').textContent = `${state.levelCorrect} / 10`;
             document.getElementById('summary-missed-count').textContent = `${state.levelMissed} / 10`;
+            document.getElementById('summary-stars-earned').textContent = `+${state.levelStarsEarned} ⭐`;
 
             const unlockMsg = document.getElementById('summary-unlock-msg');
             if (lvlNum < 5) {
-                unlockMsg.textContent = `🔓 ¡Has desbloqueado el Nivel ${lvlNum + 1}!`;
+                unlockMsg.textContent = `🔓 ¡Has desbloqueado el Nivel ${lvlNum + 1}! Entra a la tienda para vestir a tu conejito.`;
             } else {
-                unlockMsg.textContent = `👑 ¡Has completado y desbloqueado todos los niveles (0 al 5)!`;
+                unlockMsg.textContent = `👑 ¡Has completado todos los niveles (0 al 5)!`;
             }
 
             const nextBtn = document.getElementById('btn-next-level-action');
@@ -1001,6 +1147,101 @@
             } else {
                 openFinalReportScreen();
             }
+        }
+
+        /* ==========================================================================
+           TIENDA DE SOMBREROS Y ROPA PARA EL CONEJITO
+           ========================================================================== */
+        function openBunnyWardrobeModal() {
+            playTone('ok');
+            const modal = document.getElementById('wardrobe-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderWardrobeUI();
+        }
+
+        function closeBunnyWardrobeModal() {
+            const modal = document.getElementById('wardrobe-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            refreshAllBunnyAvatars();
+        }
+
+        function renderWardrobeUI() {
+            refreshAllBunnyAvatars();
+            document.getElementById('wardrobe-stars-balance').textContent = state.stars;
+
+            const hatObj = BUNNY_WARDROBE_ITEMS.find(i => i.id === state.equippedHat) || BUNNY_WARDROBE_ITEMS[0];
+            const outfitObj = BUNNY_WARDROBE_ITEMS.find(i => i.id === state.equippedOutfit) || BUNNY_WARDROBE_ITEMS[4];
+            document.getElementById('wardrobe-equipped-label').textContent =
+                `Equipado: ${hatObj.emoji} ${hatObj.name} • ${outfitObj.emoji} ${outfitObj.name}`;
+
+            const hatsGrid = document.getElementById('wardrobe-hats-grid');
+            const outfitsGrid = document.getElementById('wardrobe-outfits-grid');
+            hatsGrid.innerHTML = '';
+            outfitsGrid.innerHTML = '';
+
+            BUNNY_WARDROBE_ITEMS.forEach((item) => {
+                const isOwned = state.ownedItems.includes(item.id);
+                const isEquipped = item.slot === 'hat' ? state.equippedHat === item.id : state.equippedOutfit === item.id;
+                const canAfford = state.stars >= item.price;
+
+                const card = document.createElement('div');
+                card.className = `p-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${
+                    isEquipped ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'
+                }`;
+
+                let actionBtnHTML = '';
+                if (isEquipped) {
+                    actionBtnHTML = `<span class="text-xs font-extrabold bg-emerald-200 text-emerald-900 px-3 py-1.5 rounded-xl">✅ Puesto</span>`;
+                } else if (isOwned) {
+                    actionBtnHTML = `<button onclick="equipWardrobeItem('${item.id}')" class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl">Ponerse</button>`;
+                } else {
+                    actionBtnHTML = `<button onclick="buyWardrobeItem('${item.id}')" ${!canAfford ? 'disabled' : ''} class="btn-3d ${canAfford ? 'btn-amber' : 'bg-slate-300 text-slate-500 cursor-not-allowed'} text-xs font-extrabold px-3 py-1.5 rounded-xl">Comprar (${item.price} ⭐)</button>`;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="font-bold text-sm text-slate-900">${item.emoji} ${item.name}</div>
+                        <div class="text-xs font-semibold text-slate-500">${item.price === 0 ? 'Gratis' : `Precio: ${item.price} ⭐`}</div>
+                    </div>
+                    ${actionBtnHTML}
+                `;
+
+                if (item.slot === 'hat') hatsGrid.appendChild(card);
+                else outfitsGrid.appendChild(card);
+            });
+        }
+
+        function buyWardrobeItem(itemId) {
+            const item = BUNNY_WARDROBE_ITEMS.find(i => i.id === itemId);
+            if (!item || state.ownedItems.includes(item.id)) return;
+            if (state.stars < item.price) {
+                playTone('err');
+                return;
+            }
+            state.stars -= item.price;
+            state.ownedItems.push(item.id);
+            if (item.slot === 'hat') state.equippedHat = item.id;
+            else state.equippedOutfit = item.id;
+
+            persistCurrentStudent();
+            playTone('ok');
+            burstConfetti(35);
+            renderWardrobeUI();
+            renderLevelsHub();
+        }
+
+        function equipWardrobeItem(itemId) {
+            const item = BUNNY_WARDROBE_ITEMS.find(i => i.id === itemId);
+            if (!item || !state.ownedItems.includes(item.id)) return;
+            if (item.slot === 'hat') state.equippedHat = item.id;
+            else state.equippedOutfit = item.id;
+
+            persistCurrentStudent();
+            playTone('ok');
+            renderWardrobeUI();
+            renderLevelsHub();
         }
 
         /* ==========================================================================
@@ -1032,6 +1273,7 @@
         }
 
         function showExerciseHint(autoSpeak = false) {
+            state.hintUsedCurrent = true;
             const ex = state.levelsData[state.currentLevel].exercises[state.currentExerciseIdx];
             document.getElementById('exercise-hint-box').classList.remove('hidden');
             document.getElementById('exercise-hint-text').textContent = ex.hint;
@@ -1069,6 +1311,7 @@
             rep.classList.remove('hidden');
             rep.classList.add('flex');
 
+            refreshAllBunnyAvatars();
             document.getElementById('report-student-heading').textContent = `Estudiante: ${state.studentName}`;
 
             const list = document.getElementById('report-levels-list');
@@ -1082,6 +1325,7 @@
                 const unlocked = isLevelUnlocked(lvlObj.level);
                 const c = prog ? prog.correct : 0;
                 const m = prog ? prog.missed : 0;
+                const st = prog ? (prog.starsEarned ?? 0) : 0;
                 if (prog && prog.completed) {
                     totalCorrect += c;
                     totalCompletedLevels += 1;
@@ -1096,7 +1340,7 @@
                     </div>
                     <div class="text-right text-xs font-extrabold">
                         ${prog && prog.completed
-                            ? `<span class="text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Aciertos: ${c}/10 • Sin superar: ${m}</span>`
+                            ? `<span class="text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Aciertos: ${c}/10 • Sin superar: ${m} • +${st}⭐</span>`
                             : unlocked
                                 ? `<span class="text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">Desbloqueado</span>`
                                 : `<span class="text-slate-500 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueado</span>`}
@@ -1135,7 +1379,7 @@
 
             ctxEl.fillStyle = '#FFFFFF';
             ctxEl.font = 'bold 24px Fredoka, sans-serif';
-            ctxEl.fillText(`Niveles completados: ${totalCompletedLevels} de 6`, w / 2, 215);
+            ctxEl.fillText(`Niveles completados: ${totalCompletedLevels} de 6 • Estrellas actuales: ${state.stars} ⭐`, w / 2, 215);
             ctxEl.fillText(`Aciertos acumulados: ${totalCorrect} de ${totalCompletedLevels * 10 || 60}`, w / 2, 260);
 
             const fecha = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -1154,11 +1398,7 @@
         }
 
         window.onload = function () {
-            const leo = getLeoSVG();
-            document.getElementById('welcome-leo-svg').innerHTML = leo;
-            document.getElementById('level-leo-svg').innerHTML = leo;
-            document.getElementById('report-leo-svg').innerHTML = leo;
-
+            refreshAllBunnyAvatars();
             renderRegisteredStudentsList();
 
             const input = document.getElementById('student-name-input');
