@@ -59,6 +59,13 @@
             box-shadow: 0 6px 0 0 #5B21B6;
             color: white;
         }
+        .btn-locked-card {
+            background-color: #E2E8F0;
+            border-color: #CBD5E1;
+            color: #64748B;
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
 
         .comic-bubble {
             position: relative;
@@ -126,7 +133,7 @@
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- ==========================================================================
-         PANTALLA 1: REGISTRO POR NOMBRE COMPLETO Y SELECCIÓN DE NIVELES (0 A 5)
+         PANTALLA 1: REGISTRO POR NOMBRE COMPLETO Y DESBLOQUEO PROGRESIVO (0 A 5)
          ========================================================================== -->
     <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-hidden">
         <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
@@ -135,14 +142,14 @@
             <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
 
             <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
-                🚀 Odisea Matemática • Niveles 0 a 5 (10 Ejercicios c/u)
+                🚀 Odisea Matemática • Niveles 0 a 5 (Desbloqueo Progresivo)
             </span>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
                 Las Misiones del Aventurero
             </h1>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Escribe tu <strong>nombre completo</strong> para guardar tu avance en los 6 niveles (60 ejercicios en total):
+                Escribe tu <strong>nombre completo</strong>. Al iniciar por primera vez comenzarás en el <strong>Nivel 0</strong> e irás desbloqueando los siguientes niveles uno por uno:
             </p>
 
             <div class="mt-4 flex flex-col sm:flex-row gap-2.5">
@@ -163,7 +170,7 @@
                 👆 ¡Por favor escribe tu nombre completo para continuar!
             </p>
 
-            <!-- PANEL DE NIVELES 0 A 5 -->
+            <!-- PANEL DE NIVELES 0 A 5 CON BLOQUEO PROGRESIVO -->
             <div id="student-hub-panel" class="hidden mt-6 pt-5 border-t-2 border-slate-200 text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-2xl p-3 mb-4">
                     <div>
@@ -176,6 +183,7 @@
                 </div>
 
                 <div id="levels-0-to-5-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <p id="hub-lock-notice" class="hidden text-center text-xs sm:text-sm font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded-xl py-2 px-3 mt-3"></p>
             </div>
         </div>
     </section>
@@ -260,7 +268,7 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 3: RESUMEN DEL NIVEL COMPLETADO
+         PANTALLA 3: RESUMEN DEL NIVEL COMPLETADO Y DESBLOQUEO DEL SIGUIENTE
          ========================================================================== -->
     <section id="screen-level-summary" class="hidden min-h-screen w-full items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white">
         <div class="max-w-xl w-full bg-white text-slate-900 rounded-[2rem] p-6 sm:p-8 border-4 border-emerald-400 shadow-2xl text-center">
@@ -270,6 +278,7 @@
             </span>
             <h2 id="summary-level-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"></h2>
             <p id="summary-level-desc" class="text-slate-600 font-semibold text-sm sm:text-base mt-1"></p>
+            <p id="summary-unlock-msg" class="text-sm font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl py-2 px-3 mt-3"></p>
 
             <div class="grid grid-cols-2 gap-3 my-5">
                 <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3.5">
@@ -470,9 +479,9 @@
         }
 
         /* ==========================================================================
-           PERSISTENCIA POR NOMBRE COMPLETO EN LOCALSTORAGE
+           PERSISTENCIA POR NOMBRE COMPLETO Y DESBLOQUEO SECUENCIAL (0 -> 1 -> ... -> 5)
            ========================================================================== */
-        const STORAGE_KEY = 'odisea_levels_0_5_v1';
+        const STORAGE_KEY = 'odisea_levels_0_5_progressive_v1';
 
         function normKey(name) {
             return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -505,13 +514,19 @@
             } catch (e) {}
         }
 
+        function isLevelUnlocked(levelNum) {
+            if (levelNum === 0) return true;
+            const prevProg = state.levelProgress[levelNum - 1];
+            return !!(prevProg && prevProg.completed);
+        }
+
         /* ==========================================================================
            ESTADO GLOBAL
            ========================================================================== */
         const state = {
             studentName: '',
             levelsData: [],
-            levelProgress: {}, // { 0: { completed: false, correct: 0, missed: 0 }, ... }
+            levelProgress: {}, // { 0: { completed: true, correct: 8, missed: 2 }, ... }
             currentLevel: 0,
             currentExerciseIdx: 0,
             attemptsLeft: 2,
@@ -642,7 +657,7 @@
         }
 
         /* ==========================================================================
-           FLUJO DE NIVELES 0 A 5
+           FLUJO DE NIVELES 0 A 5 CON BLOQUEO PROGRESIVO
            ========================================================================== */
         function identifyStudentProfile() {
             initAudio();
@@ -669,27 +684,53 @@
         function renderLevelsHub() {
             document.getElementById('student-hub-panel').classList.remove('hidden');
             document.getElementById('hub-student-fullname').textContent = state.studentName;
+            document.getElementById('hub-lock-notice').classList.add('hidden');
 
             const grid = document.getElementById('levels-0-to-5-grid');
             grid.innerHTML = '';
 
             state.levelsData.forEach((lvlObj) => {
                 const prog = state.levelProgress[lvlObj.level];
+                const unlocked = isLevelUnlocked(lvlObj.level);
+
                 const btn = document.createElement('button');
                 btn.type = 'button';
-                btn.className = 'btn-3d bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2';
-                btn.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${lvlObj.badgeClass}">
-                            ${lvlObj.name}
-                        </span>
-                        <span class="text-xs font-extrabold text-slate-700">
-                            ${prog && prog.completed ? `✅ ${prog.correct}/10` : '10 retos'}
-                        </span>
-                    </div>
-                    <div class="text-xs sm:text-sm font-semibold text-slate-600">${lvlObj.desc}</div>
-                `;
-                btn.onclick = () => startLevel(lvlObj.level);
+
+                if (unlocked) {
+                    btn.className = 'btn-3d bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2';
+                    btn.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${lvlObj.badgeClass}">
+                                ${lvlObj.name}
+                            </span>
+                            <span class="text-xs font-extrabold text-emerald-700">
+                                ${prog && prog.completed ? `✅ ${prog.correct}/10` : '🔓 Disponible'}
+                            </span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-600">${lvlObj.desc}</div>
+                    `;
+                    btn.onclick = () => startLevel(lvlObj.level);
+                } else {
+                    btn.className = 'btn-locked-card border-2 rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2';
+                    btn.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">
+                                ${lvlObj.name}
+                            </span>
+                            <span class="text-xs font-extrabold text-slate-600">
+                                🔒 Bloqueado
+                            </span>
+                        </div>
+                        <div class="text-xs font-semibold text-slate-500">Completa primero el Nivel ${lvlObj.level - 1} para desbloquearlo</div>
+                    `;
+                    btn.onclick = () => {
+                        playTone('err');
+                        const notice = document.getElementById('hub-lock-notice');
+                        notice.textContent = `🔒 El Nivel ${lvlObj.level} está bloqueado. Debes completar primero el Nivel ${lvlObj.level - 1}.`;
+                        notice.classList.remove('hidden');
+                    };
+                }
+
                 grid.appendChild(btn);
             });
         }
@@ -706,6 +747,10 @@
         }
 
         function startLevel(levelNum) {
+            if (!isLevelUnlocked(levelNum)) {
+                playTone('err');
+                return;
+            }
             playTone('ok');
             state.currentLevel = levelNum;
             state.currentExerciseIdx = 0;
@@ -832,6 +877,13 @@
             document.getElementById('summary-correct-count').textContent = `${state.levelCorrect} / 10`;
             document.getElementById('summary-missed-count').textContent = `${state.levelMissed} / 10`;
 
+            const unlockMsg = document.getElementById('summary-unlock-msg');
+            if (lvlNum < 5) {
+                unlockMsg.textContent = `🔓 ¡Has desbloqueado el Nivel ${lvlNum + 1}!`;
+            } else {
+                unlockMsg.textContent = `👑 ¡Has completado y desbloqueado todos los niveles (0 al 5)!`;
+            }
+
             const nextBtn = document.getElementById('btn-next-level-action');
             nextBtn.textContent = lvlNum < 5 ? `Ir al Nivel ${lvlNum + 1} ➔` : '📋 Ver Informe General';
 
@@ -923,6 +975,7 @@
 
             state.levelsData.forEach((lvlObj) => {
                 const prog = state.levelProgress[lvlObj.level];
+                const unlocked = isLevelUnlocked(lvlObj.level);
                 const c = prog ? prog.correct : 0;
                 const m = prog ? prog.missed : 0;
                 if (prog && prog.completed) {
@@ -940,7 +993,9 @@
                     <div class="text-right text-xs font-extrabold">
                         ${prog && prog.completed
                             ? `<span class="text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Aciertos: ${c}/10 • Sin superar: ${m}</span>`
-                            : `<span class="text-slate-500 bg-slate-200 px-2.5 py-1 rounded-lg">Pendiente</span>`}
+                            : unlocked
+                                ? `<span class="text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">Desbloqueado</span>`
+                                : `<span class="text-slate-500 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueado</span>`}
                     </div>
                 `;
                 list.appendChild(row);
