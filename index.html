@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Las Misiones del Aventurero: Niveles 0 a 5 + Misión Final</title>
+    <title>Las Misiones del Aventurero: Arcade 0–5 + Misión Final</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -133,7 +133,7 @@
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- ==========================================================================
-         PANTALLA 1: LISTA DE ESTUDIANTES + NUEVO INGRESO + NIVELES 0 A 5 + MISIÓN FINAL
+         PANTALLA 1: HUB DE ESTUDIANTES, NIVELES 0 A 5 Y MISIÓN FINAL QUIZ
          ========================================================================== -->
     <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-y-auto">
         <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
@@ -142,33 +142,29 @@
             <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
 
             <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
-                🚀 Odisea Matemática • Niveles 0 a 5 + Misión Final Quiz
+                🎮 Odisea Matemática • Arcade 0–5 + Misión Final Quiz
             </span>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
                 Las Misiones del Aventurero
             </h1>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Elige tu usuario de la lista o escribe tu <strong>nombre completo</strong>. Completa los niveles 0 a 5 para desbloquear la <strong>Misión Final tipo Quiz</strong>:
+                Elige tu usuario o escribe tu <strong>nombre completo</strong>. Misión 0 base, Misiones 1–5 en formato <strong>minijuego interactivo</strong> y Misión Final tipo <strong>Quiz</strong>:
             </p>
 
-            <!-- LISTA AUTOMÁTICA DE TODOS LOS ESTUDIANTES GUARDADOS -->
             <div id="registered-students-section" class="hidden mt-4 bg-slate-50 border-2 border-indigo-200 rounded-2xl p-3.5 text-left">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-indigo-900">
-                        👥 Estudiantes Registrados (Toca tu nombre para continuar)
+                        👥 Estudiantes Registrados
                     </span>
-                    <span id="registered-count-badge" class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">
-                        0
-                    </span>
+                    <span id="registered-count-badge" class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-0.5 rounded-full">0</span>
                 </div>
-                <div id="registered-students-list" class="max-h-44 overflow-y-auto space-y-2 pr-1"></div>
+                <div id="registered-students-list" class="max-h-40 overflow-y-auto space-y-2 pr-1"></div>
             </div>
 
-            <!-- CAMPO PARA NUEVO ESTUDIANTE -->
             <div class="mt-4 text-left">
                 <label for="student-name-input" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-1.5">
-                    ✨ Registrar nuevo estudiante (o escribir nombre):
+                    ✨ Registrar nuevo estudiante:
                 </label>
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <input
@@ -186,10 +182,9 @@
                 </div>
             </div>
             <p id="name-error-msg" class="hidden text-rose-600 font-bold text-sm mt-2">
-                👆 ¡Por favor selecciona un estudiante de la lista o escribe un nombre completo!
+                👆 ¡Selecciona un estudiante de la lista o escribe un nombre completo!
             </p>
 
-            <!-- PANEL DEL ESTUDIANTE SELECCIONADO CON NIVELES 0 A 5 + MISIÓN FINAL -->
             <div id="student-hub-panel" class="hidden mt-6 pt-5 border-t-2 border-slate-200 text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-2xl p-3 mb-4">
                     <div>
@@ -215,7 +210,7 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 2: EJERCICIOS DEL NIVEL ACTIVO O MISIÓN FINAL TIPO QUIZ
+         PANTALLA 2: ESCENARIO DE JUEGO (MISIÓN 0, ARCADES 1-5 Y QUIZ FINAL)
          ========================================================================== -->
     <section id="screen-level" class="hidden flex-1 flex-col max-w-4xl w-full mx-auto px-3 sm:px-5 py-3 justify-between gap-3">
         <header class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border-2 border-slate-200 flex flex-col gap-2.5">
@@ -226,7 +221,7 @@
                         <span>Mapa</span>
                     </button>
                     <span id="hud-level-badge" class="bg-indigo-100 text-indigo-950 border border-indigo-200 px-3 py-1 rounded-2xl font-extrabold text-xs sm:text-sm">
-                        Nivel 0
+                        Misión 0
                     </span>
                 </div>
 
@@ -240,7 +235,7 @@
                     <span id="hud-level-score" class="bg-emerald-100 text-emerald-900 border border-emerald-300 px-3 py-1 rounded-2xl font-extrabold text-xs sm:text-sm">
                         Aciertos: 0 / 10
                     </span>
-                    <button onclick="speakCurrentExercise()" title="Escuchar ejercicio" class="btn-3d btn-blue px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm">
+                    <button onclick="speakCurrentExercise()" title="Escuchar reto" class="btn-3d btn-blue px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm">
                         🔊
                     </button>
                     <button onclick="toggleMute()" id="mute-btn" title="Silenciar o activar audio" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm border-2 border-slate-200">
@@ -254,56 +249,58 @@
                     <div id="level-progress-fill" class="h-full bg-gradient-to-r from-emerald-400 via-teal-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 10%;"></div>
                 </div>
                 <span id="level-progress-label" class="text-xs font-extrabold text-slate-600 whitespace-nowrap">
-                    Ejercicio 1 de 10
+                    Reto 1 de 10
                 </span>
             </div>
         </header>
 
-        <main class="bg-white rounded-[2rem] p-5 sm:p-7 border-4 border-indigo-400 shadow-xl flex-1 flex flex-col justify-between">
+        <main class="bg-white rounded-[2rem] p-4 sm:p-6 border-4 border-indigo-400 shadow-xl flex-1 flex flex-col justify-between">
             <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span id="exercise-topic-tag" class="bg-sky-100 text-sky-900 border border-sky-300 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase">
-                        Ejercicio 1
+                        Reto 1
                     </span>
                     <button onclick="showExerciseHint(false)" class="btn-3d btn-amber text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-xl flex items-center gap-1">
                         <span>💡</span> <span>Pista</span>
                     </button>
                 </div>
 
-                <div class="comic-bubble p-4 sm:p-5 flex items-center gap-4 mb-6">
-                    <div id="level-leo-svg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex-shrink-0 leo-float"></div>
+                <div class="comic-bubble p-3.5 sm:p-4 flex items-center gap-3.5 mb-4">
+                    <div id="level-leo-svg" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex-shrink-0 leo-float"></div>
                     <div class="flex-1">
-                        <p id="exercise-prompt-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug"></p>
-                        <p id="exercise-feedback-line" class="text-xs sm:text-sm font-semibold text-indigo-700 mt-1.5">
+                        <p id="exercise-prompt-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug"></p>
+                        <p id="exercise-feedback-line" class="text-xs sm:text-sm font-semibold text-indigo-700 mt-1">
                             ✨ 1.er intento = 5 ⭐ (4 ⭐ con pista) • 2.do intento = 2 ⭐ • 2 errores = 0 ⭐ y salto automático.
                         </p>
                     </div>
                 </div>
 
+                <!-- CONTENEDOR DINÁMICO: OPCIONES (MISIÓN 0 / QUIZ) O MINIJUEGO INTERACTIVO (MISIONES 1-5) -->
                 <div id="exercise-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                <div id="arcade-stage-container" class="hidden"></div>
 
-                <div id="exercise-hint-box" class="hidden mt-5 bg-sky-50 border-3 border-sky-400 rounded-2xl p-4 text-slate-900">
+                <div id="exercise-hint-box" class="hidden mt-4 bg-sky-50 border-3 border-sky-400 rounded-2xl p-3.5 text-slate-900">
                     <div class="flex items-center justify-between gap-2 mb-1">
-                        <span class="font-extrabold text-sky-950 text-sm sm:text-base">💡 Pista de apoyo (calcula el total):</span>
+                        <span class="font-extrabold text-sky-950 text-sm">💡 Pista de apoyo:</span>
                         <button onclick="hideExerciseHint()" class="text-xs font-bold bg-sky-200 hover:bg-sky-300 text-sky-950 px-2.5 py-1 rounded-lg">
                             Ocultar ✕
                         </button>
                     </div>
-                    <p id="exercise-hint-text" class="text-sm sm:text-base font-medium text-slate-800 mb-2.5"></p>
-                    <div id="exercise-hint-blocks" class="bg-white rounded-xl p-2.5 border border-sky-200 flex flex-wrap items-center justify-center gap-3"></div>
+                    <p id="exercise-hint-text" class="text-sm font-medium text-slate-800 mb-2"></p>
+                    <div id="exercise-hint-blocks" class="bg-white rounded-xl p-2 border border-sky-200 flex flex-wrap items-center justify-center gap-3"></div>
                 </div>
             </div>
         </main>
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 3: RESUMEN DE NIVEL O DIAGNÓSTICO DE LA MISIÓN FINAL TIPO QUIZ
+         PANTALLA 3: RESUMEN DE MISIÓN O DIAGNÓSTICO DE MISIÓN FINAL QUIZ
          ========================================================================== -->
     <section id="screen-level-summary" class="hidden min-h-screen w-full items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white overflow-y-auto">
         <div class="max-w-2xl w-full bg-white text-slate-900 rounded-[2rem] p-6 sm:p-8 border-4 border-emerald-400 shadow-2xl text-center my-6">
             <div class="text-5xl mb-2">🏆</div>
             <span id="summary-level-badge" class="bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full uppercase">
-                Nivel Completado
+                Misión Completada
             </span>
             <h2 id="summary-level-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"></h2>
             <p id="summary-level-desc" class="text-slate-600 font-semibold text-sm sm:text-base mt-1"></p>
@@ -319,22 +316,21 @@
                     <div id="summary-missed-count" class="text-2xl sm:text-3xl font-extrabold text-rose-900 mt-1">0 / 10</div>
                 </div>
                 <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
-                    <div class="text-xs font-bold text-amber-800 uppercase">Estrellas Ganadas</div>
+                    <div class="text-xs font-bold text-amber-800 uppercase">Estrellas</div>
                     <div id="summary-stars-earned" class="text-2xl sm:text-3xl font-extrabold text-amber-900 mt-1">0 ⭐</div>
                 </div>
             </div>
 
-            <!-- DIAGNÓSTICO DE APRENDIZAJE (VISIBLE EN LA MISIÓN FINAL TIPO QUIZ) -->
             <div id="quiz-skill-breakdown" class="hidden text-left bg-slate-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5">
                 <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-950 mb-2">
-                    📊 ¿Qué tanto aprendió el estudiante en la plataforma?
+                    📊 Diagnóstico de Aprendizaje en la Plataforma
                 </h3>
                 <div id="quiz-skill-rows" class="space-y-2 text-xs sm:text-sm"></div>
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <button id="btn-next-level-action" onclick="advanceToNextLevelOrReport()" class="btn-3d btn-emerald flex-1 py-4 px-5 rounded-2xl text-lg font-extrabold">
-                    Siguiente Nivel ➔
+                    Siguiente Misión ➔
                 </button>
                 <button onclick="openBunnyWardrobeModal()" class="btn-3d btn-amber py-4 px-4 rounded-2xl text-base font-extrabold">
                     🐰 Tienda
@@ -347,7 +343,7 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 4: INFORME GENERAL (NIVELES 0 A 5 + MISIÓN FINAL)
+         PANTALLA 4: INFORME GENERAL (PNG)
          ========================================================================== -->
     <section id="screen-report" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-950 text-white overflow-y-auto">
         <div class="max-w-3xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-amber-400 shadow-2xl text-center my-6">
@@ -359,7 +355,7 @@
 
             <h2 id="report-student-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"></h2>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Desempeño acumulado por etapa y resultado de la Misión Final tipo Quiz:
+                Desempeño acumulado por misión:
             </p>
 
             <div id="report-levels-list" class="my-5 space-y-2.5 text-left max-h-72 overflow-y-auto bg-slate-50 p-3.5 rounded-2xl border-2 border-slate-200"></div>
@@ -380,7 +376,7 @@
     </section>
 
     <!-- ==========================================================================
-         MODAL TIENDA DE SOMBREROS Y ROPA PARA EL CONEJITO
+         MODAL TIENDA DEL CONEJITO
          ========================================================================== -->
     <div id="wardrobe-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-4 border-amber-400 shadow-2xl max-h-[90vh] overflow-y-auto text-slate-900">
@@ -420,17 +416,14 @@
     </div>
 
     <script>
-        const FINAL_QUIZ_ID = 'final_quiz';
-
         /* ==========================================================================
-           CATÁLOGO DE SOMBREROS Y ROPA PARA EL CONEJITO
+           VESTIDOR DEL CONEJITO
            ========================================================================== */
         const BUNNY_WARDROBE_ITEMS = [
             { id: 'hat_none', slot: 'hat', name: 'Sin sombrero', price: 0, emoji: '🐇' },
             { id: 'hat_cap', name: 'Gorra Espacial Azul', price: 10, emoji: '🧢' },
             { id: 'hat_wizard', name: 'Sombrero Mágico', price: 20, emoji: '🎩' },
             { id: 'hat_crown', name: 'Corona Dorada', price: 35, emoji: '👑' },
-
             { id: 'outfit_none', slot: 'outfit', name: 'Traje Base Naranja', price: 0, emoji: '🧡' },
             { id: 'outfit_emerald', name: 'Capa Esmeralda', price: 12, emoji: '🧥' },
             { id: 'outfit_ruby', name: 'Traje Rubí Estelar', price: 25, emoji: '❤️' },
@@ -445,26 +438,14 @@
                 outfit_royal: { fill: '#8B5CF6', stroke: '#5B21B6' }
             };
             const suit = outfitColors[outfitId] || outfitColors.outfit_none;
-
             let hatSVG = '';
             if (hatId === 'hat_cap') {
-                hatSVG = `
-                    <path d="M36 42 C36 26, 84 26, 84 42 Z" fill="#2563EB" stroke="#1E40AF" stroke-width="3"/>
-                    <rect x="34" y="39" width="60" height="7" rx="3.5" fill="#38BDF8" stroke="#1D4ED8" stroke-width="2"/>
-                `;
+                hatSVG = `<path d="M36 42 C36 26, 84 26, 84 42 Z" fill="#2563EB" stroke="#1E40AF" stroke-width="3"/><rect x="34" y="39" width="60" height="7" rx="3.5" fill="#38BDF8" stroke="#1D4ED8" stroke-width="2"/>`;
             } else if (hatId === 'hat_wizard') {
-                hatSVG = `
-                    <polygon points="60,4 32,40 88,40" fill="#7C3AED" stroke="#4C1D95" stroke-width="3"/>
-                    <ellipse cx="60" cy="40" rx="34" ry="7" fill="#A78BFA" stroke="#4C1D95" stroke-width="2.5"/>
-                    <circle cx="60" cy="24" r="4" fill="#FDE047"/>
-                `;
+                hatSVG = `<polygon points="60,4 32,40 88,40" fill="#7C3AED" stroke="#4C1D95" stroke-width="3"/><ellipse cx="60" cy="40" rx="34" ry="7" fill="#A78BFA" stroke="#4C1D95" stroke-width="2.5"/><circle cx="60" cy="24" r="4" fill="#FDE047"/>`;
             } else if (hatId === 'hat_crown') {
-                hatSVG = `
-                    <polygon points="36,40 32,18 48,30 60,14 72,30 88,18 84,40" fill="#FACC15" stroke="#B45309" stroke-width="3"/>
-                    <circle cx="60" cy="31" r="4" fill="#EF4444"/>
-                `;
+                hatSVG = `<polygon points="36,40 32,18 48,30 60,14 72,30 88,18 84,40" fill="#FACC15" stroke="#B45309" stroke-width="3"/><circle cx="60" cy="31" r="4" fill="#EF4444"/>`;
             }
-
             return `
             <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
                 <circle cx="60" cy="68" r="42" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="3" />
@@ -498,15 +479,15 @@
         }
 
         /* ==========================================================================
-           GENERADOR DE NIVELES 0 A 5 (10 EJERCICIOS C/U) + MISIÓN FINAL QUIZ (12)
+           DATOS DE MISIONES 0 A 5 + MISIÓN FINAL QUIZ
            ========================================================================== */
         const LEVEL_META = [
-            { level: 0, name: 'Nivel 0 • Inicio Cósmico', desc: 'Sumas y restas básicas hasta 20', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
-            { level: 1, name: 'Nivel 1 • Explorador de Decenas', desc: 'Sumas y restas de 2 cifras sin reagrupar', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
-            { level: 2, name: 'Nivel 2 • Forjador de Reagrupación', desc: 'Sumas llevando y restas prestando', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300' },
-            { level: 3, name: 'Nivel 3 • Detective de 2 Pasos', desc: 'Datos intrusos y problemas de dos pasos', badgeClass: 'bg-purple-100 text-purple-900 border-purple-300' },
-            { level: 4, name: 'Nivel 4 • Navegante hasta 100', desc: 'Cálculos amplios, faltantes y diferencias', badgeClass: 'bg-orange-100 text-orange-900 border-orange-300' },
-            { level: 5, name: 'Nivel 5 • Comandante Supremo', desc: 'Retos compuestos y cadenas de alta exigencia', badgeClass: 'bg-rose-100 text-rose-900 border-rose-300' }
+            { level: 0, mode: 'choice', name: 'Misión 0 • Base Cósmica', desc: 'Sumas y restas básicas hasta 20', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
+            { level: 1, mode: 'mines_maze', name: 'Misión 1 • Laberinto Buscaminas', desc: 'Avanza por casillas evitando trampas hasta la respuesta', badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+            { level: 2, mode: 'shooter', name: 'Misión 2 • Disparo a la Respuesta', desc: 'Apunta y dispara al blanco con el resultado correcto', badgeClass: 'bg-amber-100 text-amber-900 border-amber-300' },
+            { level: 3, mode: 'reverse_shooter', name: 'Misión 3 • Disparo Inverso', desc: 'La plataforma da la respuesta; dispara al ejercicio correcto', badgeClass: 'bg-purple-100 text-purple-900 border-purple-300' },
+            { level: 4, mode: 'car_racer', name: 'Misión 4 • Pista de Carritos', desc: 'Conduce tu carrito y choca contra el resultado correcto', badgeClass: 'bg-orange-100 text-orange-900 border-orange-300' },
+            { level: 5, mode: 'pacman_hunt', name: 'Misión 5 • Caza-Estrellas (Pac-Man)', desc: 'Recorre el tablero atrapando la respuesta y esquivando patrullas', badgeClass: 'bg-rose-100 text-rose-900 border-rose-300' }
         ];
 
         function buildDistinctOptions(correctVal, minVal = 1) {
@@ -539,68 +520,68 @@
             ];
 
             const level1 = [
-                { n1: 21, n2: 14, op: '+', ans: 35, prompt: `${name}, calcula: 21 + 14 = ?`, hint: 'Suma decenas (20 + 10) y unidades (1 + 4).' },
-                { n1: 36, n2: 12, op: '-', ans: 24, prompt: `${name}, calcula: 36 − 12 = ?`, hint: 'Resta decenas (30 − 10) y unidades (6 − 2).' },
-                { n1: 24, n2: 15, op: '+', ans: 39, prompt: `${name}, sumaste 24 semillas y luego 15 más. ¿Cuántas hay?`, hint: 'Junta 20 + 10 y luego 4 + 5.' },
-                { n1: 48, n2: 23, op: '-', ans: 25, prompt: `${name}, había 48 cristales y entregaste 23. ¿Cuántos quedan?`, hint: 'Resta 40 − 20 y luego 8 − 3.' },
-                { n1: 32, n2: 26, op: '+', ans: 58, prompt: `${name}, resuelve: 32 + 26 = ?`, hint: 'Suma 30 + 20 por un lado y 2 + 6 por otro.' },
-                { n1: 57, n2: 34, op: '-', ans: 23, prompt: `${name}, resuelve: 57 − 34 = ?`, hint: 'A 57 quítale 30 y al resultado quítale 4.' },
-                { n1: 43, n2: 25, op: '+', ans: 68, prompt: `${name}, un cohete avanzó 43 km y luego 25 km. ¿Cuántos km recorrió?`, hint: 'Suma 40 + 20 en decenas y 3 + 5 en unidades.' },
-                { n1: 69, n2: 27, op: '-', ans: 42, prompt: `${name}, de 69 puntos perdiste 27. ¿Cuántos puntos conservas?`, hint: 'Resta 60 − 20 y 9 − 7.' },
-                { n1: 51, n2: 38, op: '+', ans: 89, prompt: `${name}, calcula: 51 + 38 = ?`, hint: 'Suma 50 + 30 y luego 1 + 8.' },
-                { n1: 86, n2: 44, op: '-', ans: 42, prompt: `${name}, calcula: 86 − 44 = ?`, hint: 'Resta 80 − 40 en decenas y 6 − 4 en unidades.' }
+                { n1: 21, n2: 14, op: '+', ans: 35, prompt: `${name}, [Buscaminas] Calcula 21 + 14 y llega a la casilla correcta evitando minas.`, hint: 'Suma 20 + 10 y 1 + 4.' },
+                { n1: 36, n2: 12, op: '-', ans: 24, prompt: `${name}, [Buscaminas] Calcula 36 − 12 y alcanza la casilla segura.`, hint: 'Resta 30 − 10 y 6 − 2.' },
+                { n1: 24, n2: 15, op: '+', ans: 39, prompt: `${name}, [Buscaminas] 24 semillas + 15 semillas: llega al valor correcto.`, hint: 'Junta 20 + 10 y 4 + 5.' },
+                { n1: 48, n2: 23, op: '-', ans: 25, prompt: `${name}, [Buscaminas] 48 cristales − 23 cristales: encuentra la casilla meta.`, hint: 'Resta 40 − 20 y 8 − 3.' },
+                { n1: 32, n2: 26, op: '+', ans: 58, prompt: `${name}, [Buscaminas] Resuelve 32 + 26 sin pisar casillas bomba.`, hint: 'Suma 30 + 20 y 2 + 6.' },
+                { n1: 57, n2: 34, op: '-', ans: 23, prompt: `${name}, [Buscaminas] Resuelve 57 − 34 y ve a su casilla.`, hint: '57 − 30 = 27; 27 − 4 = 23.' },
+                { n1: 43, n2: 25, op: '+', ans: 68, prompt: `${name}, [Buscaminas] Avance 43 + 25: ubica la casilla ganadora.`, hint: '40 + 20 = 60 y 3 + 5 = 8.' },
+                { n1: 69, n2: 27, op: '-', ans: 42, prompt: `${name}, [Buscaminas] De 69 quita 27 y llega a la respuesta.`, hint: '60 − 20 = 40 y 9 − 7 = 2.' },
+                { n1: 51, n2: 38, op: '+', ans: 89, prompt: `${name}, [Buscaminas] Calcula 51 + 38 en el tablero.`, hint: '50 + 30 = 80 y 1 + 8 = 9.' },
+                { n1: 86, n2: 44, op: '-', ans: 42, prompt: `${name}, [Buscaminas] Calcula 86 − 44 y llega a la meta.`, hint: '80 − 40 = 40 y 6 − 4 = 2.' }
             ];
 
             const level2 = [
-                { n1: 18, n2: 15, op: '+', ans: 33, prompt: `${name}, suma llevando: 18 + 15 = ?`, hint: 'Al sumar 8 + 5 se forma una decena extra; súmala a 10 + 10.' },
-                { n1: 32, n2: 17, op: '-', ans: 15, prompt: `${name}, resta prestando: 32 − 17 = ?`, hint: 'Quita primero 10 a 32 (queda 22) y luego resta 7.' },
-                { n1: 27, n2: 19, op: '+', ans: 46, prompt: `${name}, tenías 27 gemas y ganaste 19 más. ¿Cuántas tienes?`, hint: '27 + 20 = 47; como sumaste 1 de más, resta 1.' },
-                { n1: 44, n2: 28, op: '-', ans: 16, prompt: `${name}, había 44 baterías y se gastaron 28. ¿Cuántas quedan?`, hint: 'A 44 quítale 20 (queda 24) y luego resta 8.' },
-                { n1: 38, n2: 26, op: '+', ans: 64, prompt: `${name}, calcula: 38 + 26 = ?`, hint: 'Suma 30 + 20 = 50 y 8 + 6 = 14; luego júntalos.' },
-                { n1: 53, n2: 29, op: '-', ans: 24, prompt: `${name}, calcula: 53 − 29 = ?`, hint: 'A 53 quítale 30 y súmale 1.' },
-                { n1: 49, n2: 27, op: '+', ans: 76, prompt: `${name}, sumaste 49 y 27. ¿Cuál es el resultado?`, hint: '49 + 1 = 50; luego suma los 26 restantes a 50.' },
-                { n1: 61, n2: 36, op: '-', ans: 25, prompt: `${name}, tenías 61 litros de energía y usaste 36. ¿Cuántos quedan?`, hint: 'A 61 quítale 30 (queda 31) y luego quita 6.' },
-                { n1: 56, n2: 38, op: '+', ans: 94, prompt: `${name}, resuelve: 56 + 38 = ?`, hint: 'Suma 50 + 30 = 80 y 6 + 8 = 14.' },
-                { n1: 72, n2: 47, op: '-', ans: 25, prompt: `${name}, resuelve: 72 − 47 = ?`, hint: 'A 72 quítale 40 (queda 32) y luego quita 7.' }
+                { n1: 18, n2: 15, op: '+', ans: 33, prompt: `${name}, [Disparo] Dispara a la cápsula con el resultado de 18 + 15.`, hint: '18 + 10 = 28; 28 + 5 = 33.' },
+                { n1: 32, n2: 17, op: '-', ans: 15, prompt: `${name}, [Disparo] Dispara al número correcto de 32 − 17.`, hint: '32 − 10 = 22; 22 − 7 = 15.' },
+                { n1: 27, n2: 19, op: '+', ans: 46, prompt: `${name}, [Disparo] Dispara al total de 27 + 19.`, hint: '27 + 20 = 47; resta 1.' },
+                { n1: 44, n2: 28, op: '-', ans: 16, prompt: `${name}, [Disparo] Dispara al resultado de 44 − 28.`, hint: '44 − 20 = 24; 24 − 8 = 16.' },
+                { n1: 38, n2: 26, op: '+', ans: 64, prompt: `${name}, [Disparo] Dispara a la respuesta de 38 + 26.`, hint: '38 + 20 = 58; 58 + 6 = 64.' },
+                { n1: 53, n2: 29, op: '-', ans: 24, prompt: `${name}, [Disparo] Dispara al resultado de 53 − 29.`, hint: '53 − 30 = 23; suma 1.' },
+                { n1: 49, n2: 27, op: '+', ans: 76, prompt: `${name}, [Disparo] Dispara a la suma de 49 + 27.`, hint: '49 + 1 = 50; 50 + 26 = 76.' },
+                { n1: 61, n2: 36, op: '-', ans: 25, prompt: `${name}, [Disparo] Dispara al resultado de 61 − 36.`, hint: '61 − 30 = 31; 31 − 6 = 25.' },
+                { n1: 56, n2: 38, op: '+', ans: 94, prompt: `${name}, [Disparo] Dispara a la respuesta de 56 + 38.`, hint: '56 + 30 = 86; 86 + 8 = 94.' },
+                { n1: 72, n2: 47, op: '-', ans: 25, prompt: `${name}, [Disparo] Dispara al resultado de 72 − 47.`, hint: '72 − 40 = 32; 32 − 7 = 25.' }
             ];
 
             const level3 = [
-                { n1: 20, n2: 14, op: '+', ans: 34, prompt: `${name}, hay 20 robots, 5 gatos durmiendo (dato intruso) y 14 robots más. ¿Cuántos robots hay?`, hint: 'Ignora los 5 gatos y suma solo 20 + 14.' },
-                { n1: 35, n2: 12, op: '-', ans: 23, prompt: `${name}, había 35 monedas, 3 aves volando (dato intruso) y gastaste 12 monedas. ¿Cuántas quedan?`, hint: 'Ignora las aves y calcula 35 − 12.' },
-                { n1: 28, n2: 15, op: '+', ans: 43, prompt: `${name}, ganaste 18 y luego 10 (28 en total), y después sumaste 15 más. ¿Cuánto tienes?`, hint: 'Suma 28 + 15 juntando decenas y unidades.' },
-                { n1: 46, n2: 19, op: '-', ans: 27, prompt: `${name}, tenías 46 escudos, regalaste 19 y viste 2 nubes (dato intruso). ¿Cuántos escudos quedan?`, hint: 'Ignora las nubes y resta 46 − 19.' },
-                { n1: 34, n2: 24, op: '+', ans: 58, prompt: `${name}, reuniste 34 piezas, 6 árboles (dato intruso) y 24 piezas más. ¿Cuántas piezas son?`, hint: 'Suma 34 + 24 sin contar los árboles.' },
-                { n1: 60, n2: 25, op: '-', ans: 35, prompt: `${name}, una misión de 60 minutos lleva 25 minutos. ¿Cuántos minutos faltan?`, hint: 'Resta 60 − 20 y luego quita 5.' },
-                { n1: 42, n2: 29, op: '+', ans: 71, prompt: `${name}, tenías 42 puntos, sumaste 29 y viste 9 planetas lejanos (dato intruso). ¿Cuántos puntos tienes?`, hint: 'Suma 42 + 29.' },
-                { n1: 75, n2: 38, op: '-', ans: 37, prompt: `${name}, había 75 cápsulas y se enviaron 38. ¿Cuántas cápsulas quedan?`, hint: 'A 75 quítale 30 y luego resta 8.' },
-                { n1: 47, n2: 35, op: '+', ans: 82, prompt: `${name}, primer tramo: 47 km; segundo tramo: 35 km. ¿Cuántos km en total?`, hint: 'Suma 40 + 30 = 70 y 7 + 5 = 12.' },
-                { n1: 84, n2: 49, op: '-', ans: 35, prompt: `${name}, meta de 84 estrellas; ya lograste 49. ¿Cuántas estrellas faltan?`, hint: 'De 49 a 84: resta 84 − 40 = 44 y quita 9.' }
+                { n1: 20, n2: 14, op: '+', ans: 34, prompt: `${name}, [Disparo Inverso] Objetivo: 34. ¡Dispara a la operación que da 34!`, hint: 'Busca la suma que da 34.' },
+                { n1: 35, n2: 12, op: '-', ans: 23, prompt: `${name}, [Disparo Inverso] Objetivo: 23. ¡Dispara a la resta que da 23!`, hint: 'Busca la operación igual a 23.' },
+                { n1: 28, n2: 15, op: '+', ans: 43, prompt: `${name}, [Disparo Inverso] Objetivo: 43. ¡Dispara al ejercicio correcto!`, hint: '28 + 15 = 43.' },
+                { n1: 46, n2: 19, op: '-', ans: 27, prompt: `${name}, [Disparo Inverso] Objetivo: 27. ¡Dispara a la resta que da 27!`, hint: '46 − 19 = 27.' },
+                { n1: 34, n2: 24, op: '+', ans: 58, prompt: `${name}, [Disparo Inverso] Objetivo: 58. ¡Dispara a la suma correcta!`, hint: '34 + 24 = 58.' },
+                { n1: 60, n2: 25, op: '-', ans: 35, prompt: `${name}, [Disparo Inverso] Objetivo: 35. ¡Dispara al ejercicio que da 35!`, hint: '60 − 25 = 35.' },
+                { n1: 42, n2: 29, op: '+', ans: 71, prompt: `${name}, [Disparo Inverso] Objetivo: 71. ¡Dispara a la operación correcta!`, hint: '42 + 29 = 71.' },
+                { n1: 75, n2: 38, op: '-', ans: 37, prompt: `${name}, [Disparo Inverso] Objetivo: 37. ¡Dispara a la resta que da 37!`, hint: '75 − 38 = 37.' },
+                { n1: 47, n2: 35, op: '+', ans: 82, prompt: `${name}, [Disparo Inverso] Objetivo: 82. ¡Dispara a la suma que da 82!`, hint: '47 + 35 = 82.' },
+                { n1: 84, n2: 49, op: '-', ans: 35, prompt: `${name}, [Disparo Inverso] Objetivo: 35. ¡Dispara a la resta que da 35!`, hint: '84 − 49 = 35.' }
             ];
 
             const level4 = [
-                { n1: 45, n2: 37, op: '+', ans: 82, prompt: `${name}, calcula con precisión: 45 + 37 = ?`, hint: '45 + 30 = 75; 75 + 7 = 82.' },
-                { n1: 91, n2: 46, op: '-', ans: 45, prompt: `${name}, calcula con precisión: 91 − 46 = ?`, hint: '91 − 40 = 51; 51 − 6 = 45.' },
-                { n1: 54, n2: 38, op: '+', ans: 92, prompt: `${name}, en la nave 1 hay 54 cristales y en la nave 2 hay 38. ¿Cuántos hay en total?`, hint: 'Suma 50 + 30 = 80 y 4 + 8 = 12.' },
-                { n1: 83, n2: 57, op: '-', ans: 26, prompt: `${name}, había 83 bloques y usaron 57. ¿Cuántos bloques quedan?`, hint: '83 − 50 = 33; 33 − 7 = 26.' },
-                { n1: 62, n2: 29, op: '+', ans: 91, prompt: `${name}, resuelve: 62 + 29 = ?`, hint: '62 + 30 = 92; resta 1 porque sumaste 29.' },
-                { n1: 95, n2: 58, op: '-', ans: 37, prompt: `${name}, resuelve: 95 − 58 = ?`, hint: '95 − 50 = 45; 45 − 8 = 37.' },
-                { n1: 48, n2: 46, op: '+', ans: 94, prompt: `${name}, calcula: 48 + 46 = ?`, hint: '40 + 40 = 80 y 8 + 6 = 14.' },
-                { n1: 77, n2: 49, op: '-', ans: 28, prompt: `${name}, calcula: 77 − 49 = ?`, hint: '77 − 50 = 27; suma 1 porque restaste 50 en vez de 49.' },
-                { n1: 64, n2: 35, op: '+', ans: 99, prompt: `${name}, calcula: 64 + 35 = ?`, hint: 'Suma 60 + 30 = 90 y 4 + 5 = 9.' },
-                { n1: 100, n2: 64, op: '-', ans: 36, prompt: `${name}, el tanque tiene 100 unidades y se gastaron 64. ¿Cuánto queda?`, hint: 'Piensa cuánto le falta a 64 para llegar a 100.' }
+                { n1: 45, n2: 37, op: '+', ans: 82, prompt: `${name}, [Carritos] Choca contra el carril de 45 + 37.`, hint: '45 + 37 = 82.' },
+                { n1: 91, n2: 46, op: '-', ans: 45, prompt: `${name}, [Carritos] Conduce hacia el resultado de 91 − 46.`, hint: '91 − 46 = 45.' },
+                { n1: 54, n2: 38, op: '+', ans: 92, prompt: `${name}, [Carritos] Choca contra el total de 54 + 38.`, hint: '54 + 38 = 92.' },
+                { n1: 83, n2: 57, op: '-', ans: 26, prompt: `${name}, [Carritos] Toma el carril de 83 − 57.`, hint: '83 − 57 = 26.' },
+                { n1: 62, n2: 29, op: '+', ans: 91, prompt: `${name}, [Carritos] Choca con el resultado de 62 + 29.`, hint: '62 + 29 = 91.' },
+                { n1: 95, n2: 58, op: '-', ans: 37, prompt: `${name}, [Carritos] Dirige tu carrito a 95 − 58.`, hint: '95 − 58 = 37.' },
+                { n1: 48, n2: 46, op: '+', ans: 94, prompt: `${name}, [Carritos] Choca contra la respuesta de 48 + 46.`, hint: '48 + 46 = 94.' },
+                { n1: 77, n2: 49, op: '-', ans: 28, prompt: `${name}, [Carritos] Toma el carril correcto de 77 − 49.`, hint: '77 − 49 = 28.' },
+                { n1: 64, n2: 35, op: '+', ans: 99, prompt: `${name}, [Carritos] Choca contra 64 + 35.`, hint: '64 + 35 = 99.' },
+                { n1: 100, n2: 64, op: '-', ans: 36, prompt: `${name}, [Carritos] Conduce hacia el resultado de 100 − 64.`, hint: '100 − 64 = 36.' }
             ];
 
             const level5 = [
-                { n1: 36, n2: 28, op: '+', ans: 64, prompt: `${name}, [Reto Maestro 1] Tenías 24 y ganaste 12 (36); luego sumaste 28 más. ¿Total?`, hint: 'Calcula 36 + 28 agrupando decenas y unidades.' },
-                { n1: 88, n2: 39, op: '-', ans: 49, prompt: `${name}, [Reto Maestro 2] Había 88 sondas y se enviaron 39. ¿Cuántas quedan?`, hint: '88 − 40 = 48; suma 1 porque 39 es uno menos que 40.' },
-                { n1: 57, n2: 39, op: '+', ans: 96, prompt: `${name}, [Reto Maestro 3] Calcula: 57 + 39 = ?`, hint: '57 + 40 = 97; resta 1 porque sumaste 39.' },
-                { n1: 94, n2: 56, op: '-', ans: 38, prompt: `${name}, [Reto Maestro 4] Calcula: 94 − 56 = ?`, hint: '94 − 50 = 44; 44 − 6 = 38.' },
-                { n1: 49, n2: 48, op: '+', ans: 97, prompt: `${name}, [Reto Maestro 5] Suma ambos valores: 49 + 48 = ?`, hint: '50 + 50 = 100; resta 1 del 49 y 2 del 48.' },
-                { n1: 90, n2: 47, op: '-', ans: 43, prompt: `${name}, [Reto Maestro 6] Resta: 90 − 47 = ?`, hint: '90 − 40 = 50; 50 − 7 = 43.' },
-                { n1: 63, n2: 35, op: '+', ans: 98, prompt: `${name}, [Reto Maestro 7] Suma: 63 + 35 = ?`, hint: 'Suma 60 + 30 = 90 y 3 + 5 = 8.' },
-                { n1: 100, n2: 73, op: '-', ans: 27, prompt: `${name}, [Reto Maestro 8] De 100 restamos 73. ¿Cuál es el resultado?`, hint: 'A 100 quítale 70 (queda 30) y luego quita 3.' },
-                { n1: 58, n2: 41, op: '+', ans: 99, prompt: `${name}, [Reto Maestro 9] Calcula: 58 + 41 = ?`, hint: 'Suma 50 + 40 = 90 y 8 + 1 = 9.' },
-                { n1: 96, n2: 59, op: '-', ans: 37, prompt: `${name}, [Reto Maestro 10 Final] Calcula: 96 − 59 = ?`, hint: '96 − 60 = 36; suma 1 porque restaste 59.' }
+                { n1: 36, n2: 28, op: '+', ans: 64, prompt: `${name}, [Caza-Estrellas] Atrapa el orbe de 36 + 28 sin tocar patrullas.`, hint: '36 + 28 = 64.' },
+                { n1: 88, n2: 39, op: '-', ans: 49, prompt: `${name}, [Caza-Estrellas] Atrapa el resultado de 88 − 39.`, hint: '88 − 39 = 49.' },
+                { n1: 57, n2: 39, op: '+', ans: 96, prompt: `${name}, [Caza-Estrellas] Atrapa el orbe de 57 + 39.`, hint: '57 + 39 = 96.' },
+                { n1: 94, n2: 56, op: '-', ans: 38, prompt: `${name}, [Caza-Estrellas] Atrapa el resultado de 94 − 56.`, hint: '94 − 56 = 38.' },
+                { n1: 49, n2: 48, op: '+', ans: 97, prompt: `${name}, [Caza-Estrellas] Atrapa el orbe de 49 + 48.`, hint: '49 + 48 = 97.' },
+                { n1: 90, n2: 47, op: '-', ans: 43, prompt: `${name}, [Caza-Estrellas] Atrapa el resultado de 90 − 47.`, hint: '90 − 47 = 43.' },
+                { n1: 63, n2: 35, op: '+', ans: 98, prompt: `${name}, [Caza-Estrellas] Atrapa el orbe de 63 + 35.`, hint: '63 + 35 = 98.' },
+                { n1: 100, n2: 73, op: '-', ans: 27, prompt: `${name}, [Caza-Estrellas] Atrapa el resultado de 100 − 73.`, hint: '100 − 73 = 27.' },
+                { n1: 58, n2: 41, op: '+', ans: 99, prompt: `${name}, [Caza-Estrellas] Atrapa el orbe de 58 + 41.`, hint: '58 + 41 = 99.' },
+                { n1: 96, n2: 59, op: '-', ans: 37, prompt: `${name}, [Caza-Estrellas Final] Atrapa el resultado de 96 − 59.`, hint: '96 − 59 = 37.' }
             ];
 
             const rawLevels = [level0, level1, level2, level3, level4, level5];
@@ -617,20 +598,19 @@
         function createFinalQuizData(studentName) {
             const name = studentName || 'Aventurero';
             const questions = [
-                { skill: 'Sumas y restas básicas', n1: 9, n2: 7, op: '+', ans: 16, prompt: `${name}, [Quiz 1/12] Suma rápida: 9 + 7 = ?`, hint: '9 + 1 = 10; súmale los 6 que faltan.' },
-                { skill: 'Sumas y restas básicas', n1: 18, n2: 9, op: '-', ans: 9, prompt: `${name}, [Quiz 2/12] Resta rápida: 18 − 9 = ?`, hint: 'Piensa en el doble de 9.' },
-                { skill: 'Decenas sin reagrupar', n1: 34, n2: 23, op: '+', ans: 57, prompt: `${name}, [Quiz 3/12] Calcula: 34 + 23 = ?`, hint: 'Suma 30 + 20 en decenas y 4 + 3 en unidades.' },
-                { skill: 'Decenas sin reagrupar', n1: 78, n2: 35, op: '-', ans: 43, prompt: `${name}, [Quiz 4/12] Calcula: 78 − 35 = ?`, hint: 'Resta 70 − 30 y 8 − 5.' },
-                { skill: 'Reagrupación y préstamo', n1: 29, n2: 26, op: '+', ans: 55, prompt: `${name}, [Quiz 5/12] Suma reagrupando: 29 + 26 = ?`, hint: '29 + 1 = 30; suma los 25 restantes.' },
+                { skill: 'Sumas y restas básicas', n1: 9, n2: 7, op: '+', ans: 16, prompt: `${name}, [Quiz 1/12] Suma rápida: 9 + 7 = ?`, hint: '9 + 1 = 10; súmale 6.' },
+                { skill: 'Sumas y restas básicas', n1: 18, n2: 9, op: '-', ans: 9, prompt: `${name}, [Quiz 2/12] Resta rápida: 18 − 9 = ?`, hint: '9 + 9 = 18.' },
+                { skill: 'Decenas sin reagrupar', n1: 34, n2: 23, op: '+', ans: 57, prompt: `${name}, [Quiz 3/12] Calcula: 34 + 23 = ?`, hint: '30 + 20 y 4 + 3.' },
+                { skill: 'Decenas sin reagrupar', n1: 78, n2: 35, op: '-', ans: 43, prompt: `${name}, [Quiz 4/12] Calcula: 78 − 35 = ?`, hint: '70 − 30 y 8 − 5.' },
+                { skill: 'Reagrupación y préstamo', n1: 29, n2: 26, op: '+', ans: 55, prompt: `${name}, [Quiz 5/12] Suma reagrupando: 29 + 26 = ?`, hint: '29 + 1 = 30; 30 + 25 = 55.' },
                 { skill: 'Reagrupación y préstamo', n1: 64, n2: 38, op: '-', ans: 26, prompt: `${name}, [Quiz 6/12] Resta prestando: 64 − 38 = ?`, hint: '64 − 30 = 34; 34 − 8 = 26.' },
-                { skill: 'Datos intrusos y 2 pasos', n1: 32, n2: 18, op: '+', ans: 50, prompt: `${name}, [Quiz 7/12] Hay 32 estrellas, 4 cometas (dato intruso) y 18 estrellas más. ¿Total?`, hint: 'Suma solo 32 + 18.' },
-                { skill: 'Datos intrusos y 2 pasos', n1: 80, n2: 35, op: '-', ans: 45, prompt: `${name}, [Quiz 8/12] Meta de 80 puntos; llevas 35 y ves 2 naves (dato intruso). ¿Cuánto falta?`, hint: 'Resta 80 − 35.' },
+                { skill: 'Datos intrusos y 2 pasos', n1: 32, n2: 18, op: '+', ans: 50, prompt: `${name}, [Quiz 7/12] 32 estrellas, 4 cometas (intruso) y 18 más. ¿Total?`, hint: '32 + 18 = 50.' },
+                { skill: 'Datos intrusos y 2 pasos', n1: 80, n2: 35, op: '-', ans: 45, prompt: `${name}, [Quiz 8/12] Meta de 80; llevas 35 y 2 naves (intruso). ¿Cuánto falta?`, hint: '80 − 35 = 45.' },
                 { skill: 'Cálculos hasta 100', n1: 58, n2: 37, op: '+', ans: 95, prompt: `${name}, [Quiz 9/12] Resuelve: 58 + 37 = ?`, hint: '58 + 30 = 88; 88 + 7 = 95.' },
-                { skill: 'Cálculos hasta 100', n1: 100, n2: 57, op: '-', ans: 43, prompt: `${name}, [Quiz 10/12] Resuelve: 100 − 57 = ?`, hint: 'A 100 quítale 50 (queda 50) y luego 7.' },
+                { skill: 'Cálculos hasta 100', n1: 100, n2: 57, op: '-', ans: 43, prompt: `${name}, [Quiz 10/12] Resuelve: 100 − 57 = ?`, hint: '100 − 50 = 50; 50 − 7 = 43.' },
                 { skill: 'Retos compuestos', n1: 47, n2: 39, op: '+', ans: 86, prompt: `${name}, [Quiz 11/12] Suma compuesta: 47 + 39 = ?`, hint: '47 + 40 = 87; resta 1.' },
                 { skill: 'Retos compuestos', n1: 92, n2: 58, op: '-', ans: 34, prompt: `${name}, [Quiz 12/12] Resta final: 92 − 58 = ?`, hint: '92 − 50 = 42; 42 − 8 = 34.' }
             ];
-
             return questions.map((ex, idx) => ({
                 index: idx,
                 ...ex,
@@ -639,9 +619,9 @@
         }
 
         /* ==========================================================================
-           PERSISTENCIA POR NOMBRE COMPLETO (NIVELES + QUIZ FINAL + ESTRELLAS)
+           PERSISTENCIA Y ESTADO
            ========================================================================== */
-        const STORAGE_KEY = 'odisea_levels_0_5_final_quiz_v1';
+        const STORAGE_KEY = 'odisea_arcade_0_5_final_quiz_v1';
 
         function normKey(name) {
             return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -694,9 +674,7 @@
 
         function areAllBaseLevelsCompleted(progressObj) {
             for (let i = 0; i <= 5; i++) {
-                if (!progressObj || !progressObj[i] || !progressObj[i].completed) {
-                    return false;
-                }
+                if (!progressObj || !progressObj[i] || !progressObj[i].completed) return false;
             }
             return true;
         }
@@ -710,77 +688,12 @@
             return maxLvl;
         }
 
-        function renderRegisteredStudentsList() {
-            const all = loadAllProfiles();
-            const profiles = Object.values(all).sort((a, b) => {
-                const tA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
-                const tB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
-                return tB - tA;
-            });
-
-            const section = document.getElementById('registered-students-section');
-            const listEl = document.getElementById('registered-students-list');
-            const countBadge = document.getElementById('registered-count-badge');
-
-            if (profiles.length === 0) {
-                section.classList.add('hidden');
-                return;
-            }
-
-            section.classList.remove('hidden');
-            countBadge.textContent = `${profiles.length} ${profiles.length === 1 ? 'estudiante' : 'estudiantes'}`;
-            listEl.innerHTML = '';
-
-            profiles.forEach((prof) => {
-                const prog = prof.levelProgress || {};
-                const completedCount = Object.values(prog).filter(p => p && p.completed).length;
-                const starsVal = prof.stars ?? 0;
-                const quizDone = !!(prof.finalQuizResult && prof.finalQuizResult.completed);
-                const maxUnlocked = getHighestUnlockedLevel(prog);
-                const isSelected = state.studentName && normKey(state.studentName) === normKey(prof.fullName);
-
-                const itemBtn = document.createElement('button');
-                itemBtn.type = 'button';
-                itemBtn.className = `w-full p-3 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 ${
-                    isSelected
-                        ? 'bg-indigo-100 border-indigo-500 shadow-xs'
-                        : 'bg-white hover:bg-indigo-50 border-slate-200'
-                }`;
-
-                itemBtn.innerHTML = `
-                    <div class="min-w-0">
-                        <div class="font-extrabold text-sm sm:text-base text-slate-900 truncate">
-                            🧑‍🚀 ${prof.fullName}
-                        </div>
-                        <div class="text-xs font-semibold text-slate-600 mt-0.5">
-                            Niveles: <strong class="text-emerald-700">${completedCount}/6</strong> • Quiz Final: <strong class="text-purple-700">${quizDone ? `${prof.finalQuizResult.correct}/12` : 'Pendiente'}</strong> • ⭐ <strong class="text-amber-700">${starsVal}</strong> • Hasta Nivel <strong>${maxUnlocked}</strong>
-                        </div>
-                    </div>
-                    <span class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
-                        Elegir ➔
-                    </span>
-                `;
-
-                itemBtn.onclick = () => selectStudentFromList(prof.fullName);
-                listEl.appendChild(itemBtn);
-            });
-        }
-
-        function selectStudentFromList(fullName) {
-            document.getElementById('student-name-input').value = fullName;
-            document.getElementById('name-error-msg').classList.add('hidden');
-            identifyStudentProfile();
-        }
-
-        /* ==========================================================================
-           ESTADO GLOBAL
-           ========================================================================== */
         const state = {
             studentName: '',
             levelsData: [],
             finalQuizData: [],
             levelProgress: {},
-            finalQuizResult: null, // { completed, correct, missed, starsEarned, skillStats }
+            finalQuizResult: null,
             stars: 0,
             ownedItems: ['hat_none', 'outfit_none'],
             equippedHat: 'hat_none',
@@ -800,10 +713,9 @@
         };
 
         /* ==========================================================================
-           AUDIO Y VOZ
+           AUDIO, VOZ Y CONFETI
            ========================================================================== */
         let audioCtx = null;
-
         function initAudio() {
             if (!audioCtx) {
                 const AC = window.AudioContext || window.webkitAudioContext;
@@ -811,7 +723,6 @@
             }
             if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
         }
-
         function selectVoice() {
             if (!('speechSynthesis' in window)) return;
             const voices = window.speechSynthesis.getVoices();
@@ -822,7 +733,6 @@
             selectVoice();
             window.speechSynthesis.onvoiceschanged = selectVoice;
         }
-
         function speakText(text) {
             if (!state.soundEnabled || !('speechSynthesis' in window)) return;
             try {
@@ -834,7 +744,6 @@
                 window.speechSynthesis.speak(u);
             } catch (e) {}
         }
-
         function playTone(type) {
             if (!state.soundEnabled) return;
             try {
@@ -862,28 +771,19 @@
                 osc.stop(now + 0.26);
             } catch (e) {}
         }
-
         function toggleMute() {
             state.soundEnabled = !state.soundEnabled;
             document.getElementById('mute-btn').textContent = state.soundEnabled ? '🔔' : '🔕';
             if (!state.soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
         }
 
-        /* ==========================================================================
-           CONFETI
-           ========================================================================== */
         const cCanvas = document.getElementById('confetti-canvas');
         const cCtx = cCanvas.getContext('2d');
         let particles = [];
         let cAnim = null;
-
-        function resizeConfetti() {
-            cCanvas.width = window.innerWidth;
-            cCanvas.height = window.innerHeight;
-        }
+        function resizeConfetti() { cCanvas.width = window.innerWidth; cCanvas.height = window.innerHeight; }
         window.addEventListener('resize', resizeConfetti);
         resizeConfetti();
-
         function burstConfetti(n = 45) {
             const cols = ['#10B981', '#3B82F6', '#F59E0B', '#EC4899', '#8B5CF6'];
             for (let i = 0; i < n; i++) {
@@ -899,19 +799,12 @@
             }
             if (!cAnim) loopConfetti();
         }
-
         function loopConfetti() {
             cCtx.clearRect(0, 0, cCanvas.width, cCanvas.height);
             particles.forEach(p => {
-                p.x += p.vx;
-                p.y += p.vy;
-                p.vy += 0.35;
-                p.a -= 0.02;
-                cCtx.save();
-                cCtx.globalAlpha = Math.max(0, p.a);
-                cCtx.fillStyle = p.c;
-                cCtx.fillRect(p.x, p.y, p.s, p.s * 0.7);
-                cCtx.restore();
+                p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.a -= 0.02;
+                cCtx.save(); cCtx.globalAlpha = Math.max(0, p.a); cCtx.fillStyle = p.c;
+                cCtx.fillRect(p.x, p.y, p.s, p.s * 0.7); cCtx.restore();
             });
             particles = particles.filter(p => p.a > 0 && p.y < cCanvas.height + 20);
             if (particles.length > 0) cAnim = requestAnimationFrame(loopConfetti);
@@ -919,8 +812,50 @@
         }
 
         /* ==========================================================================
-           FLUJO DE NIVELES 0 A 5 + MISIÓN FINAL TIPO QUIZ
+           LISTA DE ESTUDIANTES Y HUB DE MISIONES
            ========================================================================== */
+        function renderRegisteredStudentsList() {
+            const all = loadAllProfiles();
+            const profiles = Object.values(all).sort((a, b) => {
+                const tA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+                const tB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+                return tB - tA;
+            });
+            const section = document.getElementById('registered-students-section');
+            const listEl = document.getElementById('registered-students-list');
+            const countBadge = document.getElementById('registered-count-badge');
+            if (profiles.length === 0) { section.classList.add('hidden'); return; }
+            section.classList.remove('hidden');
+            countBadge.textContent = `${profiles.length}`;
+            listEl.innerHTML = '';
+
+            profiles.forEach((prof) => {
+                const prog = prof.levelProgress || {};
+                const completedCount = Object.values(prog).filter(p => p && p.completed).length;
+                const starsVal = prof.stars ?? 0;
+                const quizDone = !!(prof.finalQuizResult && prof.finalQuizResult.completed);
+                const isSelected = state.studentName && normKey(state.studentName) === normKey(prof.fullName);
+
+                const itemBtn = document.createElement('button');
+                itemBtn.type = 'button';
+                itemBtn.className = `w-full p-2.5 rounded-xl border-2 text-left transition flex items-center justify-between gap-2 ${
+                    isSelected ? 'bg-indigo-100 border-indigo-500' : 'bg-white hover:bg-indigo-50 border-slate-200'
+                }`;
+                itemBtn.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-sm text-slate-900 truncate">🧑‍🚀 ${prof.fullName}</div>
+                        <div class="text-xs font-semibold text-slate-600">Misiones: <strong>${completedCount}/6</strong> • Quiz: <strong>${quizDone ? `${prof.finalQuizResult.correct}/12` : 'Pendiente'}</strong> • ⭐ <strong>${starsVal}</strong></div>
+                    </div>
+                    <span class="btn-3d btn-blue text-xs font-extrabold px-3 py-1 rounded-xl">Elegir ➔</span>
+                `;
+                itemBtn.onclick = () => {
+                    document.getElementById('student-name-input').value = prof.fullName;
+                    identifyStudentProfile();
+                };
+                listEl.appendChild(itemBtn);
+            });
+        }
+
         function identifyStudentProfile() {
             initAudio();
             const input = document.getElementById('student-name-input');
@@ -931,7 +866,6 @@
                 input.focus();
                 return;
             }
-
             state.studentName = name;
             state.levelsData = createLevelsData(name);
             state.finalQuizData = createFinalQuizData(name);
@@ -945,7 +879,6 @@
             state.equippedOutfit = saved?.equippedOutfit || 'outfit_none';
 
             if (!saved) persistCurrentStudent();
-
             refreshAllBunnyAvatars();
             renderRegisteredStudentsList();
             renderLevelsHub();
@@ -960,10 +893,8 @@
 
             const completedCount = Object.values(state.levelProgress).filter(p => p && p.completed).length;
             const quizDone = !!(state.finalQuizResult && state.finalQuizResult.completed);
-            const maxUnlocked = getHighestUnlockedLevel(state.levelProgress);
-
             document.getElementById('hub-student-summary-line').textContent =
-                `Niveles: ${completedCount}/6 • Misión Final: ${quizDone ? `${state.finalQuizResult.correct}/12` : 'Bloqueada/Pendiente'} • ⭐ ${state.stars}`;
+                `Misiones 0–5: ${completedCount}/6 • Misión Final Quiz: ${quizDone ? `${state.finalQuizResult.correct}/12` : 'Bloqueada/Pendiente'} • ⭐ ${state.stars}`;
 
             const grid = document.getElementById('levels-0-to-5-grid');
             grid.innerHTML = '';
@@ -971,7 +902,6 @@
             state.levelsData.forEach((lvlObj) => {
                 const prog = state.levelProgress[lvlObj.level];
                 const unlocked = isLevelUnlocked(lvlObj.level);
-
                 const btn = document.createElement('button');
                 btn.type = 'button';
 
@@ -979,12 +909,8 @@
                     btn.className = 'btn-3d bg-slate-50 hover:bg-indigo-50 border-2 border-slate-300 rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2';
                     btn.innerHTML = `
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${lvlObj.badgeClass}">
-                                ${lvlObj.name}
-                            </span>
-                            <span class="text-xs font-extrabold text-emerald-700">
-                                ${prog && prog.completed ? `✅ ${prog.correct}/10 (+${prog.starsEarned ?? 0}⭐)` : '🔓 Disponible'}
-                            </span>
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full border ${lvlObj.badgeClass}">${lvlObj.name}</span>
+                            <span class="text-xs font-extrabold text-emerald-700">${prog && prog.completed ? `✅ ${prog.correct}/10 (+${prog.starsEarned ?? 0}⭐)` : '🔓 Jugar'}</span>
                         </div>
                         <div class="text-xs sm:text-sm font-semibold text-slate-600">${lvlObj.desc}</div>
                     `;
@@ -993,27 +919,21 @@
                     btn.className = 'btn-locked-card border-2 rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2';
                     btn.innerHTML = `
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">
-                                ${lvlObj.name}
-                            </span>
-                            <span class="text-xs font-extrabold text-slate-600">
-                                🔒 Bloqueado
-                            </span>
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">${lvlObj.name}</span>
+                            <span class="text-xs font-extrabold text-slate-600">🔒 Bloqueada</span>
                         </div>
-                        <div class="text-xs font-semibold text-slate-500">Completa primero el Nivel ${lvlObj.level - 1} para desbloquearlo</div>
+                        <div class="text-xs font-semibold text-slate-500">Completa primero la Misión ${lvlObj.level - 1}</div>
                     `;
                     btn.onclick = () => {
                         playTone('err');
                         const notice = document.getElementById('hub-lock-notice');
-                        notice.textContent = `🔒 El Nivel ${lvlObj.level} está bloqueado. Debes completar primero el Nivel ${lvlObj.level - 1}.`;
+                        notice.textContent = `🔒 Debes completar la Misión ${lvlObj.level - 1} para desbloquear la Misión ${lvlObj.level}.`;
                         notice.classList.remove('hidden');
                     };
                 }
-
                 grid.appendChild(btn);
             });
 
-            // TARJETA DE MISIÓN FINAL TIPO QUIZ (SOLO DESBLOQUEA AL COMPLETAR NIVELES 0 A 5)
             const finalContainer = document.getElementById('final-mission-card-container');
             const allBaseDone = areAllBaseLevelsCompleted(state.levelProgress);
             const finalBtn = document.createElement('button');
@@ -1024,47 +944,30 @@
                 finalBtn.className = 'btn-3d w-full bg-gradient-to-r from-amber-100 via-yellow-50 to-purple-100 border-3 border-amber-400 rounded-2xl p-4 text-left flex items-center justify-between gap-3';
                 finalBtn.innerHTML = `
                     <div>
-                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950">
-                            🏅 Misión Final • Quiz Evaluativo (12 Preguntas)
-                        </span>
-                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
-                            Evaluación General de Aprendizaje de la Plataforma
-                        </div>
-                        <div class="text-xs font-semibold text-slate-700">
-                            ${qRes && qRes.completed ? `Completada: ${qRes.correct}/12 aciertos • +${qRes.starsEarned} ⭐` : 'Desbloqueada: mide todo lo aprendido en los niveles 0 a 5'}
-                        </div>
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950">🏅 Misión Final • Quiz Evaluativo (12)</span>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">Evaluación General de Aprendizaje</div>
+                        <div class="text-xs font-semibold text-slate-700">${qRes && qRes.completed ? `Completada: ${qRes.correct}/12 (${qRes.masteryPct}%) • +${qRes.starsEarned} ⭐` : 'Desbloqueada: mide todo lo aprendido en la plataforma'}</div>
                     </div>
-                    <span class="btn-3d btn-emerald text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap">
-                        ${qRes && qRes.completed ? 'Repetir Quiz ➔' : 'Iniciar Quiz ➔'}
-                    </span>
+                    <span class="btn-3d btn-emerald text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap">${qRes && qRes.completed ? 'Repetir Quiz ➔' : 'Iniciar Quiz ➔'}</span>
                 `;
                 finalBtn.onclick = () => startFinalQuiz();
             } else {
                 finalBtn.className = 'btn-locked-card w-full border-2 border-dashed border-slate-300 rounded-2xl p-4 text-left flex items-center justify-between gap-3';
                 finalBtn.innerHTML = `
                     <div>
-                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">
-                            🔒 Misión Final • Quiz Evaluativo
-                        </span>
-                        <div class="text-sm font-bold text-slate-600 mt-1">
-                            Evaluación General de Aprendizaje (${completedCount}/6 niveles completados)
-                        </div>
-                        <div class="text-xs text-slate-500">
-                            Se desbloquea automáticamente al terminar y desbloquear todos los niveles (0 al 5).
-                        </div>
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">🔒 Misión Final • Quiz Evaluativo</span>
+                        <div class="text-sm font-bold text-slate-600 mt-1">Evaluación General de Aprendizaje (${completedCount}/6 misiones)</div>
+                        <div class="text-xs text-slate-500">Se desbloquea al completar todas las misiones de la 0 a la 5.</div>
                     </div>
-                    <span class="text-xs font-extrabold bg-slate-200 text-slate-600 px-3 py-1.5 rounded-xl">
-                        🔒 Bloqueada
-                    </span>
+                    <span class="text-xs font-extrabold bg-slate-200 text-slate-600 px-3 py-1.5 rounded-xl">🔒 Bloqueada</span>
                 `;
                 finalBtn.onclick = () => {
                     playTone('err');
                     const notice = document.getElementById('hub-lock-notice');
-                    notice.textContent = `🔒 La Misión Final tipo Quiz solo se desbloquea cuando completes todos los niveles del 0 al 5 (llevas ${completedCount}/6).`;
+                    notice.textContent = `🔒 La Misión Final tipo Quiz se desbloquea al completar las misiones 0 a 5 (llevas ${completedCount}/6).`;
                     notice.classList.remove('hidden');
                 };
             }
-
             finalContainer.innerHTML = '';
             finalContainer.appendChild(finalBtn);
         }
@@ -1081,11 +984,11 @@
             renderLevelsHub();
         }
 
+        /* ==========================================================================
+           EJECUCIÓN DE MISIÓN 0, MINIJUEGOS INTERACTIVOS (1 A 5) Y QUIZ FINAL
+           ========================================================================== */
         function startLevel(levelNum) {
-            if (!isLevelUnlocked(levelNum)) {
-                playTone('err');
-                return;
-            }
+            if (!isLevelUnlocked(levelNum)) { playTone('err'); return; }
             playTone('ok');
             state.isFinalQuizMode = false;
             state.currentLevel = levelNum;
@@ -1097,20 +1000,15 @@
             document.getElementById('screen-welcome').classList.add('hidden');
             document.getElementById('screen-level-summary').classList.add('hidden');
             document.getElementById('screen-level-summary').classList.remove('flex');
-
             const lvlSec = document.getElementById('screen-level');
             lvlSec.classList.remove('hidden');
             lvlSec.classList.add('flex');
-
             refreshAllBunnyAvatars();
             loadExercise();
         }
 
         function startFinalQuiz() {
-            if (!areAllBaseLevelsCompleted(state.levelProgress)) {
-                playTone('err');
-                return;
-            }
+            if (!areAllBaseLevelsCompleted(state.levelProgress)) { playTone('err'); return; }
             playTone('ok');
             state.isFinalQuizMode = true;
             state.currentExerciseIdx = 0;
@@ -1118,30 +1016,28 @@
             state.levelMissed = 0;
             state.levelStarsEarned = 0;
             state.quizSkillTracker = {};
-
             state.finalQuizData.forEach((q) => {
-                if (!state.quizSkillTracker[q.skill]) {
-                    state.quizSkillTracker[q.skill] = { correct: 0, total: 0 };
-                }
+                if (!state.quizSkillTracker[q.skill]) state.quizSkillTracker[q.skill] = { correct: 0, total: 0 };
                 state.quizSkillTracker[q.skill].total += 1;
             });
 
             document.getElementById('screen-welcome').classList.add('hidden');
             document.getElementById('screen-level-summary').classList.add('hidden');
             document.getElementById('screen-level-summary').classList.remove('flex');
-
             const lvlSec = document.getElementById('screen-level');
             lvlSec.classList.remove('hidden');
             lvlSec.classList.add('flex');
-
             refreshAllBunnyAvatars();
             loadExercise();
         }
 
         function getActiveExercisesList() {
-            return state.isFinalQuizMode
-                ? state.finalQuizData
-                : state.levelsData[state.currentLevel].exercises;
+            return state.isFinalQuizMode ? state.finalQuizData : state.levelsData[state.currentLevel].exercises;
+        }
+
+        function getCurrentMode() {
+            if (state.isFinalQuizMode) return 'choice';
+            return LEVEL_META[state.currentLevel].mode;
         }
 
         function loadExercise() {
@@ -1153,52 +1049,234 @@
             const exercises = getActiveExercisesList();
             const ex = exercises[state.currentExerciseIdx];
             const totalInSession = exercises.length;
+            const mode = getCurrentMode();
 
-            const badgeText = state.isFinalQuizMode
-                ? '🏅 Misión Final • Quiz'
-                : state.levelsData[state.currentLevel].name;
-
-            document.getElementById('hud-level-badge').textContent = badgeText;
+            document.getElementById('hud-level-badge').textContent = state.isFinalQuizMode ? '🏅 Misión Final • Quiz' : state.levelsData[state.currentLevel].name;
             document.getElementById('hud-attempts-badge').textContent = `Intentos: 2 / 2`;
             document.getElementById('hud-stars-total').textContent = state.stars;
             document.getElementById('hud-level-score').textContent = `Aciertos: ${state.levelCorrect} / ${totalInSession}`;
             document.getElementById('exercise-topic-tag').textContent = state.isFinalQuizMode
                 ? `Quiz Final • ${ex.skill} (${state.currentExerciseIdx + 1}/${totalInSession})`
-                : `Nivel ${state.currentLevel} • Ejercicio ${state.currentExerciseIdx + 1} de ${totalInSession}`;
-            document.getElementById('level-progress-label').textContent = `Pregunta ${state.currentExerciseIdx + 1} de ${totalInSession}`;
+                : `${LEVEL_META[state.currentLevel].name} • Reto ${state.currentExerciseIdx + 1}/${totalInSession}`;
+            document.getElementById('level-progress-label').textContent = `Reto ${state.currentExerciseIdx + 1} de ${totalInSession}`;
             document.getElementById('level-progress-fill').style.width = `${((state.currentExerciseIdx + 1) / totalInSession) * 100}%`;
-
             document.getElementById('exercise-prompt-text').textContent = ex.prompt;
-            document.getElementById('exercise-feedback-line').textContent = `✨ 1.er intento = 5 ⭐ (4 ⭐ con pista) • 2.do intento = 2 ⭐ • 2 errores = 0 ⭐ y salto automático.`;
+            document.getElementById('exercise-feedback-line').textContent = `✨ 1.er intento = 5 ⭐ (4 ⭐ con pista) • 2.do intento = 2 ⭐ • 2 errores = 0 ⭐.`;
 
             const grid = document.getElementById('exercise-options-grid');
-            grid.innerHTML = '';
+            const stage = document.getElementById('arcade-stage-container');
 
-            ex.options.forEach((optVal) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.className = 'btn-3d btn-blue py-4 px-5 rounded-2xl text-xl sm:text-2xl font-bold flex items-center justify-center';
-                btn.textContent = optVal;
-                btn.onclick = () => handleAnswer(optVal, btn);
-                grid.appendChild(btn);
-            });
+            if (mode === 'choice') {
+                stage.classList.add('hidden');
+                stage.innerHTML = '';
+                grid.classList.remove('hidden');
+                grid.innerHTML = '';
+                ex.options.forEach((optVal) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'btn-3d btn-blue py-4 px-5 rounded-2xl text-xl sm:text-2xl font-bold flex items-center justify-center';
+                    btn.textContent = optVal;
+                    btn.onclick = () => evaluateAttempt(optVal === ex.ans, optVal, btn);
+                    grid.appendChild(btn);
+                });
+            } else {
+                grid.classList.add('hidden');
+                grid.innerHTML = '';
+                stage.classList.remove('hidden');
+                renderMinigameStage(mode, ex, stage);
+            }
 
             speakText(ex.prompt);
         }
 
         function speakCurrentExercise() {
-            const ex = getActiveExercisesList()[state.currentExerciseIdx];
-            speakText(ex.prompt);
+            speakText(getActiveExercisesList()[state.currentExerciseIdx].prompt);
         }
 
-        function handleAnswer(chosenVal, btnEl) {
+        /* ==========================================================================
+           MINIJUEGOS INTERACTIVOS (MISIONES 1 A 5)
+           ========================================================================== */
+        function renderMinigameStage(mode, ex, container) {
+            if (mode === 'mines_maze') {
+                // Misión 1: Laberinto / Buscaminas 4x3 (toca o usa flechas para mover al conejito)
+                let playerPos = 0;
+                const safeCells = [0, 1, 2, 5, 6, 9, 10, 11];
+                const cellMap = {};
+                ex.options.forEach((val, idx) => {
+                    const targetIndices = [2, 6, 10, 11];
+                    cellMap[targetIndices[idx]] = val;
+                });
+
+                container.innerHTML = `
+                    <div class="bg-slate-900 rounded-2xl p-4 text-white">
+                        <div class="text-xs text-sky-300 font-bold mb-2 text-center">
+                            🧭 Toca una casilla adyacente o usa flechas para llevar a 🐰 a la respuesta correcta evitando minas 💥
+                        </div>
+                        <div id="maze-grid" class="grid grid-cols-4 gap-2 max-w-md mx-auto"></div>
+                    </div>
+                `;
+
+                const drawMaze = () => {
+                    const mg = document.getElementById('maze-grid');
+                    if (!mg) return;
+                    mg.innerHTML = '';
+                    for (let i = 0; i < 12; i++) {
+                        const isPlayer = playerPos === i;
+                        const val = cellMap[i];
+                        const isTrap = !safeCells.includes(i) && !val;
+                        const tile = document.createElement('button');
+                        tile.type = 'button';
+                        tile.className = `h-16 rounded-xl font-extrabold text-sm sm:text-base flex flex-col items-center justify-center border-2 transition ${
+                            isPlayer
+                                ? 'bg-amber-400 text-slate-950 border-white scale-105'
+                                : val
+                                    ? 'bg-indigo-800 hover:bg-indigo-700 text-amber-200 border-indigo-400'
+                                    : 'bg-slate-800 hover:bg-slate-700 text-slate-300 border-slate-600'
+                        }`;
+                        tile.innerHTML = isPlayer
+                            ? `<span>🐰</span><span class="text-[11px]">Tú</span>`
+                            : val
+                                ? `<span>⭐ ${val}</span>`
+                                : `<span>？</span>`;
+                        tile.onclick = () => {
+                            if (state.lockedExercise) return;
+                            playerPos = i;
+                            drawMaze();
+                            if (val !== undefined) {
+                                evaluateAttempt(val === ex.ans, val, tile);
+                            } else if (isTrap) {
+                                evaluateAttempt(false, 'Mina', tile);
+                            }
+                        };
+                        mg.appendChild(tile);
+                    }
+                };
+                drawMaze();
+            } else if (mode === 'shooter') {
+                // Misión 2: Disparo a la respuesta correcta
+                container.innerHTML = `
+                    <div class="bg-gradient-to-b from-slate-900 to-indigo-950 rounded-2xl p-4 text-white">
+                        <div class="text-xs text-amber-300 font-bold mb-3 text-center">
+                            🎯 Dispara a la nave/blanco que tenga el resultado de ${ex.n1} ${ex.op} ${ex.n2}
+                        </div>
+                        <div id="shooter-targets" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+                        <div class="text-center text-2xl">🚀 ──💥──► 🎯</div>
+                    </div>
+                `;
+                const box = document.getElementById('shooter-targets');
+                ex.options.forEach((opt) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'btn-3d bg-rose-600 hover:bg-rose-500 text-white py-4 px-3 rounded-2xl font-extrabold text-xl border-2 border-rose-300 flex flex-col items-center gap-1';
+                    b.innerHTML = `<span>🎯 ${opt}</span><span class="text-[11px] uppercase">Disparar</span>`;
+                    b.onclick = () => {
+                        if (state.lockedExercise) return;
+                        evaluateAttempt(opt === ex.ans, opt, b);
+                    };
+                    box.appendChild(b);
+                });
+            } else if (mode === 'reverse_shooter') {
+                // Misión 3: La plataforma da la respuesta; el estudiante dispara al ejercicio que da esa respuesta
+                const distractors = [
+                    `${ex.n1 + 2} ${ex.op} ${ex.n2}`,
+                    `${Math.max(2, ex.n1 - 2)} ${ex.op} ${ex.n2}`,
+                    `${ex.n1} ${ex.op === '+' ? '-' : '+'} ${Math.max(1, ex.n2 - 1)}`
+                ];
+                const targetExpr = `${ex.n1} ${ex.op} ${ex.n2}`;
+                const exprList = [
+                    { label: targetExpr, correct: true },
+                    ...distractors.map(d => ({ label: d, correct: false }))
+                ].sort(() => Math.random() - 0.5);
+
+                container.innerHTML = `
+                    <div class="bg-gradient-to-b from-purple-950 to-slate-900 rounded-2xl p-4 text-white">
+                        <div class="text-center mb-3">
+                            <span class="bg-amber-400 text-slate-950 font-extrabold px-4 py-1 rounded-full text-sm">
+                                🎯 RESPUESTA OBJETIVO: ${ex.ans}
+                            </span>
+                        </div>
+                        <div id="rev-shooter-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                `;
+                const g = document.getElementById('rev-shooter-grid');
+                exprList.forEach((item) => {
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'btn-3d bg-indigo-700 hover:bg-indigo-600 text-white py-3.5 px-4 rounded-2xl font-extrabold text-lg border-2 border-indigo-300';
+                    b.textContent = `🔫 Disparar a: ${item.label}`;
+                    b.onclick = () => {
+                        if (state.lockedExercise) return;
+                        evaluateAttempt(item.correct, item.label, b);
+                    };
+                    g.appendChild(b);
+                });
+            } else if (mode === 'car_racer') {
+                // Misión 4: Carritos que deben chocar la respuesta correcta
+                container.innerHTML = `
+                    <div class="bg-slate-800 rounded-2xl p-4 text-white">
+                        <div class="text-xs text-amber-300 font-bold mb-3 text-center">
+                            🏎️ Elige el carril de tu carrito para chocar contra la respuesta correcta:
+                        </div>
+                        <div id="car-lanes" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                    </div>
+                `;
+                const lanes = document.getElementById('car-lanes');
+                ex.options.forEach((opt) => {
+                    const laneBtn = document.createElement('button');
+                    laneBtn.type = 'button';
+                    laneBtn.className = 'btn-3d bg-slate-700 hover:bg-emerald-700 rounded-2xl p-4 border-2 border-slate-500 flex flex-col items-center justify-between gap-3 h-32';
+                    laneBtn.innerHTML = `
+                        <span class="bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-xl text-lg">${opt}</span>
+                        <span class="text-2xl">🏎️</span>
+                        <span class="text-[11px] text-slate-200 font-bold">Chocar carril</span>
+                    `;
+                    laneBtn.onclick = () => {
+                        if (state.lockedExercise) return;
+                        laneBtn.innerHTML = `
+                            <span class="bg-amber-300 text-slate-950 font-extrabold px-3 py-1 rounded-xl text-lg">${opt}</span>
+                            <span class="text-2xl">💥🏎️</span>
+                            <span class="text-[11px] text-emerald-300 font-bold">¡Impacto!</span>
+                        `;
+                        evaluateAttempt(opt === ex.ans, opt, laneBtn);
+                    };
+                    lanes.appendChild(laneBtn);
+                });
+            } else if (mode === 'pacman_hunt') {
+                // Misión 5: Caza-Estrellas tipo Pac-Man
+                container.innerHTML = `
+                    <div class="bg-indigo-950 rounded-2xl p-4 text-white border-2 border-indigo-500">
+                        <div class="flex items-center justify-between text-xs text-amber-300 font-bold mb-3">
+                            <span>🟡 Atrapa el orbe correcto</span>
+                            <span>👻 ¡Cuidado con los orbes falsos!</span>
+                        </div>
+                        <div id="pacman-arena" class="grid grid-cols-2 sm:grid-cols-4 gap-3 items-center"></div>
+                    </div>
+                `;
+                const arena = document.getElementById('pacman-arena');
+                ex.options.forEach((opt, i) => {
+                    const orbBtn = document.createElement('button');
+                    orbBtn.type = 'button';
+                    orbBtn.className = 'btn-3d bg-indigo-900 hover:bg-indigo-800 rounded-2xl p-4 border-2 border-amber-400 flex flex-col items-center gap-2';
+                    orbBtn.innerHTML = `
+                        <span class="text-2xl">${i === 0 ? '🟡' : '👻'}</span>
+                        <span class="text-xl font-extrabold text-amber-300">${opt}</span>
+                    `;
+                    orbBtn.onclick = () => {
+                        if (state.lockedExercise) return;
+                        evaluateAttempt(opt === ex.ans, opt, orbBtn);
+                    };
+                    arena.appendChild(orbBtn);
+                });
+            }
+        }
+
+        function evaluateAttempt(isCorrect, labelVal, el) {
             if (state.lockedExercise) return;
             const ex = getActiveExercisesList()[state.currentExerciseIdx];
 
-            if (chosenVal === ex.ans) {
+            if (isCorrect) {
                 state.lockedExercise = true;
                 state.levelCorrect += 1;
-
                 if (state.isFinalQuizMode && state.quizSkillTracker[ex.skill]) {
                     state.quizSkillTracker[ex.skill].correct += 1;
                 }
@@ -1216,29 +1294,30 @@
 
                 playTone('ok');
                 burstConfetti(20 + earnedStars * 6);
-
                 document.getElementById('hud-stars-total').textContent = state.stars;
-                btnEl.className = 'py-4 px-5 rounded-2xl text-xl sm:text-2xl font-bold bg-emerald-500 text-white border-2 border-emerald-700 flex items-center justify-center';
-                document.querySelectorAll('#exercise-options-grid button').forEach(b => b.disabled = true);
-                document.getElementById('exercise-feedback-line').textContent = `🎉 ¡Correcto! Ganaste +${earnedStars} ${earnedStars === 1 ? 'estrella' : 'estrellas'} ⭐.`;
+                if (el) {
+                    el.style.outline = '4px solid #10B981';
+                }
+                document.getElementById('exercise-feedback-line').textContent = `🎉 ¡Excelente! Ganaste +${earnedStars} ${earnedStars === 1 ? 'estrella' : 'estrellas'} ⭐.`;
 
                 setTimeout(() => goNextExercise(), 850);
             } else {
                 state.attemptsLeft -= 1;
-                btnEl.disabled = true;
-                btnEl.className = 'py-4 px-5 rounded-2xl text-xl sm:text-2xl font-bold bg-rose-500 text-white opacity-60 flex items-center justify-center';
+                if (el) {
+                    el.disabled = true;
+                    el.style.opacity = '0.5';
+                }
                 playTone('err');
 
                 if (state.attemptsLeft > 0) {
                     document.getElementById('hud-attempts-badge').textContent = `Intentos: 1 / 2`;
-                    document.getElementById('exercise-feedback-line').textContent = `💡 ${chosenVal} no es. Si aciertas en el 2.do intento ganarás 2 ⭐.`;
+                    document.getElementById('exercise-feedback-line').textContent = `💡 "${labelVal}" no es. Revisa la pista y usa tu último intento (2 ⭐).`;
                     showExerciseHint(true);
                 } else {
                     state.lockedExercise = true;
                     state.levelMissed += 1;
                     document.getElementById('hud-attempts-badge').textContent = `Intentos: 0 / 2`;
-                    document.querySelectorAll('#exercise-options-grid button').forEach(b => b.disabled = true);
-                    document.getElementById('exercise-feedback-line').textContent = `⏭️ 2 errores consecutivos: 0 ⭐ en esta pregunta. Saltamos a la siguiente.`;
+                    document.getElementById('exercise-feedback-line').textContent = `⏭️ 2 errores: 0 ⭐ en este reto. Pasamos al siguiente.`;
 
                     setTimeout(() => goNextExercise(), 900);
                 }
@@ -1279,8 +1358,8 @@
             sumSec.classList.add('flex');
 
             const lvlObj = state.levelsData[lvlNum];
-            document.getElementById('summary-level-badge').textContent = `${lvlObj.name} • Finalizado`;
-            document.getElementById('summary-level-title').textContent = `¡${lvlObj.name} completado!`;
+            document.getElementById('summary-level-badge').textContent = `${lvlObj.name} • Finalizada`;
+            document.getElementById('summary-level-title').textContent = `¡${lvlObj.name} completada!`;
             document.getElementById('summary-level-desc').textContent = `Aventurero: ${state.studentName}`;
             document.getElementById('summary-correct-count').textContent = `${state.levelCorrect} / 10`;
             document.getElementById('summary-missed-count').textContent = `${state.levelMissed} / 10`;
@@ -1290,10 +1369,10 @@
             const nextBtn = document.getElementById('btn-next-level-action');
 
             if (lvlNum < 5) {
-                unlockMsg.textContent = `🔓 ¡Has desbloqueado el Nivel ${lvlNum + 1}!`;
-                nextBtn.textContent = `Ir al Nivel ${lvlNum + 1} ➔`;
+                unlockMsg.textContent = `🔓 ¡Has desbloqueado la Misión ${lvlNum + 1}!`;
+                nextBtn.textContent = `Ir a Misión ${lvlNum + 1} ➔`;
             } else {
-                unlockMsg.textContent = `🏅 ¡Completaste todos los niveles (0 al 5)! La Misión Final tipo Quiz ya está desbloqueada.`;
+                unlockMsg.textContent = `🏅 ¡Completaste las misiones 0 a 5! La Misión Final tipo Quiz ya está desbloqueada.`;
                 nextBtn.textContent = `🏅 Iniciar Misión Final (Quiz) ➔`;
             }
 
@@ -1323,18 +1402,18 @@
             sumSec.classList.remove('hidden');
             sumSec.classList.add('flex');
 
-            document.getElementById('summary-level-badge').textContent = `🏅 Misión Final • Diagnóstico de Aprendizaje`;
-            document.getElementById('summary-level-title').textContent = `¡Misión Final Completada (${masteryPct}%)!`;
+            document.getElementById('summary-level-badge').textContent = `🏅 Misión Final • Diagnóstico`;
+            document.getElementById('summary-level-title').textContent = `¡Quiz Final Completado (${masteryPct}%)!`;
             document.getElementById('summary-level-desc').textContent = `Estudiante: ${state.studentName}`;
             document.getElementById('summary-correct-count').textContent = `${state.levelCorrect} / ${totalQ}`;
             document.getElementById('summary-missed-count').textContent = `${state.levelMissed} / ${totalQ}`;
             document.getElementById('summary-stars-earned').textContent = `+${state.levelStarsEarned} ⭐`;
 
             let diagnosisText = 'Dominio sólido de lo trabajado en la plataforma.';
-            if (masteryPct < 50) diagnosisText = 'Aprendizaje inicial: conviene repasar los niveles intermedios con apoyo de bloques.';
-            else if (masteryPct < 80) diagnosisText = 'Buen avance: domina la mayor parte de los retos y puede afianzar los de mayor dificultad.';
+            if (masteryPct < 50) diagnosisText = 'Aprendizaje en desarrollo: conviene repasar los niveles con apoyo de bloques.';
+            else if (masteryPct < 80) diagnosisText = 'Buen nivel de aprendizaje: domina la mayor parte de los temas.';
 
-            document.getElementById('summary-unlock-msg').textContent = `📈 Evaluación global: ${diagnosisText}`;
+            document.getElementById('summary-unlock-msg').textContent = `📈 Resultado del quiz: ${diagnosisText}`;
 
             const breakdownBox = document.getElementById('quiz-skill-breakdown');
             const rowsEl = document.getElementById('quiz-skill-rows');
@@ -1367,7 +1446,7 @@
         }
 
         /* ==========================================================================
-           TIENDA DE SOMBREROS Y ROPA PARA EL CONEJITO
+           TIENDA, PISTAS E INFORME PNG
            ========================================================================== */
         function openBunnyWardrobeModal() {
             playTone('ok');
@@ -1376,22 +1455,18 @@
             modal.classList.add('flex');
             renderWardrobeUI();
         }
-
         function closeBunnyWardrobeModal() {
             const modal = document.getElementById('wardrobe-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             refreshAllBunnyAvatars();
         }
-
         function renderWardrobeUI() {
             refreshAllBunnyAvatars();
             document.getElementById('wardrobe-stars-balance').textContent = state.stars;
-
             const hatObj = BUNNY_WARDROBE_ITEMS.find(i => i.id === state.equippedHat) || BUNNY_WARDROBE_ITEMS[0];
             const outfitObj = BUNNY_WARDROBE_ITEMS.find(i => i.id === state.equippedOutfit) || BUNNY_WARDROBE_ITEMS[4];
-            document.getElementById('wardrobe-equipped-label').textContent =
-                `Equipado: ${hatObj.emoji} ${hatObj.name} • ${outfitObj.emoji} ${outfitObj.name}`;
+            document.getElementById('wardrobe-equipped-label').textContent = `Equipado: ${hatObj.emoji} ${hatObj.name} • ${outfitObj.emoji} ${outfitObj.name}`;
 
             const hatsGrid = document.getElementById('wardrobe-hats-grid');
             const outfitsGrid = document.getElementById('wardrobe-outfits-grid');
@@ -1402,74 +1477,37 @@
                 const isOwned = state.ownedItems.includes(item.id);
                 const isEquipped = item.slot === 'hat' ? state.equippedHat === item.id : state.equippedOutfit === item.id;
                 const canAfford = state.stars >= item.price;
-
                 const card = document.createElement('div');
-                card.className = `p-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${
-                    isEquipped ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'
-                }`;
-
-                let actionBtnHTML = '';
-                if (isEquipped) {
-                    actionBtnHTML = `<span class="text-xs font-extrabold bg-emerald-200 text-emerald-900 px-3 py-1.5 rounded-xl">✅ Puesto</span>`;
-                } else if (isOwned) {
-                    actionBtnHTML = `<button onclick="equipWardrobeItem('${item.id}')" class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl">Ponerse</button>`;
-                } else {
-                    actionBtnHTML = `<button onclick="buyWardrobeItem('${item.id}')" ${!canAfford ? 'disabled' : ''} class="btn-3d ${canAfford ? 'btn-amber' : 'bg-slate-300 text-slate-500 cursor-not-allowed'} text-xs font-extrabold px-3 py-1.5 rounded-xl">Comprar (${item.price} ⭐)</button>`;
-                }
-
-                card.innerHTML = `
-                    <div>
-                        <div class="font-bold text-sm text-slate-900">${item.emoji} ${item.name}</div>
-                        <div class="text-xs font-semibold text-slate-500">${item.price === 0 ? 'Gratis' : `Precio: ${item.price} ⭐`}</div>
-                    </div>
-                    ${actionBtnHTML}
-                `;
-
+                card.className = `p-3 rounded-2xl border-2 flex items-center justify-between gap-2 ${isEquipped ? 'bg-emerald-50 border-emerald-400' : 'bg-slate-50 border-slate-200'}`;
+                let btnHTML = '';
+                if (isEquipped) btnHTML = `<span class="text-xs font-extrabold bg-emerald-200 text-emerald-900 px-3 py-1.5 rounded-xl">✅ Puesto</span>`;
+                else if (isOwned) btnHTML = `<button onclick="equipWardrobeItem('${item.id}')" class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl">Ponerse</button>`;
+                else btnHTML = `<button onclick="buyWardrobeItem('${item.id}')" ${!canAfford ? 'disabled' : ''} class="btn-3d ${canAfford ? 'btn-amber' : 'bg-slate-300 text-slate-500 cursor-not-allowed'} text-xs font-extrabold px-3 py-1.5 rounded-xl">Comprar (${item.price} ⭐)</button>`;
+                card.innerHTML = `<div><div class="font-bold text-sm text-slate-900">${item.emoji} ${item.name}</div><div class="text-xs font-semibold text-slate-500">${item.price === 0 ? 'Gratis' : `Precio: ${item.price} ⭐`}</div></div>${btnHTML}`;
                 if (item.slot === 'hat') hatsGrid.appendChild(card);
                 else outfitsGrid.appendChild(card);
             });
         }
-
         function buyWardrobeItem(itemId) {
             const item = BUNNY_WARDROBE_ITEMS.find(i => i.id === itemId);
-            if (!item || state.ownedItems.includes(item.id)) return;
-            if (state.stars < item.price) {
-                playTone('err');
-                return;
-            }
+            if (!item || state.ownedItems.includes(item.id) || state.stars < item.price) { playTone('err'); return; }
             state.stars -= item.price;
             state.ownedItems.push(item.id);
             if (item.slot === 'hat') state.equippedHat = item.id;
             else state.equippedOutfit = item.id;
-
-            persistCurrentStudent();
-            playTone('ok');
-            burstConfetti(35);
-            renderWardrobeUI();
-            renderLevelsHub();
+            persistCurrentStudent(); playTone('ok'); burstConfetti(35); renderWardrobeUI(); renderLevelsHub();
         }
-
         function equipWardrobeItem(itemId) {
             const item = BUNNY_WARDROBE_ITEMS.find(i => i.id === itemId);
             if (!item || !state.ownedItems.includes(item.id)) return;
             if (item.slot === 'hat') state.equippedHat = item.id;
             else state.equippedOutfit = item.id;
-
-            persistCurrentStudent();
-            playTone('ok');
-            renderWardrobeUI();
-            renderLevelsHub();
+            persistCurrentStudent(); playTone('ok'); renderWardrobeUI(); renderLevelsHub();
         }
 
-        /* ==========================================================================
-           PISTAS VISUALES CON BLOQUES BASE 10
-           ========================================================================== */
         function renderBlocks(num, crossed = 0) {
-            const tens = Math.floor(num / 10);
-            const units = num % 10;
-            const cTens = Math.floor(crossed / 10);
-            const cUnits = crossed % 10;
-
+            const tens = Math.floor(num / 10); const units = num % 10;
+            const cTens = Math.floor(crossed / 10); const cUnits = crossed % 10;
             let html = '<div class="flex flex-wrap items-end justify-center gap-1">';
             for (let t = 0; t < tens; t++) {
                 const isC = t >= (tens - cTens);
@@ -1495,99 +1533,51 @@
             document.getElementById('exercise-hint-box').classList.remove('hidden');
             document.getElementById('exercise-hint-text').textContent = ex.hint;
             if (autoSpeak) speakText(ex.hint);
-
             const blocks = document.getElementById('exercise-hint-blocks');
-            if (ex.op === '+') {
-                blocks.innerHTML = `
-                    <div>${renderBlocks(ex.n1, 0)}</div>
-                    <div class="text-2xl font-extrabold text-emerald-600">+</div>
-                    <div>${renderBlocks(ex.n2, 0)}</div>
-                `;
-            } else {
-                blocks.innerHTML = `
-                    <div>${renderBlocks(ex.n1, ex.n2)}</div>
-                `;
-            }
+            blocks.innerHTML = ex.op === '+'
+                ? `<div>${renderBlocks(ex.n1, 0)}</div><div class="text-2xl font-extrabold text-emerald-600">+</div><div>${renderBlocks(ex.n2, 0)}</div>`
+                : `<div>${renderBlocks(ex.n1, ex.n2)}</div>`;
         }
+        function hideExerciseHint() { document.getElementById('exercise-hint-box').classList.add('hidden'); }
 
-        function hideExerciseHint() {
-            document.getElementById('exercise-hint-box').classList.add('hidden');
-        }
-
-        /* ==========================================================================
-           INFORME GENERAL (NIVELES 0 A 5 + MISIÓN FINAL)
-           ========================================================================== */
         function openFinalReportScreen() {
             document.getElementById('screen-welcome').classList.add('hidden');
             document.getElementById('screen-level').classList.add('hidden');
             document.getElementById('screen-level').classList.remove('flex');
             document.getElementById('screen-level-summary').classList.add('hidden');
             document.getElementById('screen-level-summary').classList.remove('flex');
-
             const rep = document.getElementById('screen-report');
-            rep.classList.remove('hidden');
-            rep.classList.add('flex');
-
+            rep.classList.remove('hidden'); rep.classList.add('flex');
             refreshAllBunnyAvatars();
             document.getElementById('report-student-heading').textContent = `Estudiante: ${state.studentName}`;
 
             const list = document.getElementById('report-levels-list');
             list.innerHTML = '';
-
-            let totalCorrect = 0;
-            let totalCompletedLevels = 0;
+            let totalCorrect = 0; let totalCompletedLevels = 0;
 
             state.levelsData.forEach((lvlObj) => {
                 const prog = state.levelProgress[lvlObj.level];
                 const unlocked = isLevelUnlocked(lvlObj.level);
-                const c = prog ? prog.correct : 0;
-                const m = prog ? prog.missed : 0;
-                const st = prog ? (prog.starsEarned ?? 0) : 0;
-                if (prog && prog.completed) {
-                    totalCorrect += c;
-                    totalCompletedLevels += 1;
-                }
-
+                const c = prog ? prog.correct : 0; const m = prog ? prog.missed : 0; const st = prog ? (prog.starsEarned ?? 0) : 0;
+                if (prog && prog.completed) { totalCorrect += c; totalCompletedLevels += 1; }
                 const row = document.createElement('div');
                 row.className = 'p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2';
                 row.innerHTML = `
-                    <div>
-                        <div class="font-bold text-sm text-slate-900">${lvlObj.name}</div>
-                        <div class="text-xs text-slate-600">${lvlObj.desc}</div>
-                    </div>
-                    <div class="text-right text-xs font-extrabold">
-                        ${prog && prog.completed
-                            ? `<span class="text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Aciertos: ${c}/10 • Sin superar: ${m} • +${st}⭐</span>`
-                            : unlocked
-                                ? `<span class="text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">Desbloqueado</span>`
-                                : `<span class="text-slate-500 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueado</span>`}
-                    </div>
+                    <div><div class="font-bold text-sm text-slate-900">${lvlObj.name}</div><div class="text-xs text-slate-600">${lvlObj.desc}</div></div>
+                    <div class="text-right text-xs font-extrabold">${prog && prog.completed ? `<span class="text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Aciertos: ${c}/10 • Sin superar: ${m} • +${st}⭐</span>` : unlocked ? `<span class="text-sky-700 bg-sky-100 px-2.5 py-1 rounded-lg">Desbloqueada</span>` : `<span class="text-slate-500 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueada</span>`}</div>
                 `;
                 list.appendChild(row);
             });
 
-            // FILA DE MISIÓN FINAL TIPO QUIZ
-            const quizRow = document.createElement('div');
-            quizRow.className = 'p-3 rounded-xl bg-amber-50 border-2 border-amber-300 flex items-center justify-between gap-2';
             const qRes = state.finalQuizResult;
             const allBaseDone = areAllBaseLevelsCompleted(state.levelProgress);
+            if (qRes && qRes.completed) totalCorrect += qRes.correct;
 
-            if (qRes && qRes.completed) {
-                totalCorrect += qRes.correct;
-            }
-
+            const quizRow = document.createElement('div');
+            quizRow.className = 'p-3 rounded-xl bg-amber-50 border-2 border-amber-300 flex items-center justify-between gap-2';
             quizRow.innerHTML = `
-                <div>
-                    <div class="font-extrabold text-sm text-amber-950">🏅 Misión Final • Quiz Evaluativo (12 Preguntas)</div>
-                    <div class="text-xs text-slate-700">Diagnóstico integral de lo aprendido en la plataforma</div>
-                </div>
-                <div class="text-right text-xs font-extrabold">
-                    ${qRes && qRes.completed
-                        ? `<span class="text-purple-800 bg-purple-100 px-2.5 py-1 rounded-lg">Quiz: ${qRes.correct}/12 (${qRes.masteryPct}%) • +${qRes.starsEarned}⭐</span>`
-                        : allBaseDone
-                            ? `<span class="text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">Desbloqueada</span>`
-                            : `<span class="text-slate-600 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueada</span>`}
-                </div>
+                <div><div class="font-extrabold text-sm text-amber-950">🏅 Misión Final • Quiz Evaluativo (12)</div><div class="text-xs text-slate-700">Diagnóstico integral de lo aprendido</div></div>
+                <div class="text-right text-xs font-extrabold">${qRes && qRes.completed ? `<span class="text-purple-800 bg-purple-100 px-2.5 py-1 rounded-lg">Quiz: ${qRes.correct}/12 (${qRes.masteryPct}%) • +${qRes.starsEarned}⭐</span>` : allBaseDone ? `<span class="text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">Desbloqueada</span>` : `<span class="text-slate-600 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueada</span>`}</div>
             `;
             list.appendChild(quizRow);
 
@@ -1597,36 +1587,20 @@
         function drawReportCanvas(totalCorrect, totalCompletedLevels, quizDone) {
             const canvasEl = document.getElementById('report-canvas');
             const ctxEl = canvasEl.getContext('2d');
-            const w = canvasEl.width;
-            const h = canvasEl.height;
-
+            const w = canvasEl.width; const h = canvasEl.height;
             const grad = ctxEl.createLinearGradient(0, 0, w, h);
-            grad.addColorStop(0, '#1E1B4B');
-            grad.addColorStop(1, '#312E81');
-            ctxEl.fillStyle = grad;
-            ctxEl.fillRect(0, 0, w, h);
-
-            ctxEl.strokeStyle = '#FBBF24';
-            ctxEl.lineWidth = 8;
-            ctxEl.strokeRect(20, 20, w - 40, h - 40);
-
-            ctxEl.fillStyle = '#FDE047';
-            ctxEl.font = 'bold 26px Fredoka, sans-serif';
-            ctxEl.textAlign = 'center';
-            ctxEl.fillText('INFORME DE PROGRESO • NIVELES 0 A 5 + MISIÓN FINAL', w / 2, 82);
-
-            ctxEl.fillStyle = '#34D399';
-            ctxEl.font = 'bold 38px Fredoka, sans-serif';
+            grad.addColorStop(0, '#1E1B4B'); grad.addColorStop(1, '#312E81');
+            ctxEl.fillStyle = grad; ctxEl.fillRect(0, 0, w, h);
+            ctxEl.strokeStyle = '#FBBF24'; ctxEl.lineWidth = 8; ctxEl.strokeRect(20, 20, w - 40, h - 40);
+            ctxEl.fillStyle = '#FDE047'; ctxEl.font = 'bold 26px Fredoka, sans-serif'; ctxEl.textAlign = 'center';
+            ctxEl.fillText('INFORME DE PROGRESO • MISIONES 0–5 + QUIZ FINAL', w / 2, 82);
+            ctxEl.fillStyle = '#34D399'; ctxEl.font = 'bold 38px Fredoka, sans-serif';
             ctxEl.fillText(state.studentName.toUpperCase(), w / 2, 145);
-
-            ctxEl.fillStyle = '#FFFFFF';
-            ctxEl.font = 'bold 23px Fredoka, sans-serif';
-            ctxEl.fillText(`Niveles completados: ${totalCompletedLevels} de 6 • Quiz Final: ${quizDone ? `${state.finalQuizResult.masteryPct}%` : 'Pendiente'}`, w / 2, 212);
-            ctxEl.fillText(`Aciertos acumulados: ${totalCorrect} • Estrellas actuales: ${state.stars} ⭐`, w / 2, 258);
-
+            ctxEl.fillStyle = '#FFFFFF'; ctxEl.font = 'bold 23px Fredoka, sans-serif';
+            ctxEl.fillText(`Misiones 0–5: ${totalCompletedLevels}/6 • Quiz Final: ${quizDone ? `${state.finalQuizResult.masteryPct}%` : 'Pendiente'}`, w / 2, 212);
+            ctxEl.fillText(`Aciertos acumulados: ${totalCorrect} • Estrellas: ${state.stars} ⭐`, w / 2, 258);
             const fecha = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
-            ctxEl.fillStyle = '#BAE6FD';
-            ctxEl.font = '18px Fredoka, sans-serif';
+            ctxEl.fillStyle = '#BAE6FD'; ctxEl.font = '18px Fredoka, sans-serif';
             ctxEl.fillText(`Fecha: ${fecha} • Las Misiones del Aventurero`, w / 2, 365);
         }
 
@@ -1634,7 +1608,7 @@
             const canvasEl = document.getElementById('report-canvas');
             const link = document.createElement('a');
             const safeName = state.studentName.replace(/[^a-zA-Z0-9_-]/g, '_');
-            link.download = `Informe_Odisea_Mision_Final_${safeName}.png`;
+            link.download = `Informe_Odisea_Arcade_${safeName}.png`;
             link.href = canvasEl.toDataURL('image/png');
             link.click();
         }
@@ -1642,7 +1616,6 @@
         window.onload = function () {
             refreshAllBunnyAvatars();
             renderRegisteredStudentsList();
-
             const input = document.getElementById('student-name-input');
             input.addEventListener('keydown', (e) => {
                 document.getElementById('name-error-msg').classList.add('hidden');
