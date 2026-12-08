@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Las Misiones del Aventurero: Odisea Matemática</title>
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fuente Fredoka: Redondeada, amigable para niños de 7-8 años y óptima para TDAH -->
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -33,7 +31,6 @@
             flex-direction: column;
         }
 
-        /* Botones 3D táctiles con respuesta elástica */
         .btn-3d {
             transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.15s ease;
             cursor: pointer;
@@ -68,7 +65,6 @@
             color: white;
         }
 
-        /* Burbuja de cómic de Leo el Conejito */
         .comic-bubble {
             position: relative;
             background: #FFFFFF;
@@ -77,7 +73,6 @@
             box-shadow: 0 6px 0 0 #C7D2FE;
         }
 
-        /* Animaciones del personaje y portal espacial */
         @keyframes floatIdle {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
             50% { transform: translateY(-7px) rotate(2deg); }
@@ -121,7 +116,6 @@
             animation: pulseBanner 2s infinite;
         }
 
-        /* Bloques Base-10 para Pista Visual TDAH */
         .ten-rod {
             display: inline-flex;
             flex-direction: column;
@@ -166,48 +160,38 @@
             border-radius: 4px;
         }
 
-        /* Canvas del Minijuego */
         #game-canvas {
             touch-action: none;
             display: block;
             width: 100%;
             height: 100%;
         }
-
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="selection:bg-amber-200">
 
-    <!-- Canvas Global para Confeti de Recompensa -->
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- ==========================================================================
-         PANTALLA 1: BIENVENIDA Y REGISTRO DEL NOMBRE DEL ESTUDIANTE
+         PANTALLA 1: BIENVENIDA Y REGISTRO
          ========================================================================== -->
     <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-hidden">
-        <!-- Estrellas decorativas de fondo -->
         <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
 
         <div class="max-w-lg w-full bg-white rounded-[2rem] p-6 sm:p-8 shadow-2xl border-4 border-amber-400 text-center relative z-10">
-            <!-- Ilustración SVG de Leo el Conejito Cósmico -->
-            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg">
-                <!-- Se inyecta SVG de Leo -->
-            </div>
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
 
             <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
-                🚀 Odisea Matemática • 10 Minijuegos
+                🚀 Odisea Matemática • Misión 0 + 14 Niveles
             </span>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
                 Las Misiones del Aventurero
             </h1>
             <p class="text-slate-600 font-medium text-base sm:text-lg mt-1">
-                ¡Hola! Soy <strong>Leo el Conejito Cósmico</strong>. Antes de aterrizar mi nave, dime cómo te llamas:
+                ¡Hola! Soy <strong>Leo el Conejito Cósmico</strong>. Dime cómo te llamas para iniciar tu exploración:
             </p>
 
-            <!-- Cuadro grande y amigable para el nombre -->
             <div class="mt-5">
                 <label for="student-name-input" class="block text-sm font-bold text-indigo-900 uppercase tracking-wider mb-2">
                     ✨ Escribe tu nombre aquí ✨
@@ -233,41 +217,34 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 2: CINEMÁTICA ANIMADA ("EL VIAJE DESDE OTRO MUNDO")
+         PANTALLA 2: CINEMÁTICA INICIAL
          ========================================================================== -->
     <section id="screen-cutscene" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-slate-950 via-indigo-950 to-purple-950 text-white relative overflow-hidden">
-        <!-- Estrellas del espacio profundo -->
         <div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#38BDF8 2px, transparent 2px); background-size: 50px 50px; background-position: 0 0, 25px 25px;"></div>
 
         <div class="max-w-2xl w-full flex flex-col items-center text-center relative z-10 gap-5">
-            <!-- Encabezado y Botón Saltar Intro -->
             <div class="w-full flex items-center justify-between">
                 <span class="bg-purple-500/30 border border-purple-400/50 text-purple-200 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold">
                     🌌 Portal del Planeta Numeralia
                 </span>
-                <button onclick="finishIntroAndStartGame()" class="bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm border border-white/25 transition">
-                    Saltar intro ⏭️
+                <button onclick="finishIntroAndStartMissionZero()" class="bg-white/15 hover:bg-white/25 text-white px-4 py-1.5 rounded-xl font-bold text-xs sm:text-sm border border-white/25 transition">
+                    Ir a Misión Cero ⏭️
                 </button>
             </div>
 
-            <!-- Escenario de Animación del Portal y la Nave de Leo -->
             <div class="relative w-full h-56 sm:h-64 rounded-3xl bg-slate-900/80 border-4 border-indigo-400/60 shadow-2xl flex items-center justify-center overflow-hidden">
-                <!-- Portal Interdimensional Giratorio -->
                 <div class="portal-spin absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full border-8 border-dashed border-cyan-400/50 bg-gradient-to-tr from-purple-600/40 via-indigo-500/40 to-cyan-400/40 blur-[1px]"></div>
                 <div class="portal-spin absolute w-36 h-36 sm:w-40 sm:h-40 rounded-full border-4 border-amber-300/60" style="animation-direction: reverse; animation-duration: 6s;"></div>
 
-                <!-- Etiqueta Planeta Numeralia -->
                 <div class="absolute top-3 left-4 bg-indigo-950/90 border border-cyan-400/50 px-3 py-1 rounded-full text-xs font-bold text-cyan-300 flex items-center gap-1.5">
                     <span>🪐</span> <span>Origen: Planeta Numeralia</span>
                 </div>
 
-                <!-- Nave Espacial con Leo el Conejito Cósmico Aterrizando -->
                 <div id="cutscene-ship" class="ship-arrival relative z-10 flex flex-col items-center">
                     <div id="cutscene-leo-svg" class="w-36 h-36 sm:w-44 sm:h-44"></div>
                 </div>
             </div>
 
-            <!-- Burbuja de Diálogo Tipo Cómic Sincronizada con Voz -->
             <div class="comic-bubble w-full p-5 sm:p-6 text-slate-900 text-left relative">
                 <div class="flex items-center justify-between mb-2">
                     <span class="bg-indigo-600 text-white text-xs sm:text-sm font-bold px-3 py-0.5 rounded-full uppercase tracking-wider">
@@ -277,40 +254,89 @@
                         <span>🔊</span> <span>Escuchar voz</span>
                     </button>
                 </div>
-                <p id="cutscene-speech-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug min-h-[4.5rem]">
-                    <!-- Texto sincronizado con el nombre del estudiante -->
-                </p>
+                <p id="cutscene-speech-text" class="text-lg sm:text-2xl font-bold text-slate-800 leading-snug min-h-[4.5rem]"></p>
             </div>
 
-            <!-- Botón Gigante para Aceptar la Misión -->
-            <button onclick="finishIntroAndStartGame()" class="btn-3d btn-amber w-full sm:w-auto px-10 py-4 rounded-3xl text-xl sm:text-2xl font-extrabold flex items-center justify-center gap-3 shadow-xl">
-                <span id="cutscene-cta-text">¡Sí, yo te ayudo Leo!</span>
-                <span>🌟</span>
+            <button onclick="finishIntroAndStartMissionZero()" class="btn-3d btn-amber w-full sm:w-auto px-10 py-4 rounded-3xl text-xl sm:text-2xl font-extrabold flex items-center justify-center gap-3 shadow-xl">
+                <span id="cutscene-cta-text">¡Empezar Misión Cero!</span>
+                <span>🧭</span>
             </button>
         </div>
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 3: JUEGO PRINCIPAL (10 MINIJUEGOS INTERACTIVOS DISTINTOS)
+         PANTALLA 2.5: MISIÓN CERO (EXPLORACIÓN DIAGNÓSTICA SIN NEGRITAS NI PISTAS)
+         ========================================================================== -->
+    <section id="screen-mission-zero" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-sky-950 via-indigo-950 to-slate-900 text-white">
+        <div class="max-w-2xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-cyan-400 shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="bg-cyan-100 text-cyan-900 border border-cyan-300 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase">
+                    🧭 Misión Cero • Radar Matemático
+                </span>
+                <span id="m0-progress-badge" class="bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
+                    Pregunta 1 de 3
+                </span>
+            </div>
+
+            <div class="comic-bubble p-4 sm:p-5 flex items-center gap-3.5 mb-5">
+                <div id="m0-leo-svg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex-shrink-0 leo-float"></div>
+                <div class="flex-1">
+                    <!-- Sin negritas ni resaltados en el enunciado ni en las respuestas -->
+                    <p id="m0-question-text" class="text-lg sm:text-2xl font-medium text-slate-800 leading-snug"></p>
+                    <p id="m0-sub-hint" class="text-xs sm:text-sm font-normal text-indigo-700 mt-1">
+                        Elige la respuesta que creas correcta. Si te equivocas, Leo te explicará cómo hacerlo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Opciones con tipografía uniforme (font-semibold) para no delatar la correcta -->
+            <div id="m0-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+            <!-- Panel de explicación amigable cuando el niño se equivoca en Misión Cero -->
+            <div id="m0-explanation-box" class="hidden mt-4 bg-amber-50 border-3 border-amber-400 rounded-2xl p-4 text-slate-900">
+                <div class="flex items-center gap-2 text-amber-900 font-bold text-base sm:text-lg mb-1">
+                    <span>💡</span>
+                    <span id="m0-explanation-title">¡Veamos juntos cómo se resuelve!</span>
+                </div>
+                <p id="m0-explanation-text" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
+                <button onclick="advanceMissionZeroAfterFeedback()" class="btn-3d btn-emerald w-full py-3 rounded-xl text-base sm:text-lg font-bold mt-3">
+                    Entendido, siguiente pregunta ➔
+                </button>
+            </div>
+
+            <div class="mt-5 flex items-center justify-between gap-2">
+                <button onclick="speakMissionZeroQuestion()" class="btn-3d btn-blue px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-1.5">
+                    <span>🔊</span> <span>Escuchar pregunta</span>
+                </button>
+                <span id="m0-live-score" class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
+                    Aciertos iniciales: 0 / 3
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PANTALLA 3: JUEGO PRINCIPAL (14 NIVELES: MINIJUEGOS, A-B-C-D Y EMPAREJAR)
          ========================================================================== -->
     <section id="screen-game" class="hidden flex-1 flex-col max-w-5xl w-full mx-auto px-2.5 sm:px-5 py-2 justify-between gap-2">
 
-        <!-- BARRA SUPERIOR: Nombre del Estudiante, Puntos, Estrellas, Sonido y Progreso -->
         <header class="bg-white rounded-3xl p-2.5 sm:p-3.5 shadow-sm border-2 border-slate-200 flex flex-col gap-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <!-- Insignia Personalizada del Estudiante -->
                 <div class="flex items-center gap-2">
                     <button onclick="openLevelMapModal()" class="btn-3d btn-purple px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
                         <span>🗺️</span>
-                        <span>10 Niveles</span>
+                        <span id="hud-total-levels-btn">14 Niveles</span>
                     </button>
                     <div class="bg-indigo-50 border-2 border-indigo-200 text-indigo-950 px-3 py-1 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1.5">
                         <span>🧑‍🚀</span>
                         <span id="hud-student-name">Aventurero</span>
                     </div>
+                    <div class="hidden md:flex bg-cyan-50 border-2 border-cyan-200 text-cyan-900 px-2.5 py-1 rounded-2xl font-bold text-xs items-center gap-1">
+                        <span>🧭</span>
+                        <span id="hud-m0-tag">M0: 0/3</span>
+                    </div>
                 </div>
 
-                <!-- Puntuación, Estrellas y Controles de Voz -->
                 <div class="flex items-center gap-1.5 sm:gap-2 ml-auto">
                     <div id="score-badge" class="bg-emerald-100 border-2 border-emerald-300 text-emerald-900 px-3 py-1 rounded-2xl font-extrabold text-sm sm:text-base flex items-center gap-1 transition-transform">
                         <span>🏆</span>
@@ -325,7 +351,7 @@
 
                     <button onclick="speakCurrentProblem()" title="Escuchar de nuevo el problema" class="btn-3d btn-blue px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
                         <span>🔊</span>
-                        <span class="hidden sm:inline">Escuchar de nuevo</span>
+                        <span class="hidden sm:inline">Escuchar</span>
                     </button>
 
                     <button onclick="toggleMute()" id="mute-btn" title="Silenciar o activar audio" class="p-2 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm sm:text-base border-2 border-slate-200">
@@ -334,38 +360,32 @@
                 </div>
             </div>
 
-            <!-- Barra de Progreso Visual + Tira de los 10 Niveles -->
             <div class="flex items-center gap-2">
                 <div class="flex-1 bg-slate-100 h-3.5 rounded-full overflow-hidden border border-slate-200 p-0.5">
-                    <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-400 via-teal-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 10%;"></div>
+                    <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-400 via-teal-500 to-indigo-500 rounded-full transition-all duration-500" style="width: 7%;"></div>
                 </div>
                 <span id="progress-text" class="text-xs font-extrabold text-slate-600 whitespace-nowrap">
-                    Misión 1 / 10
+                    Misión 1 / 14
                 </span>
             </div>
         </header>
 
-        <!-- ZONA DE PERSONAJE LEO + BURBUJA DE PROBLEMA MATEMÁTICO + BOTÓN DE PISTA -->
         <div class="comic-bubble p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-3 bg-white">
-            <!-- Avatar SVG Expresivo de Leo -->
             <div onclick="pokeLeo()" class="flex-shrink-0 flex items-center gap-2 sm:flex-col cursor-pointer group">
-                <div id="game-leo-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex items-center justify-center shadow-md leo-float">
-                    <!-- SVG Leo -->
-                </div>
+                <div id="game-leo-avatar" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex items-center justify-center shadow-md leo-float"></div>
                 <span class="text-[11px] font-bold uppercase tracking-wider bg-indigo-100 text-indigo-900 px-2 py-0.5 rounded-full">
                     Leo Cósmico
                 </span>
             </div>
 
-            <!-- Texto del Problema Matemático con Números Resaltados -->
             <div class="flex-1 text-center sm:text-left min-w-0">
                 <div class="flex flex-wrap items-center justify-center sm:justify-between gap-1.5 mb-1">
                     <span id="level-badge-title" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-0.5 rounded-xl">
-                        🕹️ Nivel 1: Pac-Mate en el Laberinto
+                        🕹️ Nivel
                     </span>
                     <div class="flex items-center gap-1.5">
-                        <button onclick="speakCurrentProblem()" class="text-xs font-bold bg-sky-100 hover:bg-sky-200 text-sky-900 px-2.5 py-1 rounded-xl border border-sky-300 flex items-center gap-1">
-                            <span>🗣️</span> <span>Repetir voz</span>
+                        <button onclick="triggerEncouragementVoice(true)" class="text-xs font-bold bg-pink-100 hover:bg-pink-200 text-pink-900 px-2.5 py-1 rounded-xl border border-pink-300 flex items-center gap-1">
+                            <span>💖</span> <span>Ánimo de Leo</span>
                         </button>
                         <button onclick="openVisualHint(false)" class="btn-3d btn-amber text-xs font-extrabold px-3 py-1 rounded-xl flex items-center gap-1">
                             <span>💡</span> <span>¡Pista Visual!</span>
@@ -373,19 +393,14 @@
                     </div>
                 </div>
 
-                <!-- Burbuja de Texto del Problema -->
-                <div id="problem-bubble-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug">
-                    <!-- Problema dinámico con el nombre del estudiante -->
-                </div>
+                <div id="problem-bubble-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug"></div>
 
-                <!-- Retroalimentación inmediata amigable -->
                 <div id="leo-mini-feedback" class="text-xs sm:text-sm font-semibold text-indigo-700 mt-1">
-                    ✨ Escucha a Leo y juega en el escenario de abajo para atrapar la respuesta correcta.
+                    ✨ Escucha a Leo y resuelve el reto.
                 </div>
             </div>
         </div>
 
-        <!-- PANEL DE PISTA VISUAL TDAH (Operación + Bloques Base-10 Manipulativos) -->
         <div id="visual-hint-panel" class="hidden bg-sky-50 border-3 border-sky-400 rounded-3xl p-3 sm:p-4 shadow-md transition-all">
             <div class="flex items-center justify-between gap-2 mb-1.5">
                 <div class="flex items-center gap-2">
@@ -399,34 +414,46 @@
                 </button>
             </div>
             <p id="hint-text-desc" class="text-slate-800 font-semibold text-xs sm:text-base mb-2"></p>
-            <div id="hint-blocks-container" class="bg-white rounded-2xl p-2.5 border-2 border-sky-200 flex flex-wrap items-center justify-center gap-3">
-                <!-- Bloques de decenas y unidades -->
-            </div>
+            <div id="hint-blocks-container" class="bg-white rounded-2xl p-2.5 border-2 border-sky-200 flex flex-wrap items-center justify-center gap-3"></div>
         </div>
 
-        <!-- ESCENARIO DEL MINIJUEGO (CANVAS INTERACTIVO + CONTROLES TÁCTILES ADAPTADOS) -->
-        <main class="flex-1 flex flex-col bg-slate-900 rounded-3xl border-4 border-indigo-500 shadow-xl overflow-hidden relative min-h-[290px] sm:min-h-[340px]">
-
-            <!-- Banner Superior de Instrucción Rápida dentro del Arcade -->
+        <main class="flex-1 flex flex-col bg-slate-900 rounded-3xl border-4 border-indigo-500 shadow-xl overflow-hidden relative min-h-[300px] sm:min-h-[350px]">
             <div class="bg-slate-950/90 border-b border-indigo-500/40 px-3.5 py-1.5 flex items-center justify-between text-xs sm:text-sm font-bold text-amber-300 z-10">
-                <span id="arcade-instruction-banner">🕹️ Usa las flechas o toca el laberinto para llevar a Pac-Leo al fantasma correcto</span>
+                <span id="arcade-instruction-banner">🕹️ ¡A jugar!</span>
                 <span id="arcade-sub-status" class="bg-indigo-600/80 text-white px-2.5 py-0.5 rounded-full text-xs">En juego</span>
             </div>
 
-            <!-- Lienzo HTML5 para los 10 Minijuegos -->
             <div class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden" id="canvas-wrapper">
                 <canvas id="game-canvas"></canvas>
 
-                <!-- Superposición de Victoria de Nivel -->
+                <!-- MODO DUOLINGO: OPCIONES A, B, C, D -->
+                <div id="duolingo-stage" class="hidden w-full h-full p-4 sm:p-6 flex-col justify-center bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 z-10">
+                    <div id="duolingo-prompt-card" class="bg-indigo-900/70 border-2 border-indigo-400/50 rounded-2xl p-3.5 sm:p-4 text-center text-white mb-4">
+                        <div class="text-xs uppercase tracking-wider text-amber-300 font-bold mb-1">Estilo Duolingo • Elige A, B, C o D</div>
+                        <div id="duolingo-expression" class="text-2xl sm:text-3xl font-bold"></div>
+                    </div>
+                    <div id="duolingo-choices-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-3xl w-full mx-auto"></div>
+                </div>
+
+                <!-- MODO EMPAREJAMIENTO: HILERA DE PREGUNTAS A LA IZQUIERDA Y RESPUESTAS A LA DERECHA -->
+                <div id="matching-stage" class="hidden w-full h-full p-3 sm:p-5 flex-col justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 z-10">
+                    <div class="text-center text-xs sm:text-sm font-bold text-amber-300 mb-3">
+                        🔗 Toca una PREGUNTA de la izquierda y luego su RESPUESTA en la fila de la derecha
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 sm:gap-6 max-w-3xl w-full mx-auto items-center">
+                        <div id="matching-left-column" class="flex flex-col gap-2.5"></div>
+                        <div id="matching-right-column" class="flex flex-col gap-2.5"></div>
+                    </div>
+                </div>
+
+                <!-- SUPERPOSICIÓN DE VICTORIA DE NIVEL -->
                 <div id="level-win-overlay" class="hidden absolute inset-0 bg-slate-950/85 backdrop-blur-xs z-20 flex-col items-center justify-center p-4 text-center">
                     <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full border-4 border-emerald-400 shadow-2xl">
                         <div class="text-4xl sm:text-5xl mb-1">🎉⭐🎉</div>
                         <h3 id="overlay-win-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">
                             ¡Increíble!
                         </h3>
-                        <p id="overlay-win-desc" class="text-slate-600 font-semibold text-sm sm:text-base mt-1">
-                            ¡Sumaste +100 puntos y 3 estrellas cósmicas!
-                        </p>
+                        <p id="overlay-win-desc" class="text-slate-600 font-semibold text-sm sm:text-base mt-1"></p>
                         <button onclick="goToNextLevel()" class="btn-3d btn-emerald w-full py-3.5 rounded-2xl text-lg sm:text-xl font-extrabold mt-4 flex items-center justify-center gap-2">
                             <span id="overlay-next-btn-text">Siguiente Misión</span>
                             <span>➔</span>
@@ -435,10 +462,7 @@
                 </div>
             </div>
 
-            <!-- BARRA DE CONTROLES TÁCTILES DINÁMICOS (Para Celulares, Tablets y PC) -->
-            <div id="touch-controls-bar" class="bg-slate-950 border-t border-indigo-500/40 px-3 py-2 flex items-center justify-center gap-2 z-10">
-                <!-- Se adapta automáticamente al minijuego actual (D-Pad, Botón Bajar Garra, Disparar Láser, Carriles, etc.) -->
-            </div>
+            <div id="touch-controls-bar" class="bg-slate-950 border-t border-indigo-500/40 px-3 py-2 flex items-center justify-center gap-2 z-10"></div>
         </main>
     </section>
 
@@ -457,46 +481,38 @@
             <h1 id="victory-main-heading" class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2">
                 ¡Felicidades, Aventurero!
             </h1>
-            <p id="victory-sub-message" class="text-slate-600 font-semibold text-base sm:text-lg mt-1">
-                ¡Superaste los 10 minijuegos espaciales junto a Leo el Conejito Cósmico!
-            </p>
+            <p id="victory-sub-message" class="text-slate-600 font-semibold text-base sm:text-lg mt-1"></p>
 
-            <!-- Tarjetas de Puntuación Final y Estrellas -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-4 my-5">
                 <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
                     <div class="text-2xl sm:text-3xl">🏆</div>
-                    <div id="final-score-val" class="text-xl sm:text-3xl font-extrabold text-emerald-800 mt-0.5">1000</div>
+                    <div id="final-score-val" class="text-xl sm:text-3xl font-extrabold text-emerald-800 mt-0.5">0</div>
                     <div class="text-xs font-bold text-emerald-700 uppercase">Puntos Totales</div>
                 </div>
                 <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
                     <div class="text-2xl sm:text-3xl">⭐</div>
-                    <div id="final-stars-val" class="text-xl sm:text-3xl font-extrabold text-amber-800 mt-0.5">30</div>
+                    <div id="final-stars-val" class="text-xl sm:text-3xl font-extrabold text-amber-800 mt-0.5">0</div>
                     <div class="text-xs font-bold text-amber-700 uppercase">Estrellas</div>
                 </div>
                 <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-3">
-                    <div class="text-2xl sm:text-3xl">🎖️</div>
-                    <div class="text-xl sm:text-3xl font-extrabold text-purple-800 mt-0.5">10/10</div>
-                    <div class="text-xs font-bold text-purple-700 uppercase">Misiones</div>
+                    <div class="text-2xl sm:text-3xl">🧭</div>
+                    <div id="final-m0-val" class="text-xl sm:text-3xl font-extrabold text-purple-800 mt-0.5">0/3</div>
+                    <div class="text-xs font-bold text-purple-700 uppercase">Misión Cero</div>
                 </div>
             </div>
 
-            <!-- CARTEL BRILLANTE OBLIGATORIO PARA EL EDUCADOR -->
             <div class="educator-banner bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-4 border-amber-500 rounded-3xl p-4 sm:p-5 text-slate-950 shadow-lg my-4">
                 <div class="text-2xl sm:text-3xl mb-1">📸👨‍🏫👩‍🏫✨</div>
                 <p class="text-base sm:text-xl font-extrabold uppercase tracking-wide leading-snug">
                     ¡GUARDA TU PUNTUACIÓN O TÓMALE CAPTURA PARA MOSTRÁRSELA A TU EDUCADOR!
                 </p>
-                <p id="victory-educator-sub" class="text-xs sm:text-sm font-bold text-amber-950 mt-1">
-                    Tu educador estará muy orgulloso de ver cuántos puntos lograste hoy.
-                </p>
+                <p id="victory-educator-sub" class="text-xs sm:text-sm font-bold text-amber-950 mt-1"></p>
             </div>
 
-            <!-- Vista Previa del Certificado Generado en Canvas -->
             <div class="my-4 bg-slate-100 p-2 rounded-2xl border-2 border-slate-300">
                 <canvas id="diploma-canvas" width="800" height="500" class="w-full h-auto rounded-xl shadow-sm"></canvas>
             </div>
 
-            <!-- Botones de Descarga de Diploma y Jugar de Nuevo -->
             <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-4">
                 <button onclick="downloadDiplomaPNG()" class="btn-3d btn-emerald w-full sm:flex-1 py-4 px-5 rounded-2xl text-base sm:text-lg font-extrabold flex items-center justify-center gap-2">
                     <span>📥</span>
@@ -510,209 +526,322 @@
         </div>
     </section>
 
-    <!-- MODAL DE SELECCIÓN DE LOS 10 NIVELES -->
+    <!-- MODAL DE MAPA DE NIVELES -->
     <div id="map-modal" class="fixed inset-0 bg-slate-950/70 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 border-4 border-indigo-400 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 flex items-center gap-2">
-                    <span>🗺️</span> <span>Mapa de los 10 Minijuegos</span>
+                    <span>🗺️</span> <span id="map-modal-title">Mapa de Misiones</span>
                 </h2>
                 <button onclick="closeLevelMapModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 w-9 h-9 rounded-xl font-bold text-lg">✕</button>
             </div>
+            <p id="map-route-caption" class="text-xs sm:text-sm font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 mb-3"></p>
             <div id="map-levels-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
     </div>
 
     <script>
-        /* ==========================================================================
-           ARTE SVG EXPRESIVO DE "LEO EL CONEJITO CÓSMICO"
-           ========================================================================== */
         function getLeoSVG() {
             return `
             <svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">
-                <!-- Halo del casco espacial -->
                 <circle cx="60" cy="68" r="42" fill="#38BDF8" fill-opacity="0.18" stroke="#7DD3FC" stroke-width="3" />
-                <!-- Orejas de conejito cósmico -->
                 <g class="leo-ears">
                     <ellipse cx="42" cy="24" rx="10" ry="24" transform="rotate(-12 42 24)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
                     <ellipse cx="42" cy="25" rx="5" ry="16" transform="rotate(-12 42 25)" fill="#F472B6"/>
                     <ellipse cx="78" cy="24" rx="10" ry="24" transform="rotate(12 78 24)" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
                     <ellipse cx="78" cy="25" rx="5" ry="16" transform="rotate(12 78 25)" fill="#F472B6"/>
                 </g>
-                <!-- Antena estelar -->
                 <line x1="60" y1="26" x2="60" y2="10" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
                 <circle cx="60" cy="8" r="6" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
-                <!-- Traje espacial -->
                 <path d="M30 98 C30 82, 90 82, 90 98 Z" fill="#F59E0B" stroke="#D97706" stroke-width="3"/>
                 <circle cx="60" cy="92" r="7" fill="#38BDF8" stroke="#FFF" stroke-width="2"/>
-                <!-- Cabeza de Leo -->
                 <circle cx="60" cy="64" r="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="3"/>
-                <!-- Mejillas rosadas -->
                 <ellipse cx="41" cy="68" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
                 <ellipse cx="79" cy="68" rx="5.5" ry="3.5" fill="#FB7185" opacity="0.65"/>
-                <!-- Ojos brillantes amigables -->
                 <circle cx="48" cy="58" r="5.5" fill="#0F172A"/>
                 <circle cx="46.5" cy="56" r="2" fill="#FFFFFF"/>
                 <circle cx="72" cy="58" r="5.5" fill="#0F172A"/>
                 <circle cx="70.5" cy="56" r="2" fill="#FFFFFF"/>
-                <!-- Nariz triangular y sonrisa -->
                 <polygon points="56,65 64,65 60,70" fill="#F43F5E"/>
                 <path d="M52 72 Q60 79 68 72" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
-                <!-- Dientecito de conejo -->
                 <rect x="57.5" y="74.5" width="5" height="4.5" rx="1.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-                <!-- Brillo del casco -->
                 <path d="M32 45 Q45 32 68 34" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
             </svg>`;
         }
 
         /* ==========================================================================
-           ESTADO GLOBAL DEL JUEGO Y DATOS DEL ESTUDIANTE
+           MISIÓN CERO: 3 PREGUNTAS DIAGNÓSTICAS CON EXPLICACIÓN EN CASO DE ERROR
+           ========================================================================== */
+        const MISSION_ZERO_QUESTIONS = [
+            {
+                prompt: (name) => `${name}, si tienes 7 estrellas y ganas 5 estrellas más, ¿cuántas estrellas tienes?`,
+                speech: (name) => `${name}, primera pregunta de la Misión Cero: si tienes 7 estrellas y ganas 5 estrellas más, ¿cuántas estrellas tienes?`,
+                options: [10, 12, 13, 9],
+                ans: 12,
+                explanation: (name, chosen) => `Elegiste ${chosen}, pero como ganaste 5 estrellas más, debemos sumar 7 + 5. Si cuentas 5 pasos después del 7 (8, 9, 10, 11, 12), el resultado correcto es 12.`
+            },
+            {
+                prompt: (name) => `${name}, si hay 18 dulces y te comes 6 dulces, ¿cuántos dulces quedan?`,
+                speech: (name) => `Segunda pregunta de diagnóstico, ${name}: si hay 18 dulces y te comes 6 dulces, ¿cuántos dulces quedan?`,
+                options: [11, 14, 12, 24],
+                ans: 12,
+                explanation: (name, chosen) => `Elegiste ${chosen}, pero al comerte 6 dulces quedan menos, así que debemos restar 18 menos 6. A 8 unidades le quitamos 6 y quedan 2, más la decena (10) son 12 dulces.`
+            },
+            {
+                prompt: (name) => `${name}, ¿qué número completa esta secuencia: 10, 20, 30, ___?`,
+                speech: (name) => `Última pregunta de la Misión Cero, ${name}: ¿qué número sigue en 10, 20, 30?`,
+                options: [35, 50, 40, 25],
+                ans: 40,
+                explanation: (name, chosen) => `Elegiste ${chosen}, pero fíjate que los números van saltando de 10 en 10: 10, luego 20, luego 30, y si sumamos 10 más a 30 llegamos al 40.`
+            }
+        ];
+
+        /* ==========================================================================
+           CATÁLOGO BASE: 10 MINIJUEGOS ORIGINALES + 4 NIVELES NUEVOS (A-B-C-D Y RELACIONAR)
+           ========================================================================== */
+        const ALL_LEVELS_CATALOG = [
+            {
+                id: 1,
+                tier: 'base',
+                type: 'pacman',
+                title: 'Pac-Mate en el Laberinto',
+                banner: '🕹️ Mueve a Pac-Leo por el laberinto y cómete al fantasma con el resultado correcto',
+                getProblemHTML: (name) => `¡Hola <strong class="text-indigo-600">${name}</strong>! En el laberinto Pac-Leo recolectó <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">24 semillas</strong> y luego encontró <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 semillas más</strong>. ¿Cuántas semillas tiene en total?`,
+                getSpeech: (name) => `¡En el laberinto, ${name}, Pac-Leo recolectó 24 semillas y encontró 15 más. ¿Cuántas tiene en total?`,
+                num1: 24, num2: 15, op: '+', ans: 39,
+                options: [39, 29, 49],
+                itemEmoji: '🌱',
+                hintText: (name) => `${name}, sumamos 24 + 15: 20 + 10 = 30 y 4 + 5 = 9. ¡Son 39!`
+            },
+            {
+                id: 2,
+                tier: 'base',
+                type: 'bubbles',
+                title: 'Burbujas Cósmicas Rebotando',
+                banner: '🫧 ¡Toca o haz clic sobre el círculo que rebota con la respuesta correcta!',
+                getProblemHTML: (name) => `¡Mira <strong class="text-indigo-600">${name}</strong>! Flotan <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">32 burbujas azules</strong> y <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">16 burbujas rosas</strong>. ¿Cuántas burbujas flotan en total?`,
+                getSpeech: (name) => `${name}, flotan 32 burbujas azules y 16 rosas. ¿Cuántas hay en total? ¡Toca la burbuja correcta!`,
+                num1: 32, num2: 16, op: '+', ans: 48,
+                options: [48, 38, 46, 52, 28],
+                itemEmoji: '🫧',
+                hintText: (name) => `${name}, sumamos 32 + 16: 30 + 10 = 40 y 2 + 6 = 8. ¡Busca el 48!`
+            },
+            {
+                id: 3,
+                tier: 'base',
+                type: 'whack',
+                title: 'Topos Galácticos en la Luna',
+                banner: '🔨 ¡Toca al marcianito que asoma del cráter con el cartel correcto!',
+                getProblemHTML: (name) => `¡Atención <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">48 rocas lunares</strong> y se llevaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">15 rocas</strong>. ¿Cuántas rocas quedan?`,
+                getSpeech: (name) => `${name}, había 48 rocas lunares y se llevaron 15. ¿Cuántas quedan?`,
+                num1: 48, num2: 15, op: '-', ans: 33,
+                options: [33, 43, 23, 35],
+                itemEmoji: '🪨',
+                hintText: (name) => `${name}, restamos 48 menos 15: a 48 le quitamos 10 (38) y luego 5. ¡Quedan 33!`
+            },
+            {
+                id: 4,
+                tier: 'base',
+                type: 'meteor',
+                title: 'Lluvia de Meteoritos Dorados',
+                banner: '🛸 Mueve la nave de Leo para atrapar el meteorito con el resultado correcto',
+                getProblemHTML: (name) => `¡Piloto <strong class="text-indigo-600">${name}</strong>! Tenías <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">56 cristales</strong> y usaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">24 cristales</strong>. ¿Cuántos cristales quedan?`,
+                getSpeech: (name) => `Piloto ${name}, tenías 56 cristales y usaste 24. ¿Cuántos quedan?`,
+                num1: 56, num2: 24, op: '-', ans: 32,
+                options: [32, 42, 22, 36],
+                itemEmoji: '💎',
+                hintText: (name) => `${name}, restamos 56 - 24: 50 - 20 = 30 y 6 - 4 = 2. ¡Atrapa el 32!`
+            },
+            {
+                id: 5,
+                tier: 'medio',
+                type: 'detective',
+                title: 'Detective Láser (Dato Intruso)',
+                banner: '🕵️ Fase 1: Dispara al DATO INTRUSO. Fase 2: Dispara al resultado correcto.',
+                getProblemHTML: (name) => `¡Ojo de detective, <strong class="text-indigo-600">${name}</strong>! Hay <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">25 baterías verdes</strong>, <span id="intruder-span" class="bg-amber-200 text-amber-950 px-2 rounded-lg font-extrabold">🐱 4 gatos durmiendo</span> y <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">13 baterías más</strong>. ¿Cuántas baterías hay?`,
+                getSpeech: (name) => `Detective ${name}, hay 25 baterías verdes, 4 gatos durmiendo y 13 baterías más. Primero elimina los 4 gatos intrusos.`,
+                num1: 25, num2: 13, op: '+', ans: 38,
+                intruderLabel: '🐱 4 gatos',
+                options: [38, 28, 42],
+                itemEmoji: '🔋',
+                hintText: (name) => `${name}, los 4 gatos no cuentan; suma las baterías: 25 + 13 = 38.`
+            },
+            {
+                id: 6,
+                tier: 'medio',
+                type: 'river',
+                title: 'Salto en el Río (2 Pasos)',
+                banner: '🐸 ¡Toca el nenúfar del Paso 1 y luego el del Paso 2 para cruzar el río!',
+                getProblemHTML: (name) => `<span class="text-purple-700 font-extrabold">[Paso 1 de 2]</span> <strong class="text-indigo-600">${name}</strong>, tenías <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">20 monedas</strong> y ganaste <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 más</strong>. ¿Cuántas tienes?`,
+                getProblemStep2HTML: (name) => `<span class="text-emerald-700 font-extrabold">[Paso 2 de 2]</span> ¡Genial <strong class="text-indigo-600">${name}</strong>! Tienes <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">35 monedas</strong> y gastas <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">12 monedas</strong>. ¿Cuántas quedan?`,
+                getSpeech: (name) => `Paso 1, ${name}: tenías 20 monedas y ganaste 15 más. ¿A qué nenúfar saltas primero?`,
+                getSpeechStep2: (name) => `Paso 2, ${name}: tienes 35 monedas y gastas 12. ¿Cuántas quedan?`,
+                num1: 20, num2: 15, op: '+', ans: 35,
+                step1Options: [35, 25, 45],
+                step2: { num1: 35, num2: 12, op: '-', ans: 23, options: [23, 33, 27] },
+                itemEmoji: '🪙',
+                hintText: (name) => `${name}, Paso 1: 20 + 15 = 35. Paso 2: 35 - 12 = 23.`
+            },
+            {
+                id: 7,
+                tier: 'base',
+                type: 'claw',
+                title: 'La Grúa Espacial Arcade',
+                banner: '🏗️ Mueve la garra y presiona "¡BAJAR GARRA!" sobre la esfera correcta',
+                getProblemHTML: (name) => `¡Turno de la grúa, <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">34 peluches</strong> y pusieron <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">22 peluches más</strong>. ¿Cuántos hay ahora?`,
+                getSpeech: (name) => `${name}, había 34 peluches y pusieron 22 más. ¿Cuántos hay ahora?`,
+                num1: 34, num2: 22, op: '+', ans: 56,
+                options: [46, 56, 66, 52],
+                itemEmoji: '🧸',
+                hintText: (name) => `${name}, suma 34 + 22: 30 + 20 = 50 y 4 + 2 = 6. ¡Es 56!`
+            },
+            {
+                id: 8,
+                tier: 'alto',
+                type: 'kart',
+                title: 'Carrera Turbo de Karts',
+                banner: '🏎️ ¡Cambia de carril para cruzar el portal con la respuesta correcta!',
+                getProblemHTML: (name) => `¡Acelera <strong class="text-indigo-600">${name}</strong>! La pista mide <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">67 km</strong> y ya avanzaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">25 km</strong>. ¿Cuántos kilómetros faltan?`,
+                getSpeech: (name) => `${name}, la pista mide 67 kilómetros y ya avanzaste 25. ¿Cuántos faltan?`,
+                num1: 67, num2: 25, op: '-', ans: 42,
+                options: [32, 42, 52],
+                itemEmoji: '🏁',
+                hintText: (name) => `${name}, resta 67 - 25: 60 - 20 = 40 y 7 - 5 = 2. ¡Cruza el 42!`
+            },
+            {
+                id: 9,
+                tier: 'base',
+                type: 'balloons',
+                title: 'Globos Aerostáticos del Cielo',
+                banner: '🎈 ¡Toca el globo aerostático que sube con la respuesta correcta!',
+                getProblemHTML: (name) => `¡Mira el cielo, <strong class="text-indigo-600">${name}</strong>! Subieron <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">31 globos dorados</strong> y luego <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">18 globos más</strong>. ¿Cuántos globos vuelan?`,
+                getSpeech: (name) => `${name}, subieron 31 globos dorados y 18 más. ¿Cuántos vuelan en total?`,
+                num1: 31, num2: 18, op: '+', ans: 49,
+                options: [49, 39, 59, 47],
+                itemEmoji: '🎈',
+                hintText: (name) => `${name}, suma 31 + 18: 30 + 10 = 40 y 1 + 8 = 9. ¡Toca el 49!`
+            },
+            {
+                id: 10,
+                tier: 'alto',
+                type: 'pinball',
+                title: 'Pinball del Guardián Cósmico',
+                banner: '⚡ ¡Apunta y lanza la esfera hacia el cristal con el resultado correcto!',
+                getProblemHTML: (name) => `¡Gran reto, <strong class="text-indigo-600">${name}</strong>! El Guardián tiene <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">45 estrellas</strong> y tú sumas <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">23 estrellas más</strong>. ¿Cuántas estrellas son?`,
+                getSpeech: (name) => `${name}, el Guardián tiene 45 estrellas y tú sumas 23 más. ¿Cuántas estrellas son en total?`,
+                num1: 45, num2: 23, op: '+', ans: 68,
+                options: [58, 68, 78],
+                itemEmoji: '🌟',
+                hintText: (name) => `${name}, suma 45 + 23: 40 + 20 = 60 y 5 + 3 = 8. ¡Apunta al 68!`
+            },
+            {
+                id: 11,
+                tier: 'base',
+                type: 'duolingo',
+                title: 'Reto Duolingo: Suma Estelar (A, B, C, D)',
+                banner: '🅰️🅱️🅾️🅳️ Elige la opción correcta A, B, C o D estilo Duolingo',
+                expression: '29 + 14 = ?',
+                getProblemHTML: (name) => `¡Modo Duolingo, <strong class="text-indigo-600">${name}</strong>! Leo reunió <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">29 cometas</strong> y luego <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">14 cometas más</strong>. ¿Cuál opción (A, B, C o D) es correcta?`,
+                getSpeech: (name) => `Modo Duolingo, ${name}: Leo reunió 29 cometas y luego 14 más. ¿Qué opción es la correcta, A, B, C o D?`,
+                num1: 29, num2: 14, op: '+', ans: 43,
+                choices: [
+                    { letter: 'A', value: 33 },
+                    { letter: 'B', value: 43 },
+                    { letter: 'C', value: 53 },
+                    { letter: 'D', value: 41 }
+                ],
+                itemEmoji: '☄️',
+                hintText: (name) => `${name}, 29 + 14: primero 29 + 10 = 39, y luego 39 + 4 = 43 (Opción B).`
+            },
+            {
+                id: 12,
+                tier: 'medio',
+                type: 'matching',
+                title: 'Conecta Filas: Preguntas y Respuestas',
+                banner: '🔗 Toca una pregunta en la hilera izquierda y su respuesta en la hilera derecha',
+                getProblemHTML: (name) => `¡A conectar, <strong class="text-indigo-600">${name}</strong>! Relaciona cada pregunta de la <strong>hilera izquierda</strong> con su resultado en la <strong>hilera derecha</strong>.`,
+                getSpeech: (name) => `${name}, toca una pregunta de la izquierda y luego su respuesta en la fila de la derecha.`,
+                num1: 15, num2: 10, op: '+', ans: 25,
+                pairs: [
+                    { id: 'p1', question: '15 + 10', answer: '25' },
+                    { id: 'p2', question: '30 − 12', answer: '18' },
+                    { id: 'p3', question: '22 + 14', answer: '36' }
+                ],
+                itemEmoji: '🧩',
+                hintText: (name) => `${name}, revisa cada operación por separado: 15+10=25, 30-12=18 y 22+14=36.`
+            },
+            {
+                id: 13,
+                tier: 'alto',
+                type: 'duolingo',
+                title: 'Reto Duolingo: Resta Galáctica (A, B, C, D)',
+                banner: '🅰️🅱️🅾️🅳️ Selecciona la letra A, B, C o D con el resultado exacto',
+                expression: '74 − 28 = ?',
+                getProblemHTML: (name) => `¡Desafío Duolingo, <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-sky-100 text-sky-900 px-2 rounded-lg">74 cápsulas</strong> y se enviaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">28 cápsulas</strong>. Elige A, B, C o D.`,
+                getSpeech: (name) => `${name}, había 74 cápsulas y se enviaron 28. ¿Cuál opción es correcta, A, B, C o D?`,
+                num1: 74, num2: 28, op: '-', ans: 46,
+                choices: [
+                    { letter: 'A', value: 54 },
+                    { letter: 'B', value: 44 },
+                    { letter: 'C', value: 46 },
+                    { letter: 'D', value: 56 }
+                ],
+                itemEmoji: '🛸',
+                hintText: (name) => `${name}, a 74 quítale 20 = 54, y luego quítale 8: 54 - 8 = 46 (Opción C).`
+            },
+            {
+                id: 14,
+                tier: 'alto',
+                type: 'matching',
+                title: 'Gran Final de Conexión: Hileras Cósmicas',
+                banner: '⚡ Relaciona las 3 preguntas de la izquierda con las 3 respuestas de la derecha',
+                getProblemHTML: (name) => `¡Último reto de conexión, <strong class="text-indigo-600">${name}</strong>! Une cada cálculo de la <strong>fila izquierda</strong> con su resultado en la <strong>fila derecha</strong>.`,
+                getSpeech: (name) => `¡Último desafío, ${name}! Relaciona cada pregunta de la izquierda con su respuesta a la derecha.`,
+                num1: 40, num2: 16, op: '+', ans: 56,
+                pairs: [
+                    { id: 'q1', question: '40 + 16', answer: '56' },
+                    { id: 'q2', question: '55 − 20', answer: '35' },
+                    { id: 'q3', question: '19 + 21', answer: '40' }
+                ],
+                itemEmoji: '👑',
+                hintText: (name) => `${name}, calcula paso a paso: 40+16=56, 55-20=35 y 19+21=40.`
+            }
+        ];
+
+        /* ==========================================================================
+           ESTADO GLOBAL DEL JUEGO
            ========================================================================== */
         const state = {
             studentName: 'Aventurero',
-            levelIndex: 0,       // 0 a 9 (10 niveles distintos)
+            activeLevels: [...ALL_LEVELS_CATALOG],
+            routeLabel: 'Ruta Estándar',
+            m0Index: 0,
+            m0Score: 0,
+            m0AnsweredCurrent: false,
+            m0Answers: [],
+            levelIndex: 0,
             score: 0,
             stars: 0,
             soundEnabled: true,
             completedLevels: {},
             preferredVoice: null,
-            levelTransitionLock: false
+            levelTransitionLock: false,
+            matchSelectedLeft: null,
+            matchSolvedIds: []
         };
 
         /* ==========================================================================
-           DEFINICIÓN DE LOS 10 NIVELES = 10 MINIJUEGOS TOTALMENTE DISTINTOS
-           ========================================================================== */
-        const LEVELS = [
-            {
-                id: 1,
-                type: 'pacman',
-                title: 'Nivel 1: Pac-Mate en el Laberinto',
-                banner: '🕹️ Mueve a Pac-Leo por el laberinto y cómete al fantasma con el resultado correcto',
-                getProblemHTML: (name) => `¡Hola <strong class="text-indigo-600">${name}</strong>! En el laberinto Pac-Leo recolectó <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">24 semillas</strong> y luego encontró <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 semillas más</strong>. ¿Cuántas semillas tiene en total?`,
-                getSpeech: (name) => `¡Primera misión, ${name}! En el laberinto, Pac-Leo recolectó 24 semillas, y luego encontró 15 semillas más. ¿Cuántas semillas tiene en total? ¡Lleva a Pac-Leo hasta el fantasma con la respuesta correcta!`,
-                num1: 24, num2: 15, op: '+', ans: 39,
-                options: [39, 29, 49],
-                itemEmoji: '🌱',
-                hintText: (name) => `${name}, como Pac-Leo encontró 15 semillas MÁS, debemos SUMAR (+): 24 + 15. Suma 20 + 10 = 30, y 4 + 5 = 9. ¡Son 39!`
-            },
-            {
-                id: 2,
-                type: 'bubbles',
-                title: 'Nivel 2: Burbujas Cósmicas Rebotando',
-                banner: '🫧 ¡Toca o haz clic sobre el círculo que rebota con la respuesta correcta!',
-                getProblemHTML: (name) => `¡Mira <strong class="text-indigo-600">${name}</strong>! En la cámara de gravedad cero flotan <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">32 burbujas azules</strong> y <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">16 burbujas rosas</strong>. ¿Cuántas burbujas flotan en total?`,
-                getSpeech: (name) => `¡Muy bien, ${name}! Mira cómo rebotan esos círculos. Flotan 32 burbujas azules y 16 burbujas rosas. ¿Cuántas burbujas hay en total? ¡Toca el círculo con la respuesta correcta!`,
-                num1: 32, num2: 16, op: '+', ans: 48,
-                options: [48, 38, 46, 52, 28],
-                itemEmoji: '🫧',
-                hintText: (name) => `${name}, para juntar las burbujas azules y rosas debemos SUMAR (+): 32 + 16. 30 + 10 son 40, y 2 + 6 son 8. ¡Busca el círculo 48!`
-            },
-            {
-                id: 3,
-                type: 'whack',
-                title: 'Nivel 3: Topos Galácticos en la Luna',
-                banner: '🔨 ¡Toca al marcianito que asoma del cráter con el cartel correcto!',
-                getProblemHTML: (name) => `¡Atención <strong class="text-indigo-600">${name}</strong>! En la base lunar había <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">48 rocas lunares</strong> y los marcianitos se llevaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">15 rocas</strong>. ¿Cuántas rocas quedan?`,
-                getSpeech: (name) => `¡Misión lunar, ${name}! En la base había 48 rocas lunares, y los marcianitos se llevaron 15 rocas. ¿Cuántas rocas quedan? ¡Toca al marcianito que tenga el resultado correcto!`,
-                num1: 48, num2: 15, op: '-', ans: 33,
-                options: [33, 43, 23, 35],
-                itemEmoji: '🪨',
-                hintText: (name) => `${name}, como se llevaron 15 rocas, quedan MENOS. Debemos RESTAR (−): a 48 le quitamos 10 (38) y luego quitamos 5. ¡Quedan 33!`
-            },
-            {
-                id: 4,
-                type: 'meteor',
-                title: 'Nivel 4: Lluvia de Meteoritos Dorados',
-                banner: '🛸 Desliza o mueve la nave de Leo para atrapar el meteorito con el resultado correcto',
-                getProblemHTML: (name) => `¡Piloto <strong class="text-indigo-600">${name}</strong>! Tu nave tenía <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">56 cristales de energía</strong> y usaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">24 cristales</strong> en el hiperespacio. ¿Cuántos cristales quedan?`,
-                getSpeech: (name) => `¡A volar, piloto ${name}! Tu nave tenía 56 cristales de energía y usaste 24 cristales. ¿Cuántos cristales quedan? ¡Mueve la nave para atrapar el meteorito con la respuesta correcta!`,
-                num1: 56, num2: 24, op: '-', ans: 32,
-                options: [32, 42, 22, 36],
-                itemEmoji: '💎',
-                hintText: (name) => `${name}, al usar 24 cristales nos quedan MENOS, así que toca RESTAR (−): 56 menos 24. 50 - 20 = 30, y 6 - 4 = 2. ¡Atrapa el 32!`
-            },
-            {
-                id: 5,
-                type: 'detective',
-                title: 'Nivel 5: Detective Láser (Dato Intruso)',
-                banner: '🕵️ Fase 1: Dispara primero al DATO INTRUSO que no sirve. Fase 2: Dispara al resultado correcto.',
-                getProblemHTML: (name) => `¡Ojo de detective, <strong class="text-indigo-600">${name}</strong>! En la bodega hay <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">25 baterías verdes</strong>, <span id="intruder-span" class="bg-amber-200 text-amber-950 px-2 rounded-lg font-extrabold">🐱 4 gatos durmiendo</span> y <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">13 baterías más</strong>. ¿Cuántas baterías hay?`,
-                getSpeech: (name) => `¡Misión de Detective, ${name}! Escucha con cuidado porque hay un dato trampa: En la bodega hay 25 baterías verdes, 4 gatos durmiendo, y 13 baterías más. ¿Cuántas baterías hay? ¡Primero dispara al dato intruso de los gatos!`,
-                num1: 25, num2: 13, op: '+', ans: 38,
-                intruderLabel: '🐱 4 gatos',
-                options: [38, 28, 42],
-                itemEmoji: '🔋',
-                hintText: (name) => `${name}, los 4 gatos no son baterías, ¡son el dato intruso! Luego sumamos las baterías: 25 + 13 = 38.`
-            },
-            {
-                id: 6,
-                type: 'river',
-                title: 'Nivel 6: Salto en el Río (Misión de 2 Pasos)',
-                banner: '🐸 ¡Toca el nenúfar con la respuesta del Paso 1 y luego el del Paso 2 para cruzar el río!',
-                getProblemHTML: (name) => `<span class="text-purple-700 font-extrabold">[Paso 1 de 2]</span> <strong class="text-indigo-600">${name}</strong>, Leo llevaba <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">20 monedas</strong> y ganó <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 monedas más</strong>. ¿Cuántas tiene en la primera isla?`,
-                getProblemStep2HTML: (name) => `<span class="text-emerald-700 font-extrabold">[Paso 2 de 2]</span> ¡Genial <strong class="text-indigo-600">${name}</strong>! Ahora Leo tiene <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">35 monedas</strong> y gasta <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">12 monedas</strong> en un remo. ¿Cuántas le quedan?`,
-                getSpeech: (name) => `¡Misión de dos saltos, ${name}! Primero el paso 1: Leo llevaba 20 monedas y ganó 15 monedas más. ¿A qué nenúfar debe saltar primero?`,
-                getSpeechStep2: (name) => `¡Salto perfecto, ${name}! Ahora tienes 35 monedas y gastas 12 monedas en un remo. ¿Cuántas monedas quedan para llegar a la orilla final?`,
-                num1: 20, num2: 15, op: '+', ans: 35,
-                step1Options: [35, 25, 45],
-                step2: { num1: 35, num2: 12, op: '-', ans: 23, options: [23, 33, 27] },
-                itemEmoji: '🪙',
-                hintText: (name) => `${name}, en el Paso 1 sumamos 20 + 15 = 35. En el Paso 2, a esas 35 le restamos 12: 35 - 12 = 23.`
-            },
-            {
-                id: 7,
-                type: 'claw',
-                title: 'Nivel 7: La Grúa Espacial Arcade',
-                banner: '🏗️ Mueve la garra con las flechas y presiona "¡BAJAR GARRA!" sobre la esfera correcta',
-                getProblemHTML: (name) => `¡Turno de la grúa, <strong class="text-indigo-600">${name}</strong>! En la máquina hay <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">34 peluches estelares</strong> y colocan <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">22 peluches más</strong>. ¿Cuántos peluches hay ahora?`,
-                getSpeech: (name) => `¡Qué divertido, ${name}! Una grúa arcade. Había 34 peluches estelares y colocaron 22 peluches más. ¿Cuántos hay ahora? ¡Alinea la garra y bájala sobre la esfera correcta!`,
-                num1: 34, num2: 22, op: '+', ans: 56,
-                options: [46, 56, 66, 52],
-                itemEmoji: '🧸',
-                hintText: (name) => `${name}, agregaron 22 peluches MÁS, así que toca SUMAR (+): 34 + 22. 30 + 20 = 50, y 4 + 2 = 6. ¡Atrapa la esfera 56!`
-            },
-            {
-                id: 8,
-                type: 'kart',
-                title: 'Nivel 8: Carrera Turbo de Karts',
-                banner: '🏎️ ¡Cambia de carril (Izquierda, Centro o Derecha) para cruzar el portal con la respuesta correcta!',
-                getProblemHTML: (name) => `¡Acelera <strong class="text-indigo-600">${name}</strong>! La pista mide <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">67 kilómetros</strong> y ya recorriste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">25 kilómetros</strong> en tu kart. ¿Cuántos kilómetros faltan para la meta?`,
-                getSpeech: (name) => `¡Carrera Turbo, ${name}! La pista mide 67 kilómetros y ya recorriste 25 kilómetros. ¿Cuántos kilómetros faltan para la meta? ¡Cambia de carril para cruzar el portal correcto!`,
-                num1: 67, num2: 25, op: '-', ans: 42,
-                options: [32, 42, 52],
-                itemEmoji: '🏁',
-                hintText: (name) => `${name}, para saber cuánto falta debemos RESTAR (−): a 67 le quitamos 25. 60 - 20 = 40, y 7 - 5 = 2. ¡Cruza el portal 42!`
-            },
-            {
-                id: 9,
-                type: 'balloons',
-                title: 'Nivel 9: Globos Aerostáticos del Cielo',
-                banner: '🎈 ¡Toca el globo aerostático que sube con la respuesta correcta!',
-                getProblemHTML: (name) => `¡Mira el cielo, <strong class="text-indigo-600">${name}</strong>! Despegaron <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">31 globos dorados</strong> y luego se unieron <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">18 globos más</strong>. ¿Cuántos globos vuelan juntos?`,
-                getSpeech: (name) => `¡Casi llegamos al final, ${name}! Despegaron 31 globos dorados y luego se unieron 18 globos más. ¿Cuántos globos vuelan juntos? ¡Toca el globo correcto!`,
-                num1: 31, num2: 18, op: '+', ans: 49,
-                options: [49, 39, 59, 47],
-                itemEmoji: '🎈',
-                hintText: (name) => `${name}, se unieron 18 globos MÁS, así que vamos a SUMAR (+): 31 + 18. 30 + 10 = 40, y 1 + 8 = 9. ¡Toca el globo 49!`
-            },
-            {
-                id: 10,
-                type: 'pinball',
-                title: 'Nivel 10: Jefe Final • Pinball del Guardián Cósmico',
-                banner: '⚡ ¡Apunta el lanzador de energía y dispara la esfera hacia el cristal con el resultado correcto!',
-                getProblemHTML: (name) => `¡Gran Final, <strong class="text-indigo-600">${name}</strong>! El Guardián Cósmico custodia <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">45 estrellas solares</strong> y tú aportas <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">23 estrellas más</strong>. ¿Cuántas estrellas abren el portal?`,
-                getSpeech: (name) => `¡Misión Final, ${name}! El Guardián Cósmico custodia 45 estrellas solares y tú aportas 23 estrellas más. ¿Cuántas estrellas abren el portal? ¡Apunta y lanza la esfera de energía al cristal correcto!`,
-                num1: 45, num2: 23, op: '+', ans: 68,
-                options: [58, 68, 78],
-                itemEmoji: '🌟',
-                hintText: (name) => `¡Último paso, ${name}! Juntamos 45 + 23 con SUMAR (+): 40 + 20 = 60, y 5 + 3 = 8. ¡Apunta al cristal 68 para ganar!`
-            }
-        ];
-
-        /* ==========================================================================
-           MOTOR DE VOZ AMIGABLE (TTS) Y SONIDOS WEB AUDIO API
+           MOTOR DE VOZ + ÁNIMOS PERIÓDICOS DE LEO
            ========================================================================== */
         let audioCtx = null;
+        let encouragementTimer = null;
+
+        const ENCOURAGEMENT_PHRASES = [
+            (name) => `¡Vas súper bien, ${name}! Respira tranquilo y sigue explorando.`,
+            (name) => `¡Qué gran concentración tienes, ${name}! Leo cree en ti.`,
+            (name) => `¡No hay prisa, ${name}! Cada paso que das te hace más fuerte en matemáticas.`,
+            (name) => `¡Excelente actitud, ${name}! Si necesitas ayuda, toca ¡Pista Visual!.`
+        ];
 
         function initAudioContext() {
             if (!audioCtx) {
@@ -724,7 +853,6 @@
             }
         }
 
-        // Selección inteligente de la voz en español más cálida y natural disponible
         function selectFriendlySpanishVoice() {
             if (!('speechSynthesis' in window)) return;
             const voices = window.speechSynthesis.getVoices();
@@ -759,7 +887,6 @@
                 window.speechSynthesis.cancel();
                 if (!state.preferredVoice) selectFriendlySpanishVoice();
 
-                // Dividir por oraciones para dar pausas prosódicas cálidas y naturales
                 const sentences = text.match(/[^.!?¡¿]+[.!?]*/g) || [text];
                 const leoAvatar = document.getElementById('game-leo-avatar');
 
@@ -769,8 +896,8 @@
                     const utter = new SpeechSynthesisUtterance(clean);
                     if (state.preferredVoice) utter.voice = state.preferredVoice;
                     utter.lang = state.preferredVoice ? state.preferredVoice.lang : 'es-MX';
-                    utter.pitch = 1.12; // Tono cálido, alegre y amigable para niños
-                    utter.rate = 0.96;  // Ritmo claro y comprensible para TDAH
+                    utter.pitch = 1.14;
+                    utter.rate = 0.96;
 
                     utter.onstart = () => {
                         if (leoAvatar) leoAvatar.classList.add('leo-talking');
@@ -786,6 +913,32 @@
                     window.speechSynthesis.speak(utter);
                 });
             } catch (e) {}
+        }
+
+        function triggerEncouragementVoice(isManual = false) {
+            if (state.levelTransitionLock) return;
+            const phraseFn = ENCOURAGEMENT_PHRASES[Math.floor(Math.random() * ENCOURAGEMENT_PHRASES.length)];
+            const msg = phraseFn(state.studentName);
+            document.getElementById('leo-mini-feedback').textContent = `💖 Leo: "${msg}"`;
+            if (isManual) playSound('jump');
+            speakFriendlyText(msg);
+        }
+
+        function startEncouragementLoop() {
+            stopEncouragementLoop();
+            encouragementTimer = setInterval(() => {
+                const gameVisible = !document.getElementById('screen-game').classList.contains('hidden');
+                if (gameVisible && !state.levelTransitionLock) {
+                    triggerEncouragementVoice(false);
+                }
+            }, 26000);
+        }
+
+        function stopEncouragementLoop() {
+            if (encouragementTimer) {
+                clearInterval(encouragementTimer);
+                encouragementTimer = null;
+            }
         }
 
         function playSound(effect) {
@@ -859,7 +1012,6 @@
                         osc.stop(now + i * 0.08 + 0.32);
                     });
                 } else if (effect === 'hint') {
-                    // Sonido cálido y suave cuando se activa una pista (cero castigo)
                     const osc = audioCtx.createOscillator();
                     const gain = audioCtx.createGain();
                     osc.type = 'sine';
@@ -886,12 +1038,11 @@
         }
 
         function pokeLeo() {
-            playSound('jump');
-            speakFriendlyText(`¡Tú puedes lograrlo, ${state.studentName}! Estoy aquí contigo.`);
+            triggerEncouragementVoice(true);
         }
 
         /* ==========================================================================
-           CONFETI EN CANVAS PARA RECOMPENSAS
+           CONFETI EN CANVAS
            ========================================================================== */
         const confettiCanvas = document.getElementById('confetti-canvas');
         const confettiCtx = confettiCanvas.getContext('2d');
@@ -949,7 +1100,7 @@
         }
 
         /* ==========================================================================
-           FLUJO DE PANTALLAS: BIENVENIDA -> CINEMÁTICA -> JUEGO -> VICTORIA
+           PANTALLAS 1 Y 2: BIENVENIDA -> CINEMÁTICA -> MISIÓN CERO
            ========================================================================== */
         let cutsceneTypewriterTimer = null;
 
@@ -965,24 +1116,19 @@
                 return;
             }
 
-            // Formatear con primera letra en mayúscula
             state.studentName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
             document.getElementById('hud-student-name').textContent = state.studentName;
 
             playSound('win');
             fireConfetti(45);
 
-            // Cambiar a la pantalla de Cinemática Inicial
             document.getElementById('screen-welcome').classList.add('hidden');
             const cut = document.getElementById('screen-cutscene');
             cut.classList.remove('hidden');
             cut.classList.add('flex');
 
-            document.getElementById('cutscene-cta-text').textContent = `¡Sí, yo te ayudo Leo!`;
+            const introMessage = `¡Hola ${state.studentName}! Vengo desde el Planeta Numeralia. Primero haremos la Misión Cero para ver qué sabes y armar tu ruta ideal de 14 niveles. ¿Listo, ${state.studentName}?`;
 
-            const introMessage = `¡Hola ${state.studentName}! Vengo viajando desde el Planeta Numeralia en otro mundo porque necesito al mejor aventurero de la Tierra. ¡Juntos superaremos 10 misiones matemáticas increíbles! ¿Me ayudas, ${state.studentName}?`;
-
-            // Efecto máquina de escribir sincronizado con la voz
             const speechEl = document.getElementById('cutscene-speech-text');
             speechEl.textContent = '';
             let charIdx = 0;
@@ -994,32 +1140,158 @@
                 } else {
                     clearInterval(cutsceneTypewriterTimer);
                 }
-            }, 28);
+            }, 26);
 
             speakFriendlyText(introMessage);
         }
 
         function replayCutsceneVoice() {
-            const introMessage = `¡Hola ${state.studentName}! Vengo viajando desde el Planeta Numeralia en otro mundo porque necesito al mejor aventurero de la Tierra. ¡Juntos superaremos 10 misiones matemáticas increíbles! ¿Me ayudas, ${state.studentName}?`;
-            speakFriendlyText(introMessage);
+            speakFriendlyText(`¡Hola ${state.studentName}! Primero haremos la Misión Cero para ver qué sabes y preparar tus 14 niveles.`);
         }
 
-        function finishIntroAndStartGame() {
+        function finishIntroAndStartMissionZero() {
             if (cutsceneTypewriterTimer) clearInterval(cutsceneTypewriterTimer);
             playSound('jump');
 
             document.getElementById('screen-cutscene').classList.add('hidden');
             document.getElementById('screen-cutscene').classList.remove('flex');
 
-            const gameScreen = document.getElementById('screen-game');
-            gameScreen.classList.remove('hidden');
-            gameScreen.classList.add('flex');
+            const m0Screen = document.getElementById('screen-mission-zero');
+            m0Screen.classList.remove('hidden');
+            m0Screen.classList.add('flex');
 
-            loadLevel(0);
+            state.m0Index = 0;
+            state.m0Score = 0;
+            state.m0Answers = [];
+            renderMissionZeroQuestion();
         }
 
         /* ==========================================================================
-           PISTA VISUAL CON BLOQUES BASE-10 (ANDAMIAJE TDAH)
+           LÓGICA DE MISIÓN CERO (SIN NEGRITAS EN RESPUESTAS Y CON EXPLICACIÓN AL FALLAR)
+           ========================================================================== */
+        function renderMissionZeroQuestion() {
+            state.m0AnsweredCurrent = false;
+            const q = MISSION_ZERO_QUESTIONS[state.m0Index];
+
+            document.getElementById('m0-progress-badge').textContent = `Pregunta ${state.m0Index + 1} de ${MISSION_ZERO_QUESTIONS.length}`;
+            document.getElementById('m0-question-text').textContent = q.prompt(state.studentName);
+            document.getElementById('m0-live-score').textContent = `Aciertos iniciales: ${state.m0Score} / ${MISSION_ZERO_QUESTIONS.length}`;
+            document.getElementById('m0-explanation-box').classList.add('hidden');
+
+            const grid = document.getElementById('m0-options-grid');
+            grid.innerHTML = '';
+
+            // Todos los botones comparten estilo neutro y mismo grosor (font-semibold)
+            q.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.value = String(opt);
+                btn.className = 'btn-3d btn-blue py-4 px-5 rounded-2xl text-2xl font-semibold flex items-center justify-center gap-2';
+                btn.textContent = opt;
+                btn.onclick = () => handleMissionZeroAnswer(opt, btn);
+                grid.appendChild(btn);
+            });
+
+            speakFriendlyText(q.speech(state.studentName));
+        }
+
+        function speakMissionZeroQuestion() {
+            const q = MISSION_ZERO_QUESTIONS[state.m0Index];
+            speakFriendlyText(q.speech(state.studentName));
+        }
+
+        function handleMissionZeroAnswer(chosen, clickedBtn) {
+            if (state.m0AnsweredCurrent) return;
+            state.m0AnsweredCurrent = true;
+
+            const q = MISSION_ZERO_QUESTIONS[state.m0Index];
+            const isRight = chosen === q.ans;
+            const allBtns = document.querySelectorAll('#m0-options-grid button');
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (Number(b.dataset.value) === q.ans) {
+                    b.className = 'py-4 px-5 rounded-2xl text-2xl font-semibold bg-emerald-500 text-white border-2 border-emerald-700 flex items-center justify-center gap-2';
+                } else if (b === clickedBtn && !isRight) {
+                    b.className = 'py-4 px-5 rounded-2xl text-2xl font-semibold bg-rose-500 text-white border-2 border-rose-700 flex items-center justify-center gap-2';
+                } else {
+                    b.classList.add('opacity-50');
+                }
+            });
+
+            state.m0Answers.push({ question: q.prompt(state.studentName), chosen, ans: q.ans, correct: isRight });
+
+            if (isRight) {
+                state.m0Score += 1;
+                state.score += 25;
+                state.stars += 1;
+                playSound('pop');
+                fireConfetti(30);
+                document.getElementById('m0-live-score').textContent = `Aciertos iniciales: ${state.m0Score} / ${MISSION_ZERO_QUESTIONS.length}`;
+                speakFriendlyText(`¡Muy bien, ${state.studentName}! La respuesta ${q.ans} es correcta.`);
+                setTimeout(() => {
+                    advanceMissionZeroAfterFeedback();
+                }, 1150);
+            } else {
+                playSound('hint');
+                const expBox = document.getElementById('m0-explanation-box');
+                const expTitle = document.getElementById('m0-explanation-title');
+                const expText = document.getElementById('m0-explanation-text');
+                const explanationStr = q.explanation(state.studentName, chosen);
+
+                expTitle.textContent = `¡No pasa nada, ${state.studentName}! Mira cómo se resuelve:`;
+                expText.textContent = explanationStr;
+                expBox.classList.remove('hidden');
+
+                speakFriendlyText(`¡No pasa nada, ${state.studentName}! ${explanationStr}`);
+            }
+        }
+
+        function advanceMissionZeroAfterFeedback() {
+            if (state.m0Index + 1 < MISSION_ZERO_QUESTIONS.length) {
+                state.m0Index += 1;
+                renderMissionZeroQuestion();
+            } else {
+                buildAdaptiveLevelsFromMissionZero();
+                document.getElementById('screen-mission-zero').classList.add('hidden');
+                document.getElementById('screen-mission-zero').classList.remove('flex');
+
+                const gameScreen = document.getElementById('screen-game');
+                gameScreen.classList.remove('hidden');
+                gameScreen.classList.add('flex');
+
+                document.getElementById('hud-score').textContent = state.score;
+                document.getElementById('hud-stars').textContent = state.stars;
+                document.getElementById('hud-m0-tag').textContent = `M0: ${state.m0Score}/3 (${state.routeLabel})`;
+
+                speakFriendlyText(`¡Terminaste la Misión Cero con ${state.m0Score} de 3 aciertos, ${state.studentName}! Preparé la ${state.routeLabel} para ti.`);
+                loadLevel(0);
+                startEncouragementLoop();
+            }
+        }
+
+        function buildAdaptiveLevelsFromMissionZero() {
+            const base = ALL_LEVELS_CATALOG.filter(l => l.tier === 'base');
+            const medio = ALL_LEVELS_CATALOG.filter(l => l.tier === 'medio');
+            const alto = ALL_LEVELS_CATALOG.filter(l => l.tier === 'alto');
+
+            if (state.m0Score <= 1) {
+                state.routeLabel = 'Ruta Guiada';
+                state.activeLevels = [...base, ...medio, ...alto];
+            } else if (state.m0Score === 2) {
+                state.routeLabel = 'Ruta Explorador';
+                state.activeLevels = [
+                    base[0], medio[0], base[1], alto[0], base[2], medio[1],
+                    base[3], alto[1], base[4], alto[2], base[5], alto[3]
+                ].filter(Boolean);
+            } else {
+                state.routeLabel = 'Ruta Turbo';
+                state.activeLevels = [...alto, ...medio, ...base];
+            }
+        }
+
+        /* ==========================================================================
+           PISTA VISUAL CON BLOQUES BASE-10
            ========================================================================== */
         function renderBase10Blocks(number, crossedCount = 0) {
             const tens = Math.floor(number / 10);
@@ -1048,7 +1320,7 @@
 
         function openVisualHint(fromGentleError = false) {
             playSound('hint');
-            const lvl = LEVELS[state.levelIndex];
+            const lvl = state.activeLevels[state.levelIndex];
             const panel = document.getElementById('visual-hint-panel');
             const title = document.getElementById('hint-header-title');
             const desc = document.getElementById('hint-text-desc');
@@ -1056,7 +1328,6 @@
 
             panel.classList.remove('hidden');
 
-            // Determinar si estamos en el paso 2 del río (Nivel 6)
             let n1 = lvl.num1, n2 = lvl.num2, op = lvl.op, ans = lvl.ans;
             if (lvl.type === 'river' && mgState.riverStep === 2) {
                 n1 = lvl.step2.num1;
@@ -1073,7 +1344,7 @@
             desc.textContent = hintStr;
 
             if (fromGentleError) {
-                speakFriendlyText(`¡Casi, ${state.studentName}! Mira los bloques de colores: ${hintStr}`);
+                speakFriendlyText(`¡Casi, ${state.studentName}! ${hintStr}`);
             }
 
             if (op === '+') {
@@ -1094,7 +1365,7 @@
             } else {
                 blocksBox.innerHTML = `
                     <div class="flex flex-col items-center bg-slate-50 px-3 py-1.5 rounded-xl border border-slate-200">
-                        <span class="text-xs font-bold text-slate-700 mb-1">A ${n1} ${lvl.itemEmoji} le quitamos ${n2} (tachados):</span>
+                        <span class="text-xs font-bold text-slate-700 mb-1">A ${n1} ${lvl.itemEmoji} le quitamos ${n2}:</span>
                         ${renderBase10Blocks(n1, n2)}
                     </div>
                     <div class="text-lg font-extrabold text-indigo-900 bg-indigo-100 px-3 py-1.5 rounded-xl border border-indigo-300">
@@ -1109,12 +1380,12 @@
         }
 
         /* ==========================================================================
-           MOTOR GRÁFICO DE LOS 10 MINIJUEGOS EN CANVAS
+           CARGA DE NIVELES (CANVAS, DUOLINGO ABCD Y EMPAREJAMIENTO)
            ========================================================================== */
         const canvas = document.getElementById('game-canvas');
         const ctx = canvas.getContext('2d');
         let gameLoopId = null;
-        let mgState = {}; // Estado particular del minijuego activo
+        let mgState = {};
 
         function resizeGameCanvas() {
             const wrapper = document.getElementById('canvas-wrapper');
@@ -1132,33 +1403,144 @@
             document.getElementById('level-win-overlay').classList.add('hidden');
             document.getElementById('level-win-overlay').classList.remove('flex');
 
-            const lvl = LEVELS[index];
+            const lvl = state.activeLevels[index];
+            const total = state.activeLevels.length;
 
-            // Actualizar HUD y Progreso
-            document.getElementById('level-badge-title').textContent = `🕹️ ${lvl.title}`;
+            document.getElementById('level-badge-title').textContent = `🕹️ Nivel ${index + 1}: ${lvl.title}`;
             document.getElementById('problem-bubble-text').innerHTML = lvl.getProblemHTML(state.studentName);
             document.getElementById('arcade-instruction-banner').textContent = lvl.banner;
-            document.getElementById('arcade-sub-status').textContent = `Misión ${lvl.id} de 10`;
-            document.getElementById('leo-mini-feedback').textContent = `✨ ¡Vamos ${state.studentName}! Juega abajo para encontrar el resultado.`;
+            document.getElementById('arcade-sub-status').textContent = `Misión ${index + 1} de ${total}`;
+            document.getElementById('leo-mini-feedback').textContent = `✨ ¡Vamos ${state.studentName}! Completa el reto para avanzar.`;
 
-            const pct = Math.round(((index) / LEVELS.length) * 100);
-            document.getElementById('progress-bar-fill').style.width = `${Math.max(10, pct)}%`;
-            document.getElementById('progress-text').textContent = `Misión ${lvl.id} / 10`;
+            const pct = Math.round((index / total) * 100);
+            document.getElementById('progress-bar-fill').style.width = `${Math.max(7, pct)}%`;
+            document.getElementById('progress-text').textContent = `Misión ${index + 1} / ${total}`;
+
+            const duoStage = document.getElementById('duolingo-stage');
+            const matchStage = document.getElementById('matching-stage');
+
+            duoStage.classList.add('hidden');
+            duoStage.classList.remove('flex');
+            matchStage.classList.add('hidden');
+            matchStage.classList.remove('flex');
+            canvas.classList.remove('hidden');
 
             resizeGameCanvas();
-            initMinigameForLevel(lvl);
-            buildTouchControlsForLevel(lvl);
 
-            // Hablar el problema con el nombre del estudiante
-            speakFriendlyText(lvl.getSpeech(state.studentName));
-
-            if (!gameLoopId) {
-                gameLoopId = requestAnimationFrame(masterGameLoop);
+            if (lvl.type === 'duolingo') {
+                canvas.classList.add('hidden');
+                duoStage.classList.remove('hidden');
+                duoStage.classList.add('flex');
+                setupDuolingoLevel(lvl);
+            } else if (lvl.type === 'matching') {
+                canvas.classList.add('hidden');
+                matchStage.classList.remove('hidden');
+                matchStage.classList.add('flex');
+                setupMatchingLevel(lvl);
+            } else {
+                initMinigameForLevel(lvl);
+                if (!gameLoopId) {
+                    gameLoopId = requestAnimationFrame(masterGameLoop);
+                }
             }
+
+            buildTouchControlsForLevel(lvl);
+            speakFriendlyText(lvl.getSpeech(state.studentName));
+        }
+
+        function setupDuolingoLevel(lvl) {
+            document.getElementById('duolingo-expression').textContent = lvl.expression;
+            const grid = document.getElementById('duolingo-choices-grid');
+            grid.innerHTML = '';
+
+            lvl.choices.forEach((choice) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `duo-btn-${choice.letter}`;
+                btn.className = 'btn-3d btn-blue p-4 rounded-2xl flex items-center justify-between text-xl sm:text-2xl font-semibold';
+                btn.innerHTML = `
+                    <span class="bg-black/20 px-3 py-1 rounded-xl text-base sm:text-lg">${choice.letter}</span>
+                    <span>${choice.value}</span>
+                `;
+                btn.onclick = () => {
+                    if (state.levelTransitionLock) return;
+                    if (choice.value === lvl.ans) {
+                        playSound('pop');
+                        completeCurrentLevel();
+                    } else {
+                        btn.disabled = true;
+                        btn.classList.add('opacity-45');
+                        triggerGentleWrongChoice(choice.value);
+                    }
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function setupMatchingLevel(lvl) {
+            state.matchSelectedLeft = null;
+            state.matchSolvedIds = [];
+
+            const leftCol = document.getElementById('matching-left-column');
+            const rightCol = document.getElementById('matching-right-column');
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            lvl.pairs.forEach((pair) => {
+                const qBtn = document.createElement('button');
+                qBtn.type = 'button';
+                qBtn.id = `match-q-${pair.id}`;
+                qBtn.className = 'btn-3d btn-blue py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl flex items-center justify-between';
+                qBtn.innerHTML = `<span>${pair.question}</span><span>❓</span>`;
+                qBtn.onclick = () => {
+                    if (state.matchSolvedIds.includes(pair.id) || state.levelTransitionLock) return;
+                    playSound('pop');
+                    state.matchSelectedLeft = pair.id;
+                    document.querySelectorAll('[id^="match-q-"]').forEach(el => el.classList.remove('ring-4', 'ring-amber-300'));
+                    qBtn.classList.add('ring-4', 'ring-amber-300');
+                };
+                leftCol.appendChild(qBtn);
+            });
+
+            const shuffledAnswers = [...lvl.pairs].sort(() => Math.random() - 0.5);
+            shuffledAnswers.forEach((pair) => {
+                const aBtn = document.createElement('button');
+                aBtn.type = 'button';
+                aBtn.id = `match-a-${pair.id}`;
+                aBtn.className = 'btn-3d btn-amber py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl flex items-center justify-between';
+                aBtn.innerHTML = `<span>${pair.answer}</span><span>🎯</span>`;
+                aBtn.onclick = () => {
+                    if (state.matchSolvedIds.includes(pair.id) || state.levelTransitionLock) return;
+                    if (!state.matchSelectedLeft) {
+                        triggerGentleWrongChoice('', `Primero toca una pregunta en la fila de la izquierda, ${state.studentName}.`);
+                        return;
+                    }
+                    if (state.matchSelectedLeft === pair.id) {
+                        playSound('jump');
+                        fireConfetti(25);
+                        state.matchSolvedIds.push(pair.id);
+                        state.matchSelectedLeft = null;
+
+                        const qEl = document.getElementById(`match-q-${pair.id}`);
+                        const aEl = document.getElementById(`match-a-${pair.id}`);
+                        qEl.className = 'py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl bg-emerald-500 text-white flex items-center justify-between opacity-90';
+                        qEl.innerHTML = `<span>${pair.question}</span><span>✅</span>`;
+                        aEl.className = 'py-3 px-4 rounded-2xl font-semibold text-lg sm:text-xl bg-emerald-500 text-white flex items-center justify-between opacity-90';
+                        aEl.innerHTML = `<span>${pair.answer}</span><span>✅</span>`;
+
+                        if (state.matchSolvedIds.length === lvl.pairs.length) {
+                            completeCurrentLevel();
+                        }
+                    } else {
+                        triggerGentleWrongChoice(pair.answer, `Esa respuesta no corresponde a esa pregunta, ${state.studentName}. ¡Inténtalo de nuevo!`);
+                    }
+                };
+                rightCol.appendChild(aBtn);
+            });
         }
 
         function speakCurrentProblem() {
-            const lvl = LEVELS[state.levelIndex];
+            const lvl = state.activeLevels[state.levelIndex];
             if (lvl.type === 'river' && mgState.riverStep === 2) {
                 speakFriendlyText(lvl.getSpeechStep2(state.studentName));
             } else {
@@ -1168,7 +1550,7 @@
 
         function triggerGentleWrongChoice(wrongValue, customMessage) {
             playSound('hint');
-            const msg = customMessage || `¡Uy, ${state.studentName}! El número ${wrongValue} no es la respuesta. ¡Mira la pista visual de Leo!`;
+            const msg = customMessage || `¡Uy, ${state.studentName}! El ${wrongValue} no es la respuesta. ¡Mira la pista visual de Leo!`;
             document.getElementById('leo-mini-feedback').textContent = `💡 ${msg}`;
             openVisualHint(true);
         }
@@ -1177,7 +1559,8 @@
             if (state.levelTransitionLock) return;
             state.levelTransitionLock = true;
 
-            const lvl = LEVELS[state.levelIndex];
+            const lvl = state.activeLevels[state.levelIndex];
+            const total = state.activeLevels.length;
             playSound('win');
             fireConfetti(80);
             closeVisualHint();
@@ -1193,24 +1576,24 @@
             document.getElementById('hud-score').textContent = state.score;
             document.getElementById('hud-stars').textContent = state.stars;
 
-            const pct = Math.round(((state.levelIndex + 1) / LEVELS.length) * 100);
+            const pct = Math.round(((state.levelIndex + 1) / total) * 100);
             document.getElementById('progress-bar-fill').style.width = `${pct}%`;
 
             const winOverlay = document.getElementById('level-win-overlay');
             document.getElementById('overlay-win-title').textContent = `¡Excelente trabajo, ${state.studentName}!`;
-            document.getElementById('overlay-win-desc').textContent = `La respuesta correcta es ${lvl.type === 'river' ? lvl.step2.ans : lvl.ans}. ¡Ganaste +100 puntos y 3 estrellas!`;
+            document.getElementById('overlay-win-desc').textContent = `¡Ganaste +100 puntos y 3 estrellas cósmicas!`;
             document.getElementById('overlay-next-btn-text').textContent =
-                state.levelIndex < LEVELS.length - 1 ? `Ir al Nivel ${lvl.id + 1}` : '🏆 ¡Ver Gran Victoria Final!';
+                state.levelIndex < total - 1 ? `Ir al Nivel ${state.levelIndex + 2}` : '🏆 ¡Ver Gran Victoria Final!';
 
             winOverlay.classList.remove('hidden');
             winOverlay.classList.add('flex');
 
-            speakFriendlyText(`¡Excelente trabajo, ${state.studentName}! La respuesta correcta es ${lvl.type === 'river' ? lvl.step2.ans : lvl.ans}. ¡Superaste esta misión!`);
+            speakFriendlyText(`¡Excelente trabajo, ${state.studentName}! Superaste este nivel y ganaste 100 puntos.`);
         }
 
         function goToNextLevel() {
             playSound('pop');
-            if (state.levelIndex + 1 < LEVELS.length) {
+            if (state.levelIndex + 1 < state.activeLevels.length) {
                 loadLevel(state.levelIndex + 1);
             } else {
                 showFinalVictoryScreen();
@@ -1218,14 +1601,13 @@
         }
 
         /* ==========================================================================
-           INICIALIZACIÓN ESPECÍFICA DE CADA UNO DE LOS 10 MINIJUEGOS
+           INICIALIZACIÓN DE MINIJUEGOS EN CANVAS
            ========================================================================== */
         function initMinigameForLevel(lvl) {
             const w = canvas.width;
             const h = canvas.height;
             mgState = { type: lvl.type, particles: [], time: 0 };
 
-            // 1. PAC-MATE EN EL LABERINTO
             if (lvl.type === 'pacman') {
                 mgState.pac = { x: w * 0.14, y: h * 0.5, vx: 0, vy: 0, speed: 3.6, radius: 20, mouth: 0.2, dirAngle: 0 };
                 mgState.dots = [];
@@ -1245,10 +1627,7 @@
                     radius: 24,
                     cooldown: 0
                 }));
-            }
-
-            // 2. BURBUJAS REBOTANDO
-            else if (lvl.type === 'bubbles') {
+            } else if (lvl.type === 'bubbles') {
                 const palette = ['#EC4899', '#3B82F6', '#10B981', '#F59E0B', '#8B5CF6'];
                 mgState.bubbles = lvl.options.map((val, i) => ({
                     val,
@@ -1260,10 +1639,7 @@
                     color: palette[i % palette.length],
                     popped: false
                 }));
-            }
-
-            // 3. TOPOS GALÁCTICOS (WHACK-A-MOLE)
-            else if (lvl.type === 'whack') {
+            } else if (lvl.type === 'whack') {
                 mgState.holes = [];
                 const cols = 3, rows = 2;
                 let idx = 0;
@@ -1280,10 +1656,7 @@
                         idx++;
                     }
                 }
-            }
-
-            // 4. LLUVIA DE METEORITOS
-            else if (lvl.type === 'meteor') {
+            } else if (lvl.type === 'meteor') {
                 mgState.shipX = w * 0.5;
                 mgState.shipVx = 0;
                 mgState.meteors = lvl.options.map((val, i) => ({
@@ -1293,11 +1666,8 @@
                     vy: 1.55 + (i % 2) * 0.35,
                     r: 26
                 }));
-            }
-
-            // 5. DETECTIVE LÁSER (DATO INTRUSO + CÁLCULO)
-            else if (lvl.type === 'detective') {
-                mgState.phase = 1; // 1 = destruir dato intruso, 2 = disparar a respuesta
+            } else if (lvl.type === 'detective') {
+                mgState.phase = 1;
                 mgState.cannonAngle = -Math.PI / 2;
                 mgState.lasers = [];
                 mgState.targets = [
@@ -1305,10 +1675,7 @@
                     { label: lvl.intruderLabel, isIntruder: true, x: w * 0.5, y: h * 0.24, r: 38, color: '#F59E0B' },
                     { label: '🔋 13 baterías', isIntruder: false, x: w * 0.78, y: h * 0.28, r: 34, color: '#10B981' }
                 ];
-            }
-
-            // 6. SALTO EN EL RÍO (PROBLEMA DE 2 PASOS GUIADOS)
-            else if (lvl.type === 'river') {
+            } else if (lvl.type === 'river') {
                 mgState.riverStep = 1;
                 mgState.leoPos = { x: w * 0.12, y: h * 0.5 };
                 mgState.targetPos = { x: w * 0.12, y: h * 0.5 };
@@ -1324,14 +1691,11 @@
                     y: h * (0.22 + i * 0.28),
                     r: 28
                 }));
-            }
-
-            // 7. GRÚA ARCADE (CLAW MACHINE)
-            else if (lvl.type === 'claw') {
+            } else if (lvl.type === 'claw') {
                 mgState.clawX = w * 0.5;
                 mgState.clawY = 38;
                 mgState.clawVx = 0;
-                mgState.clawState = 'IDLE'; // 'IDLE' | 'DROPPING' | 'RISING'
+                mgState.clawState = 'IDLE';
                 mgState.grabbedPrize = null;
                 const colors = ['#F43F5E', '#10B981', '#3B82F6', '#A855F7'];
                 mgState.prizes = lvl.options.map((val, i) => ({
@@ -1341,21 +1705,15 @@
                     r: 27,
                     color: colors[i % colors.length]
                 }));
-            }
-
-            // 8. CARRERA TURBO DE KARTS (3 CARRILES)
-            else if (lvl.type === 'kart') {
-                mgState.lane = 1; // 0 = Izq, 1 = Centro, 2 = Der
+            } else if (lvl.type === 'kart') {
+                mgState.lane = 1;
                 mgState.roadOffset = 0;
                 mgState.gateY = -40;
                 mgState.gates = lvl.options.map((val, laneIdx) => ({
                     val,
                     lane: laneIdx
                 }));
-            }
-
-            // 9. GLOBOS AEROSTÁTICOS FLOTANTES
-            else if (lvl.type === 'balloons') {
+            } else if (lvl.type === 'balloons') {
                 const colors = ['#F59E0B', '#EC4899', '#10B981', '#3B82F6'];
                 mgState.balloons = lvl.options.map((val, i) => ({
                     val,
@@ -1366,10 +1724,7 @@
                     color: colors[i % colors.length],
                     boosted: false
                 }));
-            }
-
-            // 10. JEFE FINAL: PINBALL DEL GUARDIÁN CÓSMICO
-            else if (lvl.type === 'pinball') {
+            } else if (lvl.type === 'pinball') {
                 mgState.aimAngle = -Math.PI / 2;
                 mgState.ball = { x: w * 0.5, y: h - 30, vx: 0, vy: 0, active: false, r: 12 };
                 mgState.bumpers = [
@@ -1385,9 +1740,6 @@
             }
         }
 
-        /* ==========================================================================
-           CONTROLES TÁCTILES ADAPTATIVOS PARA CADA MINIJUEGO
-           ========================================================================== */
         function buildTouchControlsForLevel(lvl) {
             const bar = document.getElementById('touch-controls-bar');
             bar.innerHTML = '';
@@ -1399,42 +1751,40 @@
                         <button onclick="setPacDir(0, -1)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">▲ Arriba</button>
                         <button onclick="setPacDir(0, 1)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">▼ Abajo</button>
                         <button onclick="setPacDir(1, 0)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Der ▶</button>
-                    </div>
-                `;
+                    </div>`;
             } else if (lvl.type === 'meteor') {
                 bar.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <button onmousedown="mgState.shipVx=-5" onmouseup="mgState.shipVx=0" ontouchstart="mgState.shipVx=-5" ontouchend="mgState.shipVx=0" class="btn-3d btn-blue px-6 py-2 rounded-xl font-extrabold text-base">◀ Mover Izquierda</button>
-                        <button onmousedown="mgState.shipVx=5" onmouseup="mgState.shipVx=0" ontouchstart="mgState.shipVx=5" ontouchend="mgState.shipVx=0" class="btn-3d btn-blue px-6 py-2 rounded-xl font-extrabold text-base">Mover Derecha ▶</button>
-                    </div>
-                `;
+                        <button onmousedown="mgState.shipVx=-5" onmouseup="mgState.shipVx=0" ontouchstart="mgState.shipVx=-5" ontouchend="mgState.shipVx=0" class="btn-3d btn-blue px-6 py-2 rounded-xl font-extrabold text-base">◀ Izquierda</button>
+                        <button onmousedown="mgState.shipVx=5" onmouseup="mgState.shipVx=0" ontouchstart="mgState.shipVx=5" ontouchend="mgState.shipVx=0" class="btn-3d btn-blue px-6 py-2 rounded-xl font-extrabold text-base">Derecha ▶</button>
+                    </div>`;
             } else if (lvl.type === 'claw') {
                 bar.innerHTML = `
                     <div class="flex items-center gap-2 sm:gap-3">
                         <button onclick="nudgeClaw(-45)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">◀ Izq</button>
                         <button onclick="dropArcadeClaw()" class="btn-3d btn-amber px-6 py-2 rounded-xl font-extrabold text-base">🕹️ ¡BAJAR GARRA!</button>
                         <button onclick="nudgeClaw(45)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Der ▶</button>
-                    </div>
-                `;
+                    </div>`;
             } else if (lvl.type === 'kart') {
                 bar.innerHTML = `
                     <div class="flex items-center gap-2 sm:gap-3">
-                        <button onclick="setKartLane(0)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">⬅️ Carril Izquierdo</button>
-                        <button onclick="setKartLane(1)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">⬆️ Carril Central</button>
-                        <button onclick="setKartLane(2)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">➡️ Carril Derecho</button>
-                    </div>
-                `;
+                        <button onclick="setKartLane(0)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">⬅️ Izquierda</button>
+                        <button onclick="setKartLane(1)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">⬆️ Centro</button>
+                        <button onclick="setKartLane(2)" class="btn-3d btn-purple px-4 py-2 rounded-xl font-extrabold text-sm sm:text-base">➡️ Derecha</button>
+                    </div>`;
             } else if (lvl.type === 'pinball') {
                 bar.innerHTML = `
                     <div class="flex items-center gap-2 sm:gap-3">
-                        <button onclick="aimPinball(-0.22)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">◀ Apuntar Izq</button>
-                        <button onclick="launchPinball()" class="btn-3d btn-emerald px-6 py-2 rounded-xl font-extrabold text-base">⚡ ¡LANZAR ESFERA!</button>
-                        <button onclick="aimPinball(0.22)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Apuntar Der ▶</button>
-                    </div>
-                `;
+                        <button onclick="aimPinball(-0.22)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">◀ Izq</button>
+                        <button onclick="launchPinball()" class="btn-3d btn-emerald px-6 py-2 rounded-xl font-extrabold text-base">⚡ ¡LANZAR!</button>
+                        <button onclick="aimPinball(0.22)" class="btn-3d btn-blue px-4 py-2 rounded-xl font-extrabold text-base">Der ▶</button>
+                    </div>`;
+            } else if (lvl.type === 'duolingo') {
+                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-amber-300">⌨️ También puedes pulsar A, B, C o D en tu teclado</span>`;
+            } else if (lvl.type === 'matching') {
+                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-cyan-300">🔗 Une los 3 pares de preguntas y respuestas para completar el nivel</span>`;
             } else {
-                // Para minijuegos de toque directo, también ofrecemos botones accesibles con las opciones
-                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-slate-300">👆 Toca directamente sobre los elementos en la pantalla de juego</span>`;
+                bar.innerHTML = `<span class="text-xs sm:text-sm font-bold text-slate-300">👆 Toca directamente sobre los elementos en la pantalla</span>`;
             }
         }
 
@@ -1481,9 +1831,6 @@
             mgState.ball.vy = Math.sin(mgState.aimAngle) * speed;
         }
 
-        /* ==========================================================================
-           INTERACCIÓN CON MOUSE / TOUCH Y TECLADO EN EL CANVAS
-           ========================================================================== */
         canvas.addEventListener('pointerdown', (e) => {
             if (state.levelTransitionLock) return;
             const rect = canvas.getBoundingClientRect();
@@ -1505,14 +1852,25 @@
             } else if (mgState.type === 'pinball' && !mgState.ball.active) {
                 const dx = px - canvas.width * 0.5;
                 const dy = py - (canvas.height - 30);
-                if (dy < -10) {
-                    mgState.aimAngle = Math.atan2(dy, dx);
-                }
+                if (dy < -10) mgState.aimAngle = Math.atan2(dy, dx);
             }
         });
 
         window.addEventListener('keydown', (e) => {
             if (state.levelTransitionLock) return;
+            const lvl = state.activeLevels[state.levelIndex];
+            if (!lvl) return;
+
+            if (lvl.type === 'duolingo') {
+                const key = e.key.toUpperCase();
+                const map = { 'A': 'A', '1': 'A', 'B': 'B', '2': 'B', 'C': 'C', '3': 'C', 'D': 'D', '4': 'D' };
+                if (map[key]) {
+                    const btn = document.getElementById(`duo-btn-${map[key]}`);
+                    if (btn && !btn.disabled) btn.click();
+                }
+                return;
+            }
+
             if (mgState.type === 'pacman') {
                 if (e.key === 'ArrowLeft') setPacDir(-1, 0);
                 if (e.key === 'ArrowRight') setPacDir(1, 0);
@@ -1536,9 +1894,8 @@
         });
 
         function handleCanvasTap(px, py) {
-            const lvl = LEVELS[state.levelIndex];
+            const lvl = state.activeLevels[state.levelIndex];
 
-            // Nivel 1: Tocar hacia donde debe ir Pac-Leo
             if (lvl.type === 'pacman') {
                 const dx = px - mgState.pac.x;
                 const dy = py - mgState.pac.y;
@@ -1547,10 +1904,7 @@
                 mgState.pac.vy = (dy / dist) * mgState.pac.speed;
                 mgState.pac.dirAngle = Math.atan2(dy, dx);
                 playSound('waka');
-            }
-
-            // Nivel 2: Tocar burbuja rebotando
-            else if (lvl.type === 'bubbles') {
+            } else if (lvl.type === 'bubbles') {
                 for (const b of mgState.bubbles) {
                     if (b.popped) continue;
                     if (Math.hypot(px - b.x, py - b.y) <= b.r + 10) {
@@ -1566,10 +1920,7 @@
                         break;
                     }
                 }
-            }
-
-            // Nivel 3: Tocar marcianito en su cráter
-            else if (lvl.type === 'whack') {
+            } else if (lvl.type === 'whack') {
                 for (const h of mgState.holes) {
                     const moleY = h.y - h.upProgress * 32;
                     if (Math.hypot(px - h.x, py - moleY) <= 42) {
@@ -1583,24 +1934,12 @@
                         break;
                     }
                 }
-            }
-
-            // Nivel 4: Mover nave al punto tocado
-            else if (lvl.type === 'meteor') {
+            } else if (lvl.type === 'meteor') {
                 mgState.shipX = Math.max(35, Math.min(canvas.width - 35, px));
-            }
-
-            // Nivel 5: Detective Láser
-            else if (lvl.type === 'detective') {
+            } else if (lvl.type === 'detective') {
                 playSound('laser');
                 mgState.cannonAngle = Math.atan2(py - (canvas.height - 20), px - canvas.width * 0.5);
-                mgState.lasers.push({
-                    x1: canvas.width * 0.5,
-                    y1: canvas.height - 25,
-                    x2: px,
-                    y2: py,
-                    alpha: 1
-                });
+                mgState.lasers.push({ x1: canvas.width * 0.5, y1: canvas.height - 25, x2: px, y2: py, alpha: 1 });
 
                 for (let i = mgState.targets.length - 1; i >= 0; i--) {
                     const t = mgState.targets[i];
@@ -1622,24 +1961,18 @@
                                     r: 35,
                                     color: '#3B82F6'
                                 }));
-                                speakFriendlyText(`¡Puf! Eliminaste a los gatos intrusos, ${state.studentName}. Ahora dispara al asteroide con el total de baterías.`);
+                                speakFriendlyText(`¡Eliminaste el dato intruso, ${state.studentName}! Ahora dispara al total correcto.`);
                             } else {
-                                triggerGentleWrongChoice('', `¡Esas baterías sí sirven, ${state.studentName}! Dispara primero al dato intruso: los 4 gatos.`);
+                                triggerGentleWrongChoice('', `¡Dispara primero al dato intruso: los 4 gatos, ${state.studentName}!`);
                             }
                         } else {
-                            if (t.val === lvl.ans) {
-                                completeCurrentLevel();
-                            } else {
-                                triggerGentleWrongChoice(t.val);
-                            }
+                            if (t.val === lvl.ans) completeCurrentLevel();
+                            else triggerGentleWrongChoice(t.val);
                         }
                         break;
                     }
                 }
-            }
-
-            // Nivel 6: Salto en el Río (2 Pasos)
-            else if (lvl.type === 'river') {
+            } else if (lvl.type === 'river') {
                 const pads = mgState.riverStep === 1 ? mgState.row1Pads : mgState.row2Pads;
                 const expectedAns = mgState.riverStep === 1 ? lvl.ans : lvl.step2.ans;
                 for (const pad of pads) {
@@ -1661,25 +1994,13 @@
                         break;
                     }
                 }
-            }
-
-            // Nivel 7: Grúa Arcade (tocar sobre una esfera alinea y baja la garra)
-            else if (lvl.type === 'claw' && mgState.clawState === 'IDLE') {
+            } else if (lvl.type === 'claw' && mgState.clawState === 'IDLE') {
                 mgState.clawX = Math.max(40, Math.min(canvas.width - 40, px));
-                if (py > canvas.height * 0.5) {
-                    dropArcadeClaw();
-                }
-            }
-
-            // Nivel 8: Carrera de Karts (tocar carril)
-            else if (lvl.type === 'kart') {
+                if (py > canvas.height * 0.5) dropArcadeClaw();
+            } else if (lvl.type === 'kart') {
                 const laneWidth = canvas.width / 3;
-                const tappedLane = Math.min(2, Math.max(0, Math.floor(px / laneWidth)));
-                setKartLane(tappedLane);
-            }
-
-            // Nivel 9: Globos Aerostáticos
-            else if (lvl.type === 'balloons') {
+                setKartLane(Math.min(2, Math.max(0, Math.floor(px / laneWidth))));
+            } else if (lvl.type === 'balloons') {
                 for (const b of mgState.balloons) {
                     if (Math.hypot(px - b.x, py - b.y) <= b.r + 14) {
                         if (b.val === lvl.ans) {
@@ -1692,25 +2013,17 @@
                         break;
                     }
                 }
-            }
-
-            // Nivel 10: Pinball del Guardián Cósmico
-            else if (lvl.type === 'pinball') {
+            } else if (lvl.type === 'pinball') {
                 const dx = px - canvas.width * 0.5;
                 const dy = py - (canvas.height - 30);
-                if (dy < -10) {
-                    mgState.aimAngle = Math.atan2(dy, dx);
-                }
+                if (dy < -10) mgState.aimAngle = Math.atan2(dy, dx);
                 launchPinball();
             }
         }
 
-        /* ==========================================================================
-           BUCLE PRINCIPAL DE RENDERIZADO Y FÍSICAS DE LOS 10 MINIJUEGOS
-           ========================================================================== */
         function masterGameLoop() {
             mgState.time = (mgState.time || 0) + 0.05;
-            const lvl = LEVELS[state.levelIndex];
+            const lvl = state.activeLevels[state.levelIndex];
             const w = canvas.width;
             const h = canvas.height;
 
@@ -1732,28 +2045,19 @@
             gameLoopId = requestAnimationFrame(masterGameLoop);
         }
 
-        // --- MINIJUEGO 1: PAC-MATE EN EL LABERINTO ---
         function updateAndDrawPacman(lvl, w, h) {
             ctx.fillStyle = '#090D16';
             ctx.fillRect(0, 0, w, h);
-
-            // Paredes neón del laberinto
             ctx.strokeStyle = '#3B82F6';
             ctx.lineWidth = 4;
             ctx.strokeRect(10, 10, w - 20, h - 20);
 
-            // Bloques internos decorativos de laberinto
-            ctx.strokeRect(w * 0.32, h * 0.33, w * 0.14, h * 0.08);
-            ctx.strokeRect(w * 0.32, h * 0.59, w * 0.14, h * 0.08);
-
-            // Puntitos de energía Pac-Man
             mgState.dots.forEach(d => {
                 if (!d.eaten) {
                     ctx.fillStyle = '#FDE047';
                     ctx.beginPath();
                     ctx.arc(d.x, d.y, 5, 0, Math.PI * 2);
                     ctx.fill();
-
                     if (Math.hypot(mgState.pac.x - d.x, mgState.pac.y - d.y) < mgState.pac.radius) {
                         d.eaten = true;
                         playSound('waka');
@@ -1761,7 +2065,6 @@
                 }
             });
 
-            // Mover a Pac-Leo
             const p = mgState.pac;
             p.x = Math.max(30, Math.min(w - 30, p.x + p.vx));
             p.y = Math.max(30, Math.min(h - 30, p.y + p.vy));
@@ -1776,12 +2079,8 @@
             ctx.lineTo(0, 0);
             ctx.closePath();
             ctx.fill();
-            // Orejitas blancas de Pac-Leo
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(-8, -p.radius - 7, 6, 10);
             ctx.restore();
 
-            // Fantasmas con respuestas
             mgState.ghosts.forEach(g => {
                 if (g.cooldown > 0) g.cooldown--;
                 g.x += g.vx;
@@ -1789,7 +2088,6 @@
                 if (g.x < w * 0.52 || g.x > w - 36) g.vx *= -1;
                 if (g.y < 36 || g.y > h - 36) g.vy *= -1;
 
-                // Dibujar fantasma
                 ctx.fillStyle = g.color;
                 ctx.beginPath();
                 ctx.arc(g.x, g.y - 4, g.radius, Math.PI, 0, false);
@@ -1798,18 +2096,15 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Número grande en la pancita del fantasma
                 ctx.fillStyle = '#FFFFFF';
                 ctx.font = 'bold 20px Fredoka';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(g.val, g.x, g.y + 3);
 
-                // Colisión con Pac-Leo
                 if (!state.levelTransitionLock && g.cooldown === 0 && Math.hypot(p.x - g.x, p.y - g.y) < p.radius + g.radius - 4) {
-                    if (g.val === lvl.ans) {
-                        completeCurrentLevel();
-                    } else {
+                    if (g.val === lvl.ans) completeCurrentLevel();
+                    else {
                         g.cooldown = 50;
                         p.vx = -p.vx;
                         p.vy = -p.vy;
@@ -1819,7 +2114,6 @@
             });
         }
 
-        // --- MINIJUEGO 2: BURBUJAS REBOTANDO ---
         function updateAndDrawBubbles(lvl, w, h) {
             mgState.bubbles.forEach(b => {
                 if (b.popped) return;
@@ -1828,7 +2122,6 @@
                 if (b.x - b.r < 8 || b.x + b.r > w - 8) b.vx *= -1;
                 if (b.y - b.r < 8 || b.y + b.r > h - 8) b.vy *= -1;
 
-                ctx.save();
                 ctx.beginPath();
                 ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
                 ctx.fillStyle = b.color;
@@ -1837,35 +2130,25 @@
                 ctx.strokeStyle = '#FFFFFF';
                 ctx.stroke();
 
-                // Brillo de burbuja
-                ctx.beginPath();
-                ctx.arc(b.x - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.22, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(255,255,255,0.45)';
-                ctx.fill();
-
                 ctx.fillStyle = '#FFFFFF';
                 ctx.font = `bold ${Math.round(b.r * 0.78)}px Fredoka`;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillText(b.val, b.x, b.y);
-                ctx.restore();
             });
         }
 
-        // --- MINIJUEGO 3: TOPOS GALÁCTICOS (WHACK-A-MOLE) ---
         function updateAndDrawWhack(lvl, w, h) {
             mgState.holes.forEach(hole => {
                 hole.upProgress += hole.dir * hole.speed;
                 if (hole.upProgress >= 1) { hole.upProgress = 1; hole.dir = -1; }
                 if (hole.upProgress <= 0.15) { hole.upProgress = 0.15; hole.dir = 1; }
 
-                // Cráter lunar
                 ctx.fillStyle = '#334155';
                 ctx.beginPath();
                 ctx.ellipse(hole.x, hole.y + 18, 46, 16, 0, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Marcianito asomando
                 const my = hole.y - hole.upProgress * 30;
                 ctx.fillStyle = '#22C55E';
                 ctx.beginPath();
@@ -1875,12 +2158,8 @@
                 ctx.strokeStyle = '#DCFCE7';
                 ctx.stroke();
 
-                // Cartel con el número
                 ctx.fillStyle = '#FEF08A';
                 ctx.fillRect(hole.x - 24, my - 14, 48, 28);
-                ctx.strokeStyle = '#CA8A04';
-                ctx.strokeRect(hole.x - 24, my - 14, 48, 28);
-
                 ctx.fillStyle = '#0F172A';
                 ctx.font = 'bold 20px Fredoka';
                 ctx.textAlign = 'center';
@@ -1889,12 +2168,10 @@
             });
         }
 
-        // --- MINIJUEGO 4: LLUVIA DE METEORITOS ---
         function updateAndDrawMeteor(lvl, w, h) {
             mgState.shipX = Math.max(40, Math.min(w - 40, mgState.shipX + mgState.shipVx));
             const shipY = h - 34;
 
-            // Dibujar Nave de Leo
             ctx.fillStyle = '#38BDF8';
             ctx.beginPath();
             ctx.moveTo(mgState.shipX, shipY - 22);
@@ -1909,11 +2186,8 @@
 
             mgState.meteors.forEach(m => {
                 m.y += m.vy;
-                if (m.y > h + 30) {
-                    m.y = -30;
-                }
+                if (m.y > h + 30) m.y = -30;
 
-                // Dibujar meteorito dorado
                 ctx.fillStyle = '#F59E0B';
                 ctx.beginPath();
                 ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
@@ -1928,11 +2202,9 @@
                 ctx.textBaseline = 'middle';
                 ctx.fillText(m.val, m.x, m.y);
 
-                // Colisión con la nave
                 if (!state.levelTransitionLock && Math.hypot(m.x - mgState.shipX, m.y - shipY) < m.r + 22) {
-                    if (m.val === lvl.ans) {
-                        completeCurrentLevel();
-                    } else {
+                    if (m.val === lvl.ans) completeCurrentLevel();
+                    else {
                         m.y = -40;
                         triggerGentleWrongChoice(m.val);
                     }
@@ -1940,21 +2212,18 @@
             });
         }
 
-        // --- MINIJUEGO 5: DETECTIVE LÁSER (DATO INTRUSO) ---
         function updateAndDrawDetective(lvl, w, h) {
-            // Instrucción de fase en pantalla
             ctx.fillStyle = '#E2E8F0';
             ctx.font = 'bold 15px Fredoka';
             ctx.textAlign = 'center';
             ctx.fillText(
                 mgState.phase === 1
-                    ? '🕵️ FASE 1: ¡Toca el asteroide con el DATO INTRUSO (los gatos) para destruirlo!'
-                    : '🚀 FASE 2: ¡Ahora dispara al asteroide con el total correcto de baterías!',
+                    ? '🕵️ FASE 1: ¡Toca el asteroide con el DATO INTRUSO (los gatos)!'
+                    : '🚀 FASE 2: ¡Dispara al asteroide con el total correcto!',
                 w * 0.5,
                 h - 62
             );
 
-            // Dibujar asteroides objetivo
             mgState.targets.forEach((t, i) => {
                 const floatY = t.y + Math.sin(mgState.time + i) * 6;
                 ctx.fillStyle = t.color;
@@ -1972,7 +2241,6 @@
                 ctx.fillText(t.label, t.x, floatY);
             });
 
-            // Rayos láser activos
             mgState.lasers.forEach(l => {
                 ctx.strokeStyle = `rgba(56, 189, 248, ${l.alpha})`;
                 ctx.lineWidth = 6;
@@ -1984,25 +2252,19 @@
             });
             mgState.lasers = mgState.lasers.filter(l => l.alpha > 0);
 
-            // Cañón láser inferior
             ctx.fillStyle = '#38BDF8';
             ctx.beginPath();
             ctx.arc(w * 0.5, h - 18, 24, Math.PI, 0);
             ctx.fill();
         }
 
-        // --- MINIJUEGO 6: SALTO EN EL RÍO (2 PASOS GUIADOS) ---
         function updateAndDrawRiver(lvl, w, h) {
-            // Río azul
             ctx.fillStyle = '#0284C7';
             ctx.fillRect(0, 0, w, h);
-
-            // Orilla inicial e isla final
             ctx.fillStyle = '#16A34A';
             ctx.fillRect(0, 0, w * 0.22, h);
             ctx.fillRect(w * 0.90, 0, w * 0.10, h);
 
-            // Dibujar nenúfares del Paso 1 y Paso 2
             const drawPads = (pads, activeRow) => {
                 pads.forEach(p => {
                     ctx.fillStyle = activeRow ? '#4ADE80' : '#15803D';
@@ -2024,7 +2286,6 @@
             drawPads(mgState.row1Pads, mgState.riverStep === 1);
             drawPads(mgState.row2Pads, mgState.riverStep === 2);
 
-            // Interpolación suave de salto de Leo
             mgState.leoPos.x += (mgState.targetPos.x - mgState.leoPos.x) * 0.18;
             mgState.leoPos.y += (mgState.targetPos.y - mgState.leoPos.y) * 0.18;
 
@@ -2034,13 +2295,10 @@
             ctx.fillText('🐰', mgState.leoPos.x, mgState.leoPos.y);
         }
 
-        // --- MINIJUEGO 7: GRÚA ARCADE (CLAW MACHINE) ---
         function updateAndDrawClaw(lvl, w, h) {
-            // Riel superior
             ctx.fillStyle = '#475569';
             ctx.fillRect(0, 12, w, 8);
 
-            // Lógica de caída y subida de la garra
             if (mgState.clawState === 'DROPPING') {
                 mgState.clawY += 4.5;
                 for (const pr of mgState.prizes) {
@@ -2050,9 +2308,7 @@
                         break;
                     }
                 }
-                if (mgState.clawY >= h - 34) {
-                    mgState.clawState = 'RISING';
-                }
+                if (mgState.clawY >= h - 34) mgState.clawState = 'RISING';
             } else if (mgState.clawState === 'RISING') {
                 mgState.clawY -= 4.5;
                 if (mgState.grabbedPrize) {
@@ -2065,9 +2321,8 @@
                     if (mgState.grabbedPrize) {
                         const chosen = mgState.grabbedPrize;
                         mgState.grabbedPrize = null;
-                        if (chosen.val === lvl.ans) {
-                            completeCurrentLevel();
-                        } else {
+                        if (chosen.val === lvl.ans) completeCurrentLevel();
+                        else {
                             chosen.y = h - 38;
                             triggerGentleWrongChoice(chosen.val);
                         }
@@ -2075,7 +2330,6 @@
                 }
             }
 
-            // Cable de la garra
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 4;
             ctx.beginPath();
@@ -2083,14 +2337,12 @@
             ctx.lineTo(mgState.clawX, mgState.clawY);
             ctx.stroke();
 
-            // Pinzas de la garra
             ctx.strokeStyle = '#FACC15';
             ctx.lineWidth = 5;
             ctx.beginPath();
             ctx.arc(mgState.clawX, mgState.clawY + 10, 18, Math.PI * 1.1, Math.PI * 1.9);
             ctx.stroke();
 
-            // Esferas de premio abajo
             mgState.prizes.forEach(pr => {
                 ctx.fillStyle = pr.color;
                 ctx.beginPath();
@@ -2108,12 +2360,10 @@
             });
         }
 
-        // --- MINIJUEGO 8: CARRERA TURBO DE KARTS ---
         function updateAndDrawKart(lvl, w, h) {
             const laneW = w / 3;
             mgState.roadOffset = (mgState.roadOffset + 4) % 40;
 
-            // Pista de 3 carriles
             ctx.fillStyle = '#1E293B';
             ctx.fillRect(0, 0, w, h);
 
@@ -2129,7 +2379,6 @@
             }
             ctx.setLineDash([]);
 
-            // Portales de respuesta que bajan por los 3 carriles
             mgState.gateY += 1.65;
             const kartY = h - 46;
 
@@ -2151,9 +2400,8 @@
             if (mgState.gateY >= kartY - 14 && mgState.gateY <= kartY + 14) {
                 const hitGate = mgState.gates.find(g => g.lane === mgState.lane);
                 if (hitGate) {
-                    if (hitGate.val === lvl.ans) {
-                        completeCurrentLevel();
-                    } else {
+                    if (hitGate.val === lvl.ans) completeCurrentLevel();
+                    else {
                         mgState.gateY = -40;
                         triggerGentleWrongChoice(hitGate.val);
                     }
@@ -2161,7 +2409,6 @@
             }
             if (mgState.gateY > h + 30) mgState.gateY = -40;
 
-            // Dibujar Kart de Leo
             const kx = laneW * mgState.lane + laneW * 0.5;
             ctx.fillStyle = '#EF4444';
             ctx.fillRect(kx - 22, kartY - 24, 44, 48);
@@ -2171,7 +2418,6 @@
             ctx.fillText('🏎️', kx, kartY);
         }
 
-        // --- MINIJUEGO 9: GLOBOS AEROSTÁTICOS FLOTANTES ---
         function updateAndDrawBalloons(lvl, w, h) {
             ctx.fillStyle = '#0C4A6E';
             ctx.fillRect(0, 0, w, h);
@@ -2180,11 +2426,9 @@
                 b.y += b.boosted ? -7 : b.vy;
                 if (b.y < -40 && !b.boosted) b.y = h + 35;
 
-                // Canasta del globo
                 ctx.fillStyle = '#92400E';
                 ctx.fillRect(b.x - 10, b.y + b.r + 4, 20, 14);
 
-                // Globo
                 ctx.fillStyle = b.color;
                 ctx.beginPath();
                 ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
@@ -2201,9 +2445,7 @@
             });
         }
 
-        // --- MINIJUEGO 10: PINBALL DEL GUARDIÁN CÓSMICO ---
         function updateAndDrawPinball(lvl, w, h) {
-            // Cristales del Guardián Cósmico
             mgState.crystals.forEach(c => {
                 ctx.fillStyle = '#8B5CF6';
                 ctx.beginPath();
@@ -2220,7 +2462,6 @@
                 ctx.fillText(c.val, c.x, c.y);
             });
 
-            // Rebotadores (Bumpers)
             mgState.bumpers.forEach(bmp => {
                 ctx.fillStyle = '#EC4899';
                 ctx.beginPath();
@@ -2231,7 +2472,6 @@
                 ctx.stroke();
             });
 
-            // Línea de puntería
             const lx = w * 0.5, ly = h - 26;
             if (!mgState.ball.active) {
                 ctx.strokeStyle = '#38BDF8';
@@ -2244,7 +2484,6 @@
                 ctx.setLineDash([]);
             }
 
-            // Física de la esfera de energía
             const ball = mgState.ball;
             if (ball.active) {
                 ball.x += ball.vx;
@@ -2252,7 +2491,6 @@
                 if (ball.x < 15 || ball.x > w - 15) ball.vx *= -1;
                 if (ball.y < 15) ball.vy *= -1;
 
-                // Rebote contra bumpers
                 mgState.bumpers.forEach(bmp => {
                     const dx = ball.x - bmp.x;
                     const dy = ball.y - bmp.y;
@@ -2264,22 +2502,16 @@
                     }
                 });
 
-                // Impacto con cristales
                 for (const c of mgState.crystals) {
                     if (Math.hypot(ball.x - c.x, ball.y - c.y) < ball.r + c.r) {
                         ball.active = false;
-                        if (c.val === lvl.ans) {
-                            completeCurrentLevel();
-                        } else {
-                            triggerGentleWrongChoice(c.val);
-                        }
+                        if (c.val === lvl.ans) completeCurrentLevel();
+                        else triggerGentleWrongChoice(c.val);
                         break;
                     }
                 }
 
-                if (ball.y > h + 20) {
-                    ball.active = false;
-                }
+                if (ball.y > h + 20) ball.active = false;
             } else {
                 ball.x = lx;
                 ball.y = ly;
@@ -2292,9 +2524,10 @@
         }
 
         /* ==========================================================================
-           PANTALLA FINAL DE VICTORIA Y DIPLOMA PNG PARA EL EDUCADOR
+           PANTALLA FINAL DE VICTORIA Y DIPLOMA PNG
            ========================================================================== */
         function showFinalVictoryScreen() {
+            stopEncouragementLoop();
             if (gameLoopId) {
                 cancelAnimationFrame(gameLoopId);
                 gameLoopId = null;
@@ -2307,17 +2540,19 @@
             vic.classList.remove('hidden');
             vic.classList.add('flex');
 
+            const total = state.activeLevels.length;
             document.getElementById('victory-main-heading').textContent = `¡Felicidades, ${state.studentName}!`;
-            document.getElementById('victory-sub-message').textContent = `¡Completaste los 10 niveles de la Odisea Matemática junto a Leo el Conejito Cósmico!`;
+            document.getElementById('victory-sub-message').textContent = `¡Completaste la Misión Cero y los ${total} niveles en la ${state.routeLabel}!`;
             document.getElementById('final-score-val').textContent = state.score;
             document.getElementById('final-stars-val').textContent = state.stars;
-            document.getElementById('victory-educator-sub').textContent = `${state.studentName}, descarga tu diploma o tómale una foto a esta pantalla para mostrársela a tu educador.`;
+            document.getElementById('final-m0-val').textContent = `${state.m0Score}/3`;
+            document.getElementById('victory-educator-sub').textContent = `${state.studentName}, descarga tu diploma o tómale captura para mostrársela a tu educador.`;
 
             renderDiplomaCanvas();
             playSound('win');
             fireConfetti(140);
 
-            speakFriendlyText(`¡Felicidades, ${state.studentName}! Completaste las 10 misiones de la Odisea Matemática y obtuviste ${state.score} puntos. ¡Guarda tu puntuación o tómale captura para mostrársela a tu educador!`);
+            speakFriendlyText(`¡Felicidades, ${state.studentName}! Completaste tu aventura y lograste ${state.score} puntos. ¡Guarda tu puntuación para mostrársela a tu educador!`);
         }
 
         function renderDiplomaCanvas() {
@@ -2326,14 +2561,12 @@
             const w = dCanvas.width;
             const h = dCanvas.height;
 
-            // Fondo del diploma
             const grad = dCtx.createLinearGradient(0, 0, w, h);
             grad.addColorStop(0, '#1E1B4B');
             grad.addColorStop(1, '#312E81');
             dCtx.fillStyle = grad;
             dCtx.fillRect(0, 0, w, h);
 
-            // Marco dorado doble
             dCtx.strokeStyle = '#FBBF24';
             dCtx.lineWidth = 12;
             dCtx.strokeRect(20, 20, w - 40, h - 40);
@@ -2341,7 +2574,6 @@
             dCtx.lineWidth = 4;
             dCtx.strokeRect(34, 34, w - 68, h - 68);
 
-            // Título del Certificado
             dCtx.fillStyle = '#FDE047';
             dCtx.font = 'bold 34px Fredoka, sans-serif';
             dCtx.textAlign = 'center';
@@ -2351,28 +2583,24 @@
             dCtx.font = '22px Fredoka, sans-serif';
             dCtx.fillText('Otorgado con orgullo espacial a:', w / 2, 145);
 
-            // Nombre del Estudiante en Grande
             dCtx.fillStyle = '#34D399';
             dCtx.font = 'bold 52px Fredoka, sans-serif';
             dCtx.fillText(state.studentName.toUpperCase(), w / 2, 210);
 
-            // Descripción y Puntuación
             dCtx.fillStyle = '#FFFFFF';
-            dCtx.font = '24px Fredoka, sans-serif';
-            dCtx.fillText('Por superar con éxito los 10 Minijuegos Interactivos de Suma y Resta', w / 2, 265);
+            dCtx.font = '22px Fredoka, sans-serif';
+            dCtx.fillText(`Misión Cero: ${state.m0Score}/3  •  ${state.routeLabel} (${state.activeLevels.length} niveles)`, w / 2, 265);
 
-            // Caja de Puntos y Estrellas
             dCtx.fillStyle = 'rgba(255, 255, 255, 0.12)';
-            dCtx.fillRect(140, 295, w - 280, 90);
+            dCtx.fillRect(120, 295, w - 240, 90);
             dCtx.strokeStyle = '#FBBF24';
             dCtx.lineWidth = 3;
-            dCtx.strokeRect(140, 295, w - 280, 90);
+            dCtx.strokeRect(120, 295, w - 240, 90);
 
             dCtx.fillStyle = '#FDE047';
             dCtx.font = 'bold 32px Fredoka, sans-serif';
             dCtx.fillText(`PUNTUACIÓN: ${state.score} PTS   •   ESTRELLAS: ⭐ ${state.stars}`, w / 2, 350);
 
-            // Fecha y Firma de Leo
             const dateStr = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
             dCtx.fillStyle = '#93C5FD';
             dCtx.font = 'bold 20px Fredoka, sans-serif';
@@ -2402,22 +2630,22 @@
             document.getElementById('screen-victory').classList.add('hidden');
             document.getElementById('screen-victory').classList.remove('flex');
 
-            const gameScreen = document.getElementById('screen-game');
-            gameScreen.classList.remove('hidden');
-            gameScreen.classList.add('flex');
-
-            loadLevel(0);
+            finishIntroAndStartMissionZero();
         }
 
         /* ==========================================================================
-           MODAL DEL MAPA DE LOS 10 NIVELES
+           MODAL DE MAPA DE NIVELES
            ========================================================================== */
         function openLevelMapModal() {
             playSound('pop');
             const grid = document.getElementById('map-levels-grid');
             grid.innerHTML = '';
 
-            LEVELS.forEach((lvl, idx) => {
+            document.getElementById('map-modal-title').textContent = `Mapa (${state.activeLevels.length} Niveles)`;
+            document.getElementById('map-route-caption').textContent =
+                `Misión Cero: ${state.m0Score}/3 aciertos → Orden activo: ${state.routeLabel}`;
+
+            state.activeLevels.forEach((lvl, idx) => {
                 const isDone = !!state.completedLevels[lvl.id];
                 const isCurrent = idx === state.levelIndex;
                 const btn = document.createElement('button');
@@ -2431,7 +2659,7 @@
                 }`;
                 btn.innerHTML = `
                     <div>
-                        <div class="text-xs font-extrabold text-indigo-600 uppercase">Misión ${lvl.id}</div>
+                        <div class="text-xs font-extrabold text-indigo-600 uppercase">Nivel ${idx + 1}</div>
                         <div class="text-sm sm:text-base font-bold text-slate-900">${lvl.title}</div>
                     </div>
                     <span class="text-2xl">${isDone ? '⭐' : isCurrent ? '▶️' : '🕹️'}</span>
@@ -2454,13 +2682,11 @@
             modal.classList.remove('flex');
         }
 
-        /* ==========================================================================
-           INICIALIZACIÓN AL CARGAR LA PÁGINA
-           ========================================================================== */
         window.onload = function () {
             const svgMarkup = getLeoSVG();
             document.getElementById('welcome-leo-svg').innerHTML = svgMarkup;
             document.getElementById('cutscene-leo-svg').innerHTML = svgMarkup;
+            document.getElementById('m0-leo-svg').innerHTML = svgMarkup;
             document.getElementById('game-leo-avatar').innerHTML = svgMarkup;
             document.getElementById('victory-leo-svg').innerHTML = svgMarkup;
 
