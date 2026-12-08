@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Las Misiones del Aventurero: Niveles 0 a 5</title>
+    <title>Las Misiones del Aventurero: Niveles 0 a 5 + Misión Final</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -133,7 +133,7 @@
     <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
 
     <!-- ==========================================================================
-         PANTALLA 1: LISTA DE ESTUDIANTES + NUEVO INGRESO + NIVELES 0 A 5 + TIENDA
+         PANTALLA 1: LISTA DE ESTUDIANTES + NUEVO INGRESO + NIVELES 0 A 5 + MISIÓN FINAL
          ========================================================================== -->
     <section id="screen-welcome" class="min-h-screen w-full flex items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 relative overflow-y-auto">
         <div class="absolute inset-0 opacity-35 pointer-events-none" style="background-image: radial-gradient(#FFF 1.5px, transparent 1.5px), radial-gradient(#FDE047 2px, transparent 2px); background-size: 55px 55px; background-position: 0 0, 27px 27px;"></div>
@@ -142,14 +142,14 @@
             <div class="w-24 h-24 sm:w-28 sm:h-28 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
 
             <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
-                🚀 Odisea Matemática • Niveles 0 a 5
+                🚀 Odisea Matemática • Niveles 0 a 5 + Misión Final Quiz
             </span>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
                 Las Misiones del Aventurero
             </h1>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Elige tu usuario de la lista o escribe tu <strong>nombre completo</strong> para ganar de <strong>0 a 5 estrellas</strong> por respuesta y vestir a tu conejito:
+                Elige tu usuario de la lista o escribe tu <strong>nombre completo</strong>. Completa los niveles 0 a 5 para desbloquear la <strong>Misión Final tipo Quiz</strong>:
             </p>
 
             <!-- LISTA AUTOMÁTICA DE TODOS LOS ESTUDIANTES GUARDADOS -->
@@ -189,7 +189,7 @@
                 👆 ¡Por favor selecciona un estudiante de la lista o escribe un nombre completo!
             </p>
 
-            <!-- PANEL DEL ESTUDIANTE SELECCIONADO CON NIVELES 0 A 5 Y TIENDA -->
+            <!-- PANEL DEL ESTUDIANTE SELECCIONADO CON NIVELES 0 A 5 + MISIÓN FINAL -->
             <div id="student-hub-panel" class="hidden mt-6 pt-5 border-t-2 border-slate-200 text-left">
                 <div class="flex flex-wrap items-center justify-between gap-2 bg-indigo-50 border border-indigo-200 rounded-2xl p-3 mb-4">
                     <div>
@@ -208,13 +208,14 @@
                 </div>
 
                 <div id="levels-0-to-5-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="final-mission-card-container" class="mt-3"></div>
                 <p id="hub-lock-notice" class="hidden text-center text-xs sm:text-sm font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded-xl py-2 px-3 mt-3"></p>
             </div>
         </div>
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 2: EJERCICIOS DEL NIVEL ACTIVO (0 A 5 ESTRELLAS POR RESPUESTA)
+         PANTALLA 2: EJERCICIOS DEL NIVEL ACTIVO O MISIÓN FINAL TIPO QUIZ
          ========================================================================== -->
     <section id="screen-level" class="hidden flex-1 flex-col max-w-4xl w-full mx-auto px-3 sm:px-5 py-3 justify-between gap-3">
         <header class="bg-white rounded-3xl p-3 sm:p-4 shadow-sm border-2 border-slate-200 flex flex-col gap-2.5">
@@ -222,7 +223,7 @@
                 <div class="flex items-center gap-2">
                     <button onclick="backToLevelHub()" class="btn-3d btn-purple px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
                         <span>🗺️</span>
-                        <span>Niveles 0–5</span>
+                        <span>Mapa</span>
                     </button>
                     <span id="hud-level-badge" class="bg-indigo-100 text-indigo-950 border border-indigo-200 px-3 py-1 rounded-2xl font-extrabold text-xs sm:text-sm">
                         Nivel 0
@@ -296,10 +297,10 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 3: RESUMEN DEL NIVEL COMPLETADO Y DESBLOQUEO DEL SIGUIENTE
+         PANTALLA 3: RESUMEN DE NIVEL O DIAGNÓSTICO DE LA MISIÓN FINAL TIPO QUIZ
          ========================================================================== -->
-    <section id="screen-level-summary" class="hidden min-h-screen w-full items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white">
-        <div class="max-w-xl w-full bg-white text-slate-900 rounded-[2rem] p-6 sm:p-8 border-4 border-emerald-400 shadow-2xl text-center">
+    <section id="screen-level-summary" class="hidden min-h-screen w-full items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-slate-900 to-indigo-950 text-white overflow-y-auto">
+        <div class="max-w-2xl w-full bg-white text-slate-900 rounded-[2rem] p-6 sm:p-8 border-4 border-emerald-400 shadow-2xl text-center my-6">
             <div class="text-5xl mb-2">🏆</div>
             <span id="summary-level-badge" class="bg-emerald-100 text-emerald-900 border border-emerald-300 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full uppercase">
                 Nivel Completado
@@ -323,6 +324,14 @@
                 </div>
             </div>
 
+            <!-- DIAGNÓSTICO DE APRENDIZAJE (VISIBLE EN LA MISIÓN FINAL TIPO QUIZ) -->
+            <div id="quiz-skill-breakdown" class="hidden text-left bg-slate-50 border-2 border-indigo-200 rounded-2xl p-4 mb-5">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider text-indigo-950 mb-2">
+                    📊 ¿Qué tanto aprendió el estudiante en la plataforma?
+                </h3>
+                <div id="quiz-skill-rows" class="space-y-2 text-xs sm:text-sm"></div>
+            </div>
+
             <div class="flex flex-col sm:flex-row gap-3">
                 <button id="btn-next-level-action" onclick="advanceToNextLevelOrReport()" class="btn-3d btn-emerald flex-1 py-4 px-5 rounded-2xl text-lg font-extrabold">
                     Siguiente Nivel ➔
@@ -331,26 +340,26 @@
                     🐰 Tienda
                 </button>
                 <button onclick="backToLevelHub()" class="btn-3d btn-blue py-4 px-4 rounded-2xl text-base font-extrabold">
-                    Mapa 0–5
+                    Mapa
                 </button>
             </div>
         </div>
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 4: INFORME GENERAL DE LOS NIVELES 0 A 5 (DESCARGABLE EN PNG)
+         PANTALLA 4: INFORME GENERAL (NIVELES 0 A 5 + MISIÓN FINAL)
          ========================================================================== -->
     <section id="screen-report" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-950 text-white overflow-y-auto">
         <div class="max-w-3xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-amber-400 shadow-2xl text-center my-6">
             <div class="w-24 h-24 mx-auto -mt-14 mb-2 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="report-leo-svg"></div>
 
             <span class="bg-indigo-100 text-indigo-900 border border-indigo-300 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full uppercase">
-                📋 Informe General • Niveles 0 a 5 (60 Ejercicios)
+                📋 Informe General • Niveles 0 a 5 + Misión Final
             </span>
 
             <h2 id="report-student-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2"></h2>
             <p class="text-slate-600 font-medium text-sm sm:text-base mt-1">
-                Desempeño acumulado por nivel (10 ejercicios en cada nivel, 0 a 5 estrellas por respuesta):
+                Desempeño acumulado por etapa y resultado de la Misión Final tipo Quiz:
             </p>
 
             <div id="report-levels-list" class="my-5 space-y-2.5 text-left max-h-72 overflow-y-auto bg-slate-50 p-3.5 rounded-2xl border-2 border-slate-200"></div>
@@ -364,7 +373,7 @@
                     📥 Descargar Informe (PNG)
                 </button>
                 <button onclick="backToLevelHub()" class="btn-3d btn-blue py-4 px-6 rounded-2xl text-base sm:text-lg font-extrabold">
-                    🏠 Volver a Niveles 0–5
+                    🏠 Volver al Mapa
                 </button>
             </div>
         </div>
@@ -411,6 +420,8 @@
     </div>
 
     <script>
+        const FINAL_QUIZ_ID = 'final_quiz';
+
         /* ==========================================================================
            CATÁLOGO DE SOMBREROS Y ROPA PARA EL CONEJITO
            ========================================================================== */
@@ -487,7 +498,7 @@
         }
 
         /* ==========================================================================
-           GENERADOR DE 6 NIVELES (NIVEL 0 A NIVEL 5) × 10 EJERCICIOS CADA UNO
+           GENERADOR DE NIVELES 0 A 5 (10 EJERCICIOS C/U) + MISIÓN FINAL QUIZ (12)
            ========================================================================== */
         const LEVEL_META = [
             { level: 0, name: 'Nivel 0 • Inicio Cósmico', desc: 'Sumas y restas básicas hasta 20', badgeClass: 'bg-sky-100 text-sky-900 border-sky-300' },
@@ -603,10 +614,34 @@
             }));
         }
 
+        function createFinalQuizData(studentName) {
+            const name = studentName || 'Aventurero';
+            const questions = [
+                { skill: 'Sumas y restas básicas', n1: 9, n2: 7, op: '+', ans: 16, prompt: `${name}, [Quiz 1/12] Suma rápida: 9 + 7 = ?`, hint: '9 + 1 = 10; súmale los 6 que faltan.' },
+                { skill: 'Sumas y restas básicas', n1: 18, n2: 9, op: '-', ans: 9, prompt: `${name}, [Quiz 2/12] Resta rápida: 18 − 9 = ?`, hint: 'Piensa en el doble de 9.' },
+                { skill: 'Decenas sin reagrupar', n1: 34, n2: 23, op: '+', ans: 57, prompt: `${name}, [Quiz 3/12] Calcula: 34 + 23 = ?`, hint: 'Suma 30 + 20 en decenas y 4 + 3 en unidades.' },
+                { skill: 'Decenas sin reagrupar', n1: 78, n2: 35, op: '-', ans: 43, prompt: `${name}, [Quiz 4/12] Calcula: 78 − 35 = ?`, hint: 'Resta 70 − 30 y 8 − 5.' },
+                { skill: 'Reagrupación y préstamo', n1: 29, n2: 26, op: '+', ans: 55, prompt: `${name}, [Quiz 5/12] Suma reagrupando: 29 + 26 = ?`, hint: '29 + 1 = 30; suma los 25 restantes.' },
+                { skill: 'Reagrupación y préstamo', n1: 64, n2: 38, op: '-', ans: 26, prompt: `${name}, [Quiz 6/12] Resta prestando: 64 − 38 = ?`, hint: '64 − 30 = 34; 34 − 8 = 26.' },
+                { skill: 'Datos intrusos y 2 pasos', n1: 32, n2: 18, op: '+', ans: 50, prompt: `${name}, [Quiz 7/12] Hay 32 estrellas, 4 cometas (dato intruso) y 18 estrellas más. ¿Total?`, hint: 'Suma solo 32 + 18.' },
+                { skill: 'Datos intrusos y 2 pasos', n1: 80, n2: 35, op: '-', ans: 45, prompt: `${name}, [Quiz 8/12] Meta de 80 puntos; llevas 35 y ves 2 naves (dato intruso). ¿Cuánto falta?`, hint: 'Resta 80 − 35.' },
+                { skill: 'Cálculos hasta 100', n1: 58, n2: 37, op: '+', ans: 95, prompt: `${name}, [Quiz 9/12] Resuelve: 58 + 37 = ?`, hint: '58 + 30 = 88; 88 + 7 = 95.' },
+                { skill: 'Cálculos hasta 100', n1: 100, n2: 57, op: '-', ans: 43, prompt: `${name}, [Quiz 10/12] Resuelve: 100 − 57 = ?`, hint: 'A 100 quítale 50 (queda 50) y luego 7.' },
+                { skill: 'Retos compuestos', n1: 47, n2: 39, op: '+', ans: 86, prompt: `${name}, [Quiz 11/12] Suma compuesta: 47 + 39 = ?`, hint: '47 + 40 = 87; resta 1.' },
+                { skill: 'Retos compuestos', n1: 92, n2: 58, op: '-', ans: 34, prompt: `${name}, [Quiz 12/12] Resta final: 92 − 58 = ?`, hint: '92 − 50 = 42; 42 − 8 = 34.' }
+            ];
+
+            return questions.map((ex, idx) => ({
+                index: idx,
+                ...ex,
+                options: buildDistinctOptions(ex.ans, 1)
+            }));
+        }
+
         /* ==========================================================================
-           PERSISTENCIA POR NOMBRE COMPLETO (NIVELES + ESTRELLAS + ROPA/GORROS)
+           PERSISTENCIA POR NOMBRE COMPLETO (NIVELES + QUIZ FINAL + ESTRELLAS)
            ========================================================================== */
-        const STORAGE_KEY = 'odisea_levels_0_5_wardrobe_v1';
+        const STORAGE_KEY = 'odisea_levels_0_5_final_quiz_v1';
 
         function normKey(name) {
             return name.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -629,6 +664,7 @@
             if (!state.studentName) return;
             saveProfile(state.studentName, {
                 levelProgress: state.levelProgress,
+                finalQuizResult: state.finalQuizResult,
                 stars: state.stars,
                 ownedItems: state.ownedItems,
                 equippedHat: state.equippedHat,
@@ -654,6 +690,15 @@
             if (levelNum === 0) return true;
             const prevProg = state.levelProgress[levelNum - 1];
             return !!(prevProg && prevProg.completed);
+        }
+
+        function areAllBaseLevelsCompleted(progressObj) {
+            for (let i = 0; i <= 5; i++) {
+                if (!progressObj || !progressObj[i] || !progressObj[i].completed) {
+                    return false;
+                }
+            }
+            return true;
         }
 
         function getHighestUnlockedLevel(progressObj) {
@@ -690,6 +735,7 @@
                 const prog = prof.levelProgress || {};
                 const completedCount = Object.values(prog).filter(p => p && p.completed).length;
                 const starsVal = prof.stars ?? 0;
+                const quizDone = !!(prof.finalQuizResult && prof.finalQuizResult.completed);
                 const maxUnlocked = getHighestUnlockedLevel(prog);
                 const isSelected = state.studentName && normKey(state.studentName) === normKey(prof.fullName);
 
@@ -707,7 +753,7 @@
                             🧑‍🚀 ${prof.fullName}
                         </div>
                         <div class="text-xs font-semibold text-slate-600 mt-0.5">
-                            Niveles: <strong class="text-emerald-700">${completedCount}/6</strong> • ⭐ <strong class="text-amber-700">${starsVal}</strong> • Hasta Nivel <strong>${maxUnlocked}</strong>
+                            Niveles: <strong class="text-emerald-700">${completedCount}/6</strong> • Quiz Final: <strong class="text-purple-700">${quizDone ? `${prof.finalQuizResult.correct}/12` : 'Pendiente'}</strong> • ⭐ <strong class="text-amber-700">${starsVal}</strong> • Hasta Nivel <strong>${maxUnlocked}</strong>
                         </div>
                     </div>
                     <span class="btn-3d btn-blue text-xs font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
@@ -732,11 +778,14 @@
         const state = {
             studentName: '',
             levelsData: [],
+            finalQuizData: [],
             levelProgress: {},
+            finalQuizResult: null, // { completed, correct, missed, starsEarned, skillStats }
             stars: 0,
             ownedItems: ['hat_none', 'outfit_none'],
             equippedHat: 'hat_none',
             equippedOutfit: 'outfit_none',
+            isFinalQuizMode: false,
             currentLevel: 0,
             currentExerciseIdx: 0,
             attemptsLeft: 2,
@@ -744,6 +793,7 @@
             levelCorrect: 0,
             levelMissed: 0,
             levelStarsEarned: 0,
+            quizSkillTracker: {},
             lockedExercise: false,
             soundEnabled: true,
             preferredVoice: null
@@ -869,7 +919,7 @@
         }
 
         /* ==========================================================================
-           FLUJO DE NIVELES 0 A 5 CON 0-5 ESTRELLAS POR RESPUESTA
+           FLUJO DE NIVELES 0 A 5 + MISIÓN FINAL TIPO QUIZ
            ========================================================================== */
         function identifyStudentProfile() {
             initAudio();
@@ -884,9 +934,11 @@
 
             state.studentName = name;
             state.levelsData = createLevelsData(name);
+            state.finalQuizData = createFinalQuizData(name);
             const saved = getProfile(name);
 
             state.levelProgress = saved?.levelProgress || {};
+            state.finalQuizResult = saved?.finalQuizResult || null;
             state.stars = saved?.stars ?? 0;
             state.ownedItems = saved?.ownedItems || ['hat_none', 'outfit_none'];
             state.equippedHat = saved?.equippedHat || 'hat_none';
@@ -907,10 +959,11 @@
             refreshAllBunnyAvatars();
 
             const completedCount = Object.values(state.levelProgress).filter(p => p && p.completed).length;
+            const quizDone = !!(state.finalQuizResult && state.finalQuizResult.completed);
             const maxUnlocked = getHighestUnlockedLevel(state.levelProgress);
 
             document.getElementById('hub-student-summary-line').textContent =
-                `Niveles: ${completedCount}/6 • Estrellas disponibles: ${state.stars} ⭐ • Siguiente: Nivel ${maxUnlocked}`;
+                `Niveles: ${completedCount}/6 • Misión Final: ${quizDone ? `${state.finalQuizResult.correct}/12` : 'Bloqueada/Pendiente'} • ⭐ ${state.stars}`;
 
             const grid = document.getElementById('levels-0-to-5-grid');
             grid.innerHTML = '';
@@ -959,6 +1012,61 @@
 
                 grid.appendChild(btn);
             });
+
+            // TARJETA DE MISIÓN FINAL TIPO QUIZ (SOLO DESBLOQUEA AL COMPLETAR NIVELES 0 A 5)
+            const finalContainer = document.getElementById('final-mission-card-container');
+            const allBaseDone = areAllBaseLevelsCompleted(state.levelProgress);
+            const finalBtn = document.createElement('button');
+            finalBtn.type = 'button';
+
+            if (allBaseDone) {
+                const qRes = state.finalQuizResult;
+                finalBtn.className = 'btn-3d w-full bg-gradient-to-r from-amber-100 via-yellow-50 to-purple-100 border-3 border-amber-400 rounded-2xl p-4 text-left flex items-center justify-between gap-3';
+                finalBtn.innerHTML = `
+                    <div>
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-300 text-amber-950">
+                            🏅 Misión Final • Quiz Evaluativo (12 Preguntas)
+                        </span>
+                        <div class="text-sm sm:text-base font-extrabold text-slate-900 mt-1">
+                            Evaluación General de Aprendizaje de la Plataforma
+                        </div>
+                        <div class="text-xs font-semibold text-slate-700">
+                            ${qRes && qRes.completed ? `Completada: ${qRes.correct}/12 aciertos • +${qRes.starsEarned} ⭐` : 'Desbloqueada: mide todo lo aprendido en los niveles 0 a 5'}
+                        </div>
+                    </div>
+                    <span class="btn-3d btn-emerald text-xs sm:text-sm font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap">
+                        ${qRes && qRes.completed ? 'Repetir Quiz ➔' : 'Iniciar Quiz ➔'}
+                    </span>
+                `;
+                finalBtn.onclick = () => startFinalQuiz();
+            } else {
+                finalBtn.className = 'btn-locked-card w-full border-2 border-dashed border-slate-300 rounded-2xl p-4 text-left flex items-center justify-between gap-3';
+                finalBtn.innerHTML = `
+                    <div>
+                        <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-slate-300 text-slate-700">
+                            🔒 Misión Final • Quiz Evaluativo
+                        </span>
+                        <div class="text-sm font-bold text-slate-600 mt-1">
+                            Evaluación General de Aprendizaje (${completedCount}/6 niveles completados)
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            Se desbloquea automáticamente al terminar y desbloquear todos los niveles (0 al 5).
+                        </div>
+                    </div>
+                    <span class="text-xs font-extrabold bg-slate-200 text-slate-600 px-3 py-1.5 rounded-xl">
+                        🔒 Bloqueada
+                    </span>
+                `;
+                finalBtn.onclick = () => {
+                    playTone('err');
+                    const notice = document.getElementById('hub-lock-notice');
+                    notice.textContent = `🔒 La Misión Final tipo Quiz solo se desbloquea cuando completes todos los niveles del 0 al 5 (llevas ${completedCount}/6).`;
+                    notice.classList.remove('hidden');
+                };
+            }
+
+            finalContainer.innerHTML = '';
+            finalContainer.appendChild(finalBtn);
         }
 
         function backToLevelHub() {
@@ -979,6 +1087,7 @@
                 return;
             }
             playTone('ok');
+            state.isFinalQuizMode = false;
             state.currentLevel = levelNum;
             state.currentExerciseIdx = 0;
             state.levelCorrect = 0;
@@ -997,23 +1106,67 @@
             loadExercise();
         }
 
+        function startFinalQuiz() {
+            if (!areAllBaseLevelsCompleted(state.levelProgress)) {
+                playTone('err');
+                return;
+            }
+            playTone('ok');
+            state.isFinalQuizMode = true;
+            state.currentExerciseIdx = 0;
+            state.levelCorrect = 0;
+            state.levelMissed = 0;
+            state.levelStarsEarned = 0;
+            state.quizSkillTracker = {};
+
+            state.finalQuizData.forEach((q) => {
+                if (!state.quizSkillTracker[q.skill]) {
+                    state.quizSkillTracker[q.skill] = { correct: 0, total: 0 };
+                }
+                state.quizSkillTracker[q.skill].total += 1;
+            });
+
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-level-summary').classList.add('hidden');
+            document.getElementById('screen-level-summary').classList.remove('flex');
+
+            const lvlSec = document.getElementById('screen-level');
+            lvlSec.classList.remove('hidden');
+            lvlSec.classList.add('flex');
+
+            refreshAllBunnyAvatars();
+            loadExercise();
+        }
+
+        function getActiveExercisesList() {
+            return state.isFinalQuizMode
+                ? state.finalQuizData
+                : state.levelsData[state.currentLevel].exercises;
+        }
+
         function loadExercise() {
             state.attemptsLeft = 2;
             state.hintUsedCurrent = false;
             state.lockedExercise = false;
             hideExerciseHint();
 
-            const lvlObj = state.levelsData[state.currentLevel];
-            const ex = lvlObj.exercises[state.currentExerciseIdx];
-            const totalInLevel = lvlObj.exercises.length;
+            const exercises = getActiveExercisesList();
+            const ex = exercises[state.currentExerciseIdx];
+            const totalInSession = exercises.length;
 
-            document.getElementById('hud-level-badge').textContent = lvlObj.name;
+            const badgeText = state.isFinalQuizMode
+                ? '🏅 Misión Final • Quiz'
+                : state.levelsData[state.currentLevel].name;
+
+            document.getElementById('hud-level-badge').textContent = badgeText;
             document.getElementById('hud-attempts-badge').textContent = `Intentos: 2 / 2`;
             document.getElementById('hud-stars-total').textContent = state.stars;
-            document.getElementById('hud-level-score').textContent = `Aciertos: ${state.levelCorrect} / ${totalInLevel}`;
-            document.getElementById('exercise-topic-tag').textContent = `Nivel ${state.currentLevel} • Ejercicio ${state.currentExerciseIdx + 1} de ${totalInLevel}`;
-            document.getElementById('level-progress-label').textContent = `Ejercicio ${state.currentExerciseIdx + 1} de ${totalInLevel}`;
-            document.getElementById('level-progress-fill').style.width = `${((state.currentExerciseIdx + 1) / totalInLevel) * 100}%`;
+            document.getElementById('hud-level-score').textContent = `Aciertos: ${state.levelCorrect} / ${totalInSession}`;
+            document.getElementById('exercise-topic-tag').textContent = state.isFinalQuizMode
+                ? `Quiz Final • ${ex.skill} (${state.currentExerciseIdx + 1}/${totalInSession})`
+                : `Nivel ${state.currentLevel} • Ejercicio ${state.currentExerciseIdx + 1} de ${totalInSession}`;
+            document.getElementById('level-progress-label').textContent = `Pregunta ${state.currentExerciseIdx + 1} de ${totalInSession}`;
+            document.getElementById('level-progress-fill').style.width = `${((state.currentExerciseIdx + 1) / totalInSession) * 100}%`;
 
             document.getElementById('exercise-prompt-text').textContent = ex.prompt;
             document.getElementById('exercise-feedback-line').textContent = `✨ 1.er intento = 5 ⭐ (4 ⭐ con pista) • 2.do intento = 2 ⭐ • 2 errores = 0 ⭐ y salto automático.`;
@@ -1034,19 +1187,22 @@
         }
 
         function speakCurrentExercise() {
-            const ex = state.levelsData[state.currentLevel].exercises[state.currentExerciseIdx];
+            const ex = getActiveExercisesList()[state.currentExerciseIdx];
             speakText(ex.prompt);
         }
 
         function handleAnswer(chosenVal, btnEl) {
             if (state.lockedExercise) return;
-            const ex = state.levelsData[state.currentLevel].exercises[state.currentExerciseIdx];
+            const ex = getActiveExercisesList()[state.currentExerciseIdx];
 
             if (chosenVal === ex.ans) {
                 state.lockedExercise = true;
                 state.levelCorrect += 1;
 
-                // Cálculo de estrellas entre 0 y 5 según intento y pista
+                if (state.isFinalQuizMode && state.quizSkillTracker[ex.skill]) {
+                    state.quizSkillTracker[ex.skill].correct += 1;
+                }
+
                 let earnedStars = 5;
                 if (state.attemptsLeft === 2) {
                     earnedStars = state.hintUsedCurrent ? 4 : 5;
@@ -1082,7 +1238,7 @@
                     state.levelMissed += 1;
                     document.getElementById('hud-attempts-badge').textContent = `Intentos: 0 / 2`;
                     document.querySelectorAll('#exercise-options-grid button').forEach(b => b.disabled = true);
-                    document.getElementById('exercise-feedback-line').textContent = `⏭️ 2 errores consecutivos: 0 ⭐ en este reto. Saltamos al siguiente ejercicio.`;
+                    document.getElementById('exercise-feedback-line').textContent = `⏭️ 2 errores consecutivos: 0 ⭐ en esta pregunta. Saltamos a la siguiente.`;
 
                     setTimeout(() => goNextExercise(), 900);
                 }
@@ -1090,10 +1246,12 @@
         }
 
         function goNextExercise() {
-            const totalInLevel = state.levelsData[state.currentLevel].exercises.length;
-            if (state.currentExerciseIdx + 1 < totalInLevel) {
+            const totalInSession = getActiveExercisesList().length;
+            if (state.currentExerciseIdx + 1 < totalInSession) {
                 state.currentExerciseIdx += 1;
                 loadExercise();
+            } else if (state.isFinalQuizMode) {
+                finishFinalQuiz();
             } else {
                 finishCurrentLevel();
             }
@@ -1114,6 +1272,7 @@
 
             document.getElementById('screen-level').classList.add('hidden');
             document.getElementById('screen-level').classList.remove('flex');
+            document.getElementById('quiz-skill-breakdown').classList.add('hidden');
 
             const sumSec = document.getElementById('screen-level-summary');
             sumSec.classList.remove('hidden');
@@ -1128,24 +1287,82 @@
             document.getElementById('summary-stars-earned').textContent = `+${state.levelStarsEarned} ⭐`;
 
             const unlockMsg = document.getElementById('summary-unlock-msg');
-            if (lvlNum < 5) {
-                unlockMsg.textContent = `🔓 ¡Has desbloqueado el Nivel ${lvlNum + 1}! Entra a la tienda para vestir a tu conejito.`;
-            } else {
-                unlockMsg.textContent = `👑 ¡Has completado todos los niveles (0 al 5)!`;
-            }
-
             const nextBtn = document.getElementById('btn-next-level-action');
-            nextBtn.textContent = lvlNum < 5 ? `Ir al Nivel ${lvlNum + 1} ➔` : '📋 Ver Informe General';
+
+            if (lvlNum < 5) {
+                unlockMsg.textContent = `🔓 ¡Has desbloqueado el Nivel ${lvlNum + 1}!`;
+                nextBtn.textContent = `Ir al Nivel ${lvlNum + 1} ➔`;
+            } else {
+                unlockMsg.textContent = `🏅 ¡Completaste todos los niveles (0 al 5)! La Misión Final tipo Quiz ya está desbloqueada.`;
+                nextBtn.textContent = `🏅 Iniciar Misión Final (Quiz) ➔`;
+            }
 
             playTone('ok');
             burstConfetti(60);
         }
 
+        function finishFinalQuiz() {
+            const totalQ = state.finalQuizData.length;
+            const masteryPct = Math.round((state.levelCorrect / totalQ) * 100);
+
+            state.finalQuizResult = {
+                completed: true,
+                correct: state.levelCorrect,
+                missed: state.levelMissed,
+                starsEarned: state.levelStarsEarned,
+                masteryPct,
+                skillStats: { ...state.quizSkillTracker },
+                completedAt: new Date().toISOString()
+            };
+            persistCurrentStudent();
+
+            document.getElementById('screen-level').classList.add('hidden');
+            document.getElementById('screen-level').classList.remove('flex');
+
+            const sumSec = document.getElementById('screen-level-summary');
+            sumSec.classList.remove('hidden');
+            sumSec.classList.add('flex');
+
+            document.getElementById('summary-level-badge').textContent = `🏅 Misión Final • Diagnóstico de Aprendizaje`;
+            document.getElementById('summary-level-title').textContent = `¡Misión Final Completada (${masteryPct}%)!`;
+            document.getElementById('summary-level-desc').textContent = `Estudiante: ${state.studentName}`;
+            document.getElementById('summary-correct-count').textContent = `${state.levelCorrect} / ${totalQ}`;
+            document.getElementById('summary-missed-count').textContent = `${state.levelMissed} / ${totalQ}`;
+            document.getElementById('summary-stars-earned').textContent = `+${state.levelStarsEarned} ⭐`;
+
+            let diagnosisText = 'Dominio sólido de lo trabajado en la plataforma.';
+            if (masteryPct < 50) diagnosisText = 'Aprendizaje inicial: conviene repasar los niveles intermedios con apoyo de bloques.';
+            else if (masteryPct < 80) diagnosisText = 'Buen avance: domina la mayor parte de los retos y puede afianzar los de mayor dificultad.';
+
+            document.getElementById('summary-unlock-msg').textContent = `📈 Evaluación global: ${diagnosisText}`;
+
+            const breakdownBox = document.getElementById('quiz-skill-breakdown');
+            const rowsEl = document.getElementById('quiz-skill-rows');
+            breakdownBox.classList.remove('hidden');
+            rowsEl.innerHTML = '';
+
+            Object.entries(state.quizSkillTracker).forEach(([skillName, stat]) => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-slate-200';
+                row.innerHTML = `
+                    <span class="font-bold text-slate-800">${skillName}</span>
+                    <span class="font-extrabold ${stat.correct === stat.total ? 'text-emerald-700' : 'text-indigo-700'}">${stat.correct} / ${stat.total}</span>
+                `;
+                rowsEl.appendChild(row);
+            });
+
+            document.getElementById('btn-next-level-action').textContent = '📋 Ver Informe General';
+            playTone('ok');
+            burstConfetti(75);
+        }
+
         function advanceToNextLevelOrReport() {
-            if (state.currentLevel < 5) {
+            if (state.isFinalQuizMode) {
+                openFinalReportScreen();
+            } else if (state.currentLevel < 5) {
                 startLevel(state.currentLevel + 1);
             } else {
-                openFinalReportScreen();
+                startFinalQuiz();
             }
         }
 
@@ -1274,7 +1491,7 @@
 
         function showExerciseHint(autoSpeak = false) {
             state.hintUsedCurrent = true;
-            const ex = state.levelsData[state.currentLevel].exercises[state.currentExerciseIdx];
+            const ex = getActiveExercisesList()[state.currentExerciseIdx];
             document.getElementById('exercise-hint-box').classList.remove('hidden');
             document.getElementById('exercise-hint-text').textContent = ex.hint;
             if (autoSpeak) speakText(ex.hint);
@@ -1298,7 +1515,7 @@
         }
 
         /* ==========================================================================
-           INFORME GENERAL DE NIVELES 0 A 5 (DESCARGABLE EN PNG)
+           INFORME GENERAL (NIVELES 0 A 5 + MISIÓN FINAL)
            ========================================================================== */
         function openFinalReportScreen() {
             document.getElementById('screen-welcome').classList.add('hidden');
@@ -1349,10 +1566,35 @@
                 list.appendChild(row);
             });
 
-            drawReportCanvas(totalCorrect, totalCompletedLevels);
+            // FILA DE MISIÓN FINAL TIPO QUIZ
+            const quizRow = document.createElement('div');
+            quizRow.className = 'p-3 rounded-xl bg-amber-50 border-2 border-amber-300 flex items-center justify-between gap-2';
+            const qRes = state.finalQuizResult;
+            const allBaseDone = areAllBaseLevelsCompleted(state.levelProgress);
+
+            if (qRes && qRes.completed) {
+                totalCorrect += qRes.correct;
+            }
+
+            quizRow.innerHTML = `
+                <div>
+                    <div class="font-extrabold text-sm text-amber-950">🏅 Misión Final • Quiz Evaluativo (12 Preguntas)</div>
+                    <div class="text-xs text-slate-700">Diagnóstico integral de lo aprendido en la plataforma</div>
+                </div>
+                <div class="text-right text-xs font-extrabold">
+                    ${qRes && qRes.completed
+                        ? `<span class="text-purple-800 bg-purple-100 px-2.5 py-1 rounded-lg">Quiz: ${qRes.correct}/12 (${qRes.masteryPct}%) • +${qRes.starsEarned}⭐</span>`
+                        : allBaseDone
+                            ? `<span class="text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg">Desbloqueada</span>`
+                            : `<span class="text-slate-600 bg-slate-200 px-2.5 py-1 rounded-lg">🔒 Bloqueada</span>`}
+                </div>
+            `;
+            list.appendChild(quizRow);
+
+            drawReportCanvas(totalCorrect, totalCompletedLevels, !!(qRes && qRes.completed));
         }
 
-        function drawReportCanvas(totalCorrect, totalCompletedLevels) {
+        function drawReportCanvas(totalCorrect, totalCompletedLevels, quizDone) {
             const canvasEl = document.getElementById('report-canvas');
             const ctxEl = canvasEl.getContext('2d');
             const w = canvasEl.width;
@@ -1369,18 +1611,18 @@
             ctxEl.strokeRect(20, 20, w - 40, h - 40);
 
             ctxEl.fillStyle = '#FDE047';
-            ctxEl.font = 'bold 28px Fredoka, sans-serif';
+            ctxEl.font = 'bold 26px Fredoka, sans-serif';
             ctxEl.textAlign = 'center';
-            ctxEl.fillText('INFORME DE PROGRESO • NIVELES 0 A 5', w / 2, 82);
+            ctxEl.fillText('INFORME DE PROGRESO • NIVELES 0 A 5 + MISIÓN FINAL', w / 2, 82);
 
             ctxEl.fillStyle = '#34D399';
             ctxEl.font = 'bold 38px Fredoka, sans-serif';
             ctxEl.fillText(state.studentName.toUpperCase(), w / 2, 145);
 
             ctxEl.fillStyle = '#FFFFFF';
-            ctxEl.font = 'bold 24px Fredoka, sans-serif';
-            ctxEl.fillText(`Niveles completados: ${totalCompletedLevels} de 6 • Estrellas actuales: ${state.stars} ⭐`, w / 2, 215);
-            ctxEl.fillText(`Aciertos acumulados: ${totalCorrect} de ${totalCompletedLevels * 10 || 60}`, w / 2, 260);
+            ctxEl.font = 'bold 23px Fredoka, sans-serif';
+            ctxEl.fillText(`Niveles completados: ${totalCompletedLevels} de 6 • Quiz Final: ${quizDone ? `${state.finalQuizResult.masteryPct}%` : 'Pendiente'}`, w / 2, 212);
+            ctxEl.fillText(`Aciertos acumulados: ${totalCorrect} • Estrellas actuales: ${state.stars} ⭐`, w / 2, 258);
 
             const fecha = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'long', year: 'numeric' });
             ctxEl.fillStyle = '#BAE6FD';
@@ -1392,7 +1634,7 @@
             const canvasEl = document.getElementById('report-canvas');
             const link = document.createElement('a');
             const safeName = state.studentName.replace(/[^a-zA-Z0-9_-]/g, '_');
-            link.download = `Informe_Niveles_0_a_5_${safeName}.png`;
+            link.download = `Informe_Odisea_Mision_Final_${safeName}.png`;
             link.href = canvasEl.toDataURL('image/png');
             link.click();
         }
