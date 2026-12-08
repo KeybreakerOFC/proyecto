@@ -182,7 +182,7 @@
             <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto -mt-16 mb-3 bg-indigo-950 rounded-full p-2 border-4 border-amber-400 shadow-xl flex items-center justify-center leo-float" id="welcome-leo-svg"></div>
 
             <span class="inline-block bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase tracking-wider border border-indigo-200">
-                🚀 Odisea Matemática • Misión 0 + 14 Niveles
+                🚀 Odisea Matemática • Misión 0 (10 Retos) + 14 Niveles
             </span>
 
             <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2 leading-tight">
@@ -205,7 +205,7 @@
                     class="w-full text-center text-2xl sm:text-3xl font-bold text-indigo-950 bg-amber-50/90 border-4 border-amber-400 focus:border-indigo-500 focus:bg-white rounded-2xl py-3.5 px-4 outline-none shadow-inner transition-all placeholder:text-slate-400 placeholder:font-normal placeholder:text-lg"
                 />
                 <p id="name-error-msg" class="hidden text-rose-600 font-bold text-sm mt-2">
-                    👆 ¡Por favor escribe tu nombre para que Leo pueda llamarte!
+                    👆 ¡Por favor escribe tu nombre para comenzar!
                 </p>
             </div>
 
@@ -265,51 +265,48 @@
     </section>
 
     <!-- ==========================================================================
-         PANTALLA 2.5: MISIÓN CERO (EXPLORACIÓN DIAGNÓSTICA SIN NEGRITAS NI PISTAS)
+         PANTALLA 2.5: MISIÓN CERO (10 PREGUNTAS: IDENTIFICAR SUMA O RESTA)
          ========================================================================== -->
     <section id="screen-mission-zero" class="hidden min-h-screen w-full flex-col items-center justify-center p-4 bg-gradient-to-b from-sky-950 via-indigo-950 to-slate-900 text-white">
         <div class="max-w-2xl w-full bg-white text-slate-900 rounded-[2rem] p-5 sm:p-8 border-4 border-cyan-400 shadow-2xl">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                 <span class="bg-cyan-100 text-cyan-900 border border-cyan-300 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full uppercase">
-                    🧭 Misión Cero • Radar Matemático
+                    🧭 Misión Cero • ¿Suma o Resta?
                 </span>
                 <span id="m0-progress-badge" class="bg-indigo-100 text-indigo-900 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full">
-                    Pregunta 1 de 3
+                    Pregunta 1 de 10
                 </span>
             </div>
 
             <div class="comic-bubble p-4 sm:p-5 flex items-center gap-3.5 mb-5">
                 <div id="m0-leo-svg" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-indigo-950 border-3 border-amber-400 p-1 flex-shrink-0 leo-float"></div>
                 <div class="flex-1">
-                    <!-- Sin negritas ni resaltados en el enunciado ni en las respuestas -->
                     <p id="m0-question-text" class="text-lg sm:text-2xl font-medium text-slate-800 leading-snug"></p>
                     <p id="m0-sub-hint" class="text-xs sm:text-sm font-normal text-indigo-700 mt-1">
-                        Elige la respuesta que creas correcta. Si te equivocas, Leo te explicará cómo hacerlo.
+                        Lee si se gana o se gasta y elige si el problema es de Suma o Resta.
                     </p>
                 </div>
             </div>
 
-            <!-- Opciones con tipografía uniforme (font-semibold) para no delatar la correcta -->
             <div id="m0-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
-            <!-- Panel de explicación amigable cuando el niño se equivoca en Misión Cero -->
             <div id="m0-explanation-box" class="hidden mt-4 bg-amber-50 border-3 border-amber-400 rounded-2xl p-4 text-slate-900">
                 <div class="flex items-center gap-2 text-amber-900 font-bold text-base sm:text-lg mb-1">
                     <span>💡</span>
-                    <span id="m0-explanation-title">¡Veamos juntos cómo se resuelve!</span>
+                    <span id="m0-explanation-title">Explicación</span>
                 </div>
                 <p id="m0-explanation-text" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed"></p>
                 <button onclick="advanceMissionZeroAfterFeedback()" class="btn-3d btn-emerald w-full py-3 rounded-xl text-base sm:text-lg font-bold mt-3">
-                    Entendido, siguiente pregunta ➔
+                    Siguiente pregunta ➔
                 </button>
             </div>
 
             <div class="mt-5 flex items-center justify-between gap-2">
                 <button onclick="speakMissionZeroQuestion()" class="btn-3d btn-blue px-4 py-2.5 rounded-2xl font-bold text-sm flex items-center gap-1.5">
-                    <span>🔊</span> <span>Escuchar pregunta</span>
+                    <span>🔊</span> <span>Escuchar problema</span>
                 </button>
                 <span id="m0-live-score" class="text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl">
-                    Aciertos iniciales: 0 / 3
+                    Aciertos: 0 / 10
                 </span>
             </div>
         </div>
@@ -333,7 +330,7 @@
                     </div>
                     <div class="hidden md:flex bg-cyan-50 border-2 border-cyan-200 text-cyan-900 px-2.5 py-1 rounded-2xl font-bold text-xs items-center gap-1">
                         <span>🧭</span>
-                        <span id="hud-m0-tag">M0: 0/3</span>
+                        <span id="hud-m0-tag">M0: 0/10</span>
                     </div>
                 </div>
 
@@ -349,7 +346,7 @@
                         <span id="hud-stars">0</span>
                     </div>
 
-                    <button onclick="speakCurrentProblem()" title="Escuchar de nuevo el problema" class="btn-3d btn-blue px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
+                    <button onclick="speakCurrentProblem()" title="Escuchar el problema" class="btn-3d btn-blue px-3 py-1.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-1">
                         <span>🔊</span>
                         <span class="hidden sm:inline">Escuchar</span>
                     </button>
@@ -385,7 +382,7 @@
                     </span>
                     <div class="flex items-center gap-1.5">
                         <button onclick="triggerEncouragementVoice(true)" class="text-xs font-bold bg-pink-100 hover:bg-pink-200 text-pink-900 px-2.5 py-1 rounded-xl border border-pink-300 flex items-center gap-1">
-                            <span>💖</span> <span>Ánimo de Leo</span>
+                            <span>💖</span> <span>Ánimo</span>
                         </button>
                         <button onclick="openVisualHint(false)" class="btn-3d btn-amber text-xs font-extrabold px-3 py-1 rounded-xl flex items-center gap-1">
                             <span>💡</span> <span>¡Pista Visual!</span>
@@ -396,7 +393,7 @@
                 <div id="problem-bubble-text" class="text-base sm:text-xl font-bold text-slate-800 leading-snug"></div>
 
                 <div id="leo-mini-feedback" class="text-xs sm:text-sm font-semibold text-indigo-700 mt-1">
-                    ✨ Escucha a Leo y resuelve el reto.
+                    ✨ Escucha el problema y resuelve el reto.
                 </div>
             </div>
         </div>
@@ -406,7 +403,7 @@
                 <div class="flex items-center gap-2">
                     <span class="text-xl">💡</span>
                     <span id="hint-header-title" class="font-extrabold text-sky-950 text-sm sm:text-base">
-                        Pista Visual de Leo:
+                        Explicación y Pista Visual:
                     </span>
                 </div>
                 <button onclick="closeVisualHint()" class="bg-sky-200 hover:bg-sky-300 text-sky-950 px-3 py-0.5 rounded-xl font-bold text-xs sm:text-sm">
@@ -496,7 +493,7 @@
                 </div>
                 <div class="bg-purple-50 border-2 border-purple-300 rounded-2xl p-3">
                     <div class="text-2xl sm:text-3xl">🧭</div>
-                    <div id="final-m0-val" class="text-xl sm:text-3xl font-extrabold text-purple-800 mt-0.5">0/3</div>
+                    <div id="final-m0-val" class="text-xl sm:text-3xl font-extrabold text-purple-800 mt-0.5">0/10</div>
                     <div class="text-xs font-bold text-purple-700 uppercase">Misión Cero</div>
                 </div>
             </div>
@@ -570,29 +567,78 @@
         }
 
         /* ==========================================================================
-           MISIÓN CERO: 3 PREGUNTAS DIAGNÓSTICAS CON EXPLICACIÓN EN CASO DE ERROR
+           MISIÓN CERO: 10 PREGUNTAS (GANAR O GASTAR -> IDENTIFICAR SUMA O RESTA)
            ========================================================================== */
         const MISSION_ZERO_QUESTIONS = [
             {
-                prompt: (name) => `${name}, si tienes 7 estrellas y ganas 5 estrellas más, ¿cuántas estrellas tienes?`,
-                speech: (name) => `${name}, primera pregunta de la Misión Cero: si tienes 7 estrellas y ganas 5 estrellas más, ¿cuántas estrellas tienes?`,
-                options: [10, 12, 13, 9],
-                ans: 12,
-                explanation: (name, chosen) => `Elegiste ${chosen}, pero como ganaste 5 estrellas más, debemos sumar 7 + 5. Si cuentas 5 pasos después del 7 (8, 9, 10, 11, 12), el resultado correcto es 12.`
+                prompt: (name) => `${name}, tenías 15 monedas y ganaste 8 monedas más. ¿Este problema es de Suma o de Resta?`,
+                speech: () => `Tenías 15 monedas y ganaste 8 monedas más. ¿Este problema es de Suma o de Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Suma',
+                explanation: (chosen) => `Elegiste ${chosen}, pero como ganaste 8 monedas más, la cantidad aumenta y se junta con lo que tenías. Por eso es una Suma.`
             },
             {
-                prompt: (name) => `${name}, si hay 18 dulces y te comes 6 dulces, ¿cuántos dulces quedan?`,
-                speech: (name) => `Segunda pregunta de diagnóstico, ${name}: si hay 18 dulces y te comes 6 dulces, ¿cuántos dulces quedan?`,
-                options: [11, 14, 12, 24],
-                ans: 12,
-                explanation: (name, chosen) => `Elegiste ${chosen}, pero al comerte 6 dulces quedan menos, así que debemos restar 18 menos 6. A 8 unidades le quitamos 6 y quedan 2, más la decena (10) son 12 dulces.`
+                prompt: (name) => `${name}, tenías 20 stickers y gastaste 6 stickers en tu cuaderno. ¿Es Suma o Resta?`,
+                speech: () => `Tenías 20 stickers y gastaste 6 stickers en tu cuaderno. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Resta',
+                explanation: (chosen) => `Elegiste ${chosen}, pero como gastaste 6 stickers, estás quitando y quedan menos en total. Por eso es una Resta.`
             },
             {
-                prompt: (name) => `${name}, ¿qué número completa esta secuencia: 10, 20, 30, ___?`,
-                speech: (name) => `Última pregunta de la Misión Cero, ${name}: ¿qué número sigue en 10, 20, 30?`,
-                options: [35, 50, 40, 25],
-                ans: 40,
-                explanation: (name, chosen) => `Elegiste ${chosen}, pero fíjate que los números van saltando de 10 en 10: 10, luego 20, luego 30, y si sumamos 10 más a 30 llegamos al 40.`
+                prompt: (name) => `${name}, ahorraste 12 fichas y hoy ganaste 9 fichas en un juego. ¿Qué operación debes hacer?`,
+                speech: () => `Ahorraste 12 fichas y hoy ganaste 9 fichas en un juego. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Suma',
+                explanation: (chosen) => `Elegiste ${chosen}, pero ganar 9 fichas significa agregar más a las que ya tenías. Eso corresponde a una Suma.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 30 puntos y gastaste 10 puntos para comprar un escudo. ¿Es Suma o Resta?`,
+                speech: () => `Tenías 30 puntos y gastaste 10 puntos para comprar un escudo. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Resta',
+                explanation: (chosen) => `Elegiste ${chosen}, pero gastar 10 puntos reduce los puntos que tenías al principio. Por eso es una Resta.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 14 caramelos y ganaste 7 caramelos más por ayudar. ¿Suma o Resta?`,
+                speech: () => `Tenías 14 caramelos y ganaste 7 caramelos más por ayudar. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Suma',
+                explanation: (chosen) => `Elegiste ${chosen}, pero cuando ganas caramelos se suman a los que ya tenías y el total crece. Es una Suma.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 25 soles o pesos y gastaste 9 en un jugo. ¿Qué operación corresponde?`,
+                speech: () => `Tenías 25 y gastaste 9 en un jugo. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Resta',
+                explanation: (chosen) => `Elegiste ${chosen}, pero al gastar 9 estás sacando dinero de tu total y te queda menos. Eso es una Resta.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 18 estrellas y ganaste 12 estrellas en la misión. ¿Es Suma o Resta?`,
+                speech: () => `Tenías 18 estrellas y ganaste 12 estrellas en la misión. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Suma',
+                explanation: (chosen) => `Elegiste ${chosen}, pero ganar 12 estrellas significa añadir más estrellas a las 18 iniciales. Es una Suma.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 40 láminas y gastaste 15 láminas regalando a tus amigos. ¿Suma o Resta?`,
+                speech: () => `Tenías 40 láminas y gastaste 15 láminas regalando a tus amigos. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Resta',
+                explanation: (chosen) => `Elegiste ${chosen}, pero al gastar o entregar 15 láminas disminuyen las que tenías. Por eso es una Resta.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 11 globos y ganaste 6 globos más en la feria. ¿Qué operación es?`,
+                speech: () => `Tenías 11 globos y ganaste 6 globos más en la feria. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Suma',
+                explanation: (chosen) => `Elegiste ${chosen}, pero ganar 6 globos agrega más unidades a los 11 globos. Se resuelve con una Suma.`
+            },
+            {
+                prompt: (name) => `${name}, tenías 50 monedas espaciales y gastaste 20 en combustible. ¿Es Suma o Resta?`,
+                speech: () => `Tenías 50 monedas espaciales y gastaste 20 en combustible. ¿Es Suma o Resta?`,
+                options: ['Suma', 'Resta'],
+                ans: 'Resta',
+                explanation: (chosen) => `Elegiste ${chosen}, pero gastar 20 monedas significa quitar esa cantidad de las 50 que tenías. Es una Resta.`
             }
         ];
 
@@ -607,11 +653,11 @@
                 title: 'Pac-Mate en el Laberinto',
                 banner: '🕹️ Mueve a Pac-Leo por el laberinto y cómete al fantasma con el resultado correcto',
                 getProblemHTML: (name) => `¡Hola <strong class="text-indigo-600">${name}</strong>! En el laberinto Pac-Leo recolectó <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">24 semillas</strong> y luego encontró <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 semillas más</strong>. ¿Cuántas semillas tiene en total?`,
-                getSpeech: (name) => `¡En el laberinto, ${name}, Pac-Leo recolectó 24 semillas y encontró 15 más. ¿Cuántas tiene en total?`,
+                getSpeech: () => `En el laberinto, Pac-Leo recolectó 24 semillas y luego encontró 15 semillas más. ¿Cuántas semillas tiene en total?`,
                 num1: 24, num2: 15, op: '+', ans: 39,
                 options: [39, 29, 49],
                 itemEmoji: '🌱',
-                hintText: (name) => `${name}, sumamos 24 + 15: 20 + 10 = 30 y 4 + 5 = 9. ¡Son 39!`
+                hintText: () => `Sumamos 24 + 15: 20 + 10 = 30 y 4 + 5 = 9. El resultado correcto es 39.`
             },
             {
                 id: 2,
@@ -620,11 +666,11 @@
                 title: 'Burbujas Cósmicas Rebotando',
                 banner: '🫧 ¡Toca o haz clic sobre el círculo que rebota con la respuesta correcta!',
                 getProblemHTML: (name) => `¡Mira <strong class="text-indigo-600">${name}</strong>! Flotan <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">32 burbujas azules</strong> y <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">16 burbujas rosas</strong>. ¿Cuántas burbujas flotan en total?`,
-                getSpeech: (name) => `${name}, flotan 32 burbujas azules y 16 rosas. ¿Cuántas hay en total? ¡Toca la burbuja correcta!`,
+                getSpeech: () => `Flotan 32 burbujas azules y 16 burbujas rosas. ¿Cuántas burbujas flotan en total?`,
                 num1: 32, num2: 16, op: '+', ans: 48,
                 options: [48, 38, 46, 52, 28],
                 itemEmoji: '🫧',
-                hintText: (name) => `${name}, sumamos 32 + 16: 30 + 10 = 40 y 2 + 6 = 8. ¡Busca el 48!`
+                hintText: () => `Sumamos 32 + 16: 30 + 10 = 40 y 2 + 6 = 8. El resultado correcto es 48.`
             },
             {
                 id: 3,
@@ -633,11 +679,11 @@
                 title: 'Topos Galácticos en la Luna',
                 banner: '🔨 ¡Toca al marcianito que asoma del cráter con el cartel correcto!',
                 getProblemHTML: (name) => `¡Atención <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">48 rocas lunares</strong> y se llevaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">15 rocas</strong>. ¿Cuántas rocas quedan?`,
-                getSpeech: (name) => `${name}, había 48 rocas lunares y se llevaron 15. ¿Cuántas quedan?`,
+                getSpeech: () => `Había 48 rocas lunares y se llevaron 15 rocas. ¿Cuántas rocas quedan?`,
                 num1: 48, num2: 15, op: '-', ans: 33,
                 options: [33, 43, 23, 35],
                 itemEmoji: '🪨',
-                hintText: (name) => `${name}, restamos 48 menos 15: a 48 le quitamos 10 (38) y luego 5. ¡Quedan 33!`
+                hintText: () => `Restamos 48 menos 15: a 48 le quitamos 10 quedan 38, y al quitar 5 más quedan 33.`
             },
             {
                 id: 4,
@@ -646,11 +692,11 @@
                 title: 'Lluvia de Meteoritos Dorados',
                 banner: '🛸 Mueve la nave de Leo para atrapar el meteorito con el resultado correcto',
                 getProblemHTML: (name) => `¡Piloto <strong class="text-indigo-600">${name}</strong>! Tenías <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">56 cristales</strong> y usaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">24 cristales</strong>. ¿Cuántos cristales quedan?`,
-                getSpeech: (name) => `Piloto ${name}, tenías 56 cristales y usaste 24. ¿Cuántos quedan?`,
+                getSpeech: () => `Tenías 56 cristales y usaste 24 cristales. ¿Cuántos cristales quedan?`,
                 num1: 56, num2: 24, op: '-', ans: 32,
                 options: [32, 42, 22, 36],
                 itemEmoji: '💎',
-                hintText: (name) => `${name}, restamos 56 - 24: 50 - 20 = 30 y 6 - 4 = 2. ¡Atrapa el 32!`
+                hintText: () => `Restamos 56 menos 24: 50 menos 20 son 30, y 6 menos 4 son 2. Quedan 32 cristales.`
             },
             {
                 id: 5,
@@ -659,12 +705,12 @@
                 title: 'Detective Láser (Dato Intruso)',
                 banner: '🕵️ Fase 1: Dispara al DATO INTRUSO. Fase 2: Dispara al resultado correcto.',
                 getProblemHTML: (name) => `¡Ojo de detective, <strong class="text-indigo-600">${name}</strong>! Hay <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">25 baterías verdes</strong>, <span id="intruder-span" class="bg-amber-200 text-amber-950 px-2 rounded-lg font-extrabold">🐱 4 gatos durmiendo</span> y <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">13 baterías más</strong>. ¿Cuántas baterías hay?`,
-                getSpeech: (name) => `Detective ${name}, hay 25 baterías verdes, 4 gatos durmiendo y 13 baterías más. Primero elimina los 4 gatos intrusos.`,
+                getSpeech: () => `Hay 25 baterías verdes, 4 gatos durmiendo y 13 baterías más. ¿Cuántas baterías hay?`,
                 num1: 25, num2: 13, op: '+', ans: 38,
                 intruderLabel: '🐱 4 gatos',
                 options: [38, 28, 42],
                 itemEmoji: '🔋',
-                hintText: (name) => `${name}, los 4 gatos no cuentan; suma las baterías: 25 + 13 = 38.`
+                hintText: () => `Los 4 gatos no son baterías, son el dato intruso. Sumamos solo las baterías: 25 + 13 = 38.`
             },
             {
                 id: 6,
@@ -674,13 +720,13 @@
                 banner: '🐸 ¡Toca el nenúfar del Paso 1 y luego el del Paso 2 para cruzar el río!',
                 getProblemHTML: (name) => `<span class="text-purple-700 font-extrabold">[Paso 1 de 2]</span> <strong class="text-indigo-600">${name}</strong>, tenías <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">20 monedas</strong> y ganaste <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">15 más</strong>. ¿Cuántas tienes?`,
                 getProblemStep2HTML: (name) => `<span class="text-emerald-700 font-extrabold">[Paso 2 de 2]</span> ¡Genial <strong class="text-indigo-600">${name}</strong>! Tienes <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">35 monedas</strong> y gastas <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">12 monedas</strong>. ¿Cuántas quedan?`,
-                getSpeech: (name) => `Paso 1, ${name}: tenías 20 monedas y ganaste 15 más. ¿A qué nenúfar saltas primero?`,
-                getSpeechStep2: (name) => `Paso 2, ${name}: tienes 35 monedas y gastas 12. ¿Cuántas quedan?`,
+                getSpeech: () => `Paso 1: tenías 20 monedas y ganaste 15 monedas más. ¿Cuántas tienes ahora?`,
+                getSpeechStep2: () => `Paso 2: tienes 35 monedas y gastas 12 monedas. ¿Cuántas monedas quedan?`,
                 num1: 20, num2: 15, op: '+', ans: 35,
                 step1Options: [35, 25, 45],
                 step2: { num1: 35, num2: 12, op: '-', ans: 23, options: [23, 33, 27] },
                 itemEmoji: '🪙',
-                hintText: (name) => `${name}, Paso 1: 20 + 15 = 35. Paso 2: 35 - 12 = 23.`
+                hintText: () => `En el Paso 1 sumamos 20 + 15 = 35. En el Paso 2 restamos 35 - 12 = 23.`
             },
             {
                 id: 7,
@@ -689,11 +735,11 @@
                 title: 'La Grúa Espacial Arcade',
                 banner: '🏗️ Mueve la garra y presiona "¡BAJAR GARRA!" sobre la esfera correcta',
                 getProblemHTML: (name) => `¡Turno de la grúa, <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">34 peluches</strong> y pusieron <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">22 peluches más</strong>. ¿Cuántos hay ahora?`,
-                getSpeech: (name) => `${name}, había 34 peluches y pusieron 22 más. ¿Cuántos hay ahora?`,
+                getSpeech: () => `Había 34 peluches y pusieron 22 peluches más. ¿Cuántos peluches hay ahora?`,
                 num1: 34, num2: 22, op: '+', ans: 56,
                 options: [46, 56, 66, 52],
                 itemEmoji: '🧸',
-                hintText: (name) => `${name}, suma 34 + 22: 30 + 20 = 50 y 4 + 2 = 6. ¡Es 56!`
+                hintText: () => `Sumamos 34 + 22: 30 + 20 = 50 y 4 + 2 = 6. El total es 56.`
             },
             {
                 id: 8,
@@ -702,11 +748,11 @@
                 title: 'Carrera Turbo de Karts',
                 banner: '🏎️ ¡Cambia de carril para cruzar el portal con la respuesta correcta!',
                 getProblemHTML: (name) => `¡Acelera <strong class="text-indigo-600">${name}</strong>! La pista mide <strong class="bg-sky-100 text-sky-800 px-2 rounded-lg">67 km</strong> y ya avanzaste <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">25 km</strong>. ¿Cuántos kilómetros faltan?`,
-                getSpeech: (name) => `${name}, la pista mide 67 kilómetros y ya avanzaste 25. ¿Cuántos faltan?`,
+                getSpeech: () => `La pista mide 67 kilómetros y ya avanzaste 25 kilómetros. ¿Cuántos kilómetros faltan?`,
                 num1: 67, num2: 25, op: '-', ans: 42,
                 options: [32, 42, 52],
                 itemEmoji: '🏁',
-                hintText: (name) => `${name}, resta 67 - 25: 60 - 20 = 40 y 7 - 5 = 2. ¡Cruza el 42!`
+                hintText: () => `Restamos 67 menos 25: 60 menos 20 son 40, y 7 menos 5 son 2. Faltan 42 kilómetros.`
             },
             {
                 id: 9,
@@ -715,11 +761,11 @@
                 title: 'Globos Aerostáticos del Cielo',
                 banner: '🎈 ¡Toca el globo aerostático que sube con la respuesta correcta!',
                 getProblemHTML: (name) => `¡Mira el cielo, <strong class="text-indigo-600">${name}</strong>! Subieron <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">31 globos dorados</strong> y luego <strong class="bg-amber-100 text-amber-900 px-2 rounded-lg">18 globos más</strong>. ¿Cuántos globos vuelan?`,
-                getSpeech: (name) => `${name}, subieron 31 globos dorados y 18 más. ¿Cuántos vuelan en total?`,
+                getSpeech: () => `Subieron 31 globos dorados y luego 18 globos más. ¿Cuántos globos vuelan en total?`,
                 num1: 31, num2: 18, op: '+', ans: 49,
                 options: [49, 39, 59, 47],
                 itemEmoji: '🎈',
-                hintText: (name) => `${name}, suma 31 + 18: 30 + 10 = 40 y 1 + 8 = 9. ¡Toca el 49!`
+                hintText: () => `Sumamos 31 + 18: 30 + 10 = 40 y 1 + 8 = 9. Vuelan 49 globos.`
             },
             {
                 id: 10,
@@ -728,11 +774,11 @@
                 title: 'Pinball del Guardián Cósmico',
                 banner: '⚡ ¡Apunta y lanza la esfera hacia el cristal con el resultado correcto!',
                 getProblemHTML: (name) => `¡Gran reto, <strong class="text-indigo-600">${name}</strong>! El Guardián tiene <strong class="bg-purple-100 text-purple-900 px-2 rounded-lg">45 estrellas</strong> y tú sumas <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">23 estrellas más</strong>. ¿Cuántas estrellas son?`,
-                getSpeech: (name) => `${name}, el Guardián tiene 45 estrellas y tú sumas 23 más. ¿Cuántas estrellas son en total?`,
+                getSpeech: () => `Hay 45 estrellas y se suman 23 estrellas más. ¿Cuántas estrellas son en total?`,
                 num1: 45, num2: 23, op: '+', ans: 68,
                 options: [58, 68, 78],
                 itemEmoji: '🌟',
-                hintText: (name) => `${name}, suma 45 + 23: 40 + 20 = 60 y 5 + 3 = 8. ¡Apunta al 68!`
+                hintText: () => `Sumamos 45 + 23: 40 + 20 = 60 y 5 + 3 = 8. El resultado correcto es 68.`
             },
             {
                 id: 11,
@@ -741,8 +787,8 @@
                 title: 'Reto Duolingo: Suma Estelar (A, B, C, D)',
                 banner: '🅰️🅱️🅾️🅳️ Elige la opción correcta A, B, C o D estilo Duolingo',
                 expression: '29 + 14 = ?',
-                getProblemHTML: (name) => `¡Modo Duolingo, <strong class="text-indigo-600">${name}</strong>! Leo reunió <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">29 cometas</strong> y luego <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">14 cometas más</strong>. ¿Cuál opción (A, B, C o D) es correcta?`,
-                getSpeech: (name) => `Modo Duolingo, ${name}: Leo reunió 29 cometas y luego 14 más. ¿Qué opción es la correcta, A, B, C o D?`,
+                getProblemHTML: (name) => `¡Modo Duolingo, <strong class="text-indigo-600">${name}</strong>! Se reunieron <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">29 cometas</strong> y luego <strong class="bg-emerald-100 text-emerald-800 px-2 rounded-lg">14 cometas más</strong>. ¿Cuál opción (A, B, C o D) es correcta?`,
+                getSpeech: () => `Se reunieron 29 cometas y luego 14 cometas más. ¿Cuál opción es correcta, A, B, C o D?`,
                 num1: 29, num2: 14, op: '+', ans: 43,
                 choices: [
                     { letter: 'A', value: 33 },
@@ -751,7 +797,7 @@
                     { letter: 'D', value: 41 }
                 ],
                 itemEmoji: '☄️',
-                hintText: (name) => `${name}, 29 + 14: primero 29 + 10 = 39, y luego 39 + 4 = 43 (Opción B).`
+                hintText: () => `En 29 + 14: primero 29 + 10 = 39, y luego 39 + 4 = 43. La opción correcta es B.`
             },
             {
                 id: 12,
@@ -760,7 +806,7 @@
                 title: 'Conecta Filas: Preguntas y Respuestas',
                 banner: '🔗 Toca una pregunta en la hilera izquierda y su respuesta en la hilera derecha',
                 getProblemHTML: (name) => `¡A conectar, <strong class="text-indigo-600">${name}</strong>! Relaciona cada pregunta de la <strong>hilera izquierda</strong> con su resultado en la <strong>hilera derecha</strong>.`,
-                getSpeech: (name) => `${name}, toca una pregunta de la izquierda y luego su respuesta en la fila de la derecha.`,
+                getSpeech: () => `Relaciona cada pregunta de la hilera izquierda con su respuesta en la hilera derecha.`,
                 num1: 15, num2: 10, op: '+', ans: 25,
                 pairs: [
                     { id: 'p1', question: '15 + 10', answer: '25' },
@@ -768,7 +814,7 @@
                     { id: 'p3', question: '22 + 14', answer: '36' }
                 ],
                 itemEmoji: '🧩',
-                hintText: (name) => `${name}, revisa cada operación por separado: 15+10=25, 30-12=18 y 22+14=36.`
+                hintText: () => `Cada cálculo corresponde a su resultado: 15 + 10 es 25, 30 - 12 es 18 y 22 + 14 es 36.`
             },
             {
                 id: 13,
@@ -778,7 +824,7 @@
                 banner: '🅰️🅱️🅾️🅳️ Selecciona la letra A, B, C o D con el resultado exacto',
                 expression: '74 − 28 = ?',
                 getProblemHTML: (name) => `¡Desafío Duolingo, <strong class="text-indigo-600">${name}</strong>! Había <strong class="bg-sky-100 text-sky-900 px-2 rounded-lg">74 cápsulas</strong> y se enviaron <strong class="bg-rose-100 text-rose-800 px-2 rounded-lg">28 cápsulas</strong>. Elige A, B, C o D.`,
-                getSpeech: (name) => `${name}, había 74 cápsulas y se enviaron 28. ¿Cuál opción es correcta, A, B, C o D?`,
+                getSpeech: () => `Había 74 cápsulas y se enviaron 28 cápsulas. ¿Cuál opción es correcta, A, B, C o D?`,
                 num1: 74, num2: 28, op: '-', ans: 46,
                 choices: [
                     { letter: 'A', value: 54 },
@@ -787,7 +833,7 @@
                     { letter: 'D', value: 56 }
                 ],
                 itemEmoji: '🛸',
-                hintText: (name) => `${name}, a 74 quítale 20 = 54, y luego quítale 8: 54 - 8 = 46 (Opción C).`
+                hintText: () => `A 74 le quitamos 20 quedan 54, y al quitar 8 más quedan 46. La opción correcta es C.`
             },
             {
                 id: 14,
@@ -796,7 +842,7 @@
                 title: 'Gran Final de Conexión: Hileras Cósmicas',
                 banner: '⚡ Relaciona las 3 preguntas de la izquierda con las 3 respuestas de la derecha',
                 getProblemHTML: (name) => `¡Último reto de conexión, <strong class="text-indigo-600">${name}</strong>! Une cada cálculo de la <strong>fila izquierda</strong> con su resultado en la <strong>fila derecha</strong>.`,
-                getSpeech: (name) => `¡Último desafío, ${name}! Relaciona cada pregunta de la izquierda con su respuesta a la derecha.`,
+                getSpeech: () => `Une cada cálculo de la fila izquierda con su respuesta en la fila derecha.`,
                 num1: 40, num2: 16, op: '+', ans: 56,
                 pairs: [
                     { id: 'q1', question: '40 + 16', answer: '56' },
@@ -804,7 +850,7 @@
                     { id: 'q3', question: '19 + 21', answer: '40' }
                 ],
                 itemEmoji: '👑',
-                hintText: (name) => `${name}, calcula paso a paso: 40+16=56, 55-20=35 y 19+21=40.`
+                hintText: () => `Resuelve cada operación: 40 + 16 es 56, 55 - 20 es 35 y 19 + 21 es 40.`
             }
         ];
 
@@ -831,16 +877,16 @@
         };
 
         /* ==========================================================================
-           MOTOR DE VOZ + ÁNIMOS PERIÓDICOS DE LEO
+           MOTOR DE VOZ (SIN NOMBRE DEL ESTUDIANTE; SOLO PROBLEMA Y EXPLICACIÓN)
            ========================================================================== */
         let audioCtx = null;
         let encouragementTimer = null;
 
         const ENCOURAGEMENT_PHRASES = [
-            (name) => `¡Vas súper bien, ${name}! Respira tranquilo y sigue explorando.`,
-            (name) => `¡Qué gran concentración tienes, ${name}! Leo cree en ti.`,
-            (name) => `¡No hay prisa, ${name}! Cada paso que das te hace más fuerte en matemáticas.`,
-            (name) => `¡Excelente actitud, ${name}! Si necesitas ayuda, toca ¡Pista Visual!.`
+            () => `Sigue adelante, vas muy bien. Respira tranquilo y revisa los números.`,
+            () => `Tómate tu tiempo para calcular con calma. ¡Tú puedes!`,
+            () => `Cada intento te ayuda a aprender. Si lo necesitas, usa la pista visual.`,
+            () => `Buen trabajo concentrándote en el problema.`
         ];
 
         function initAudioContext() {
@@ -896,7 +942,7 @@
                     const utter = new SpeechSynthesisUtterance(clean);
                     if (state.preferredVoice) utter.voice = state.preferredVoice;
                     utter.lang = state.preferredVoice ? state.preferredVoice.lang : 'es-MX';
-                    utter.pitch = 1.14;
+                    utter.pitch = 1.12;
                     utter.rate = 0.96;
 
                     utter.onstart = () => {
@@ -918,8 +964,8 @@
         function triggerEncouragementVoice(isManual = false) {
             if (state.levelTransitionLock) return;
             const phraseFn = ENCOURAGEMENT_PHRASES[Math.floor(Math.random() * ENCOURAGEMENT_PHRASES.length)];
-            const msg = phraseFn(state.studentName);
-            document.getElementById('leo-mini-feedback').textContent = `💖 Leo: "${msg}"`;
+            const msg = phraseFn();
+            document.getElementById('leo-mini-feedback').textContent = `💖 ${msg}`;
             if (isManual) playSound('jump');
             speakFriendlyText(msg);
         }
@@ -931,7 +977,7 @@
                 if (gameVisible && !state.levelTransitionLock) {
                     triggerEncouragementVoice(false);
                 }
-            }, 26000);
+            }, 28000);
         }
 
         function stopEncouragementLoop() {
@@ -1127,7 +1173,7 @@
             cut.classList.remove('hidden');
             cut.classList.add('flex');
 
-            const introMessage = `¡Hola ${state.studentName}! Vengo desde el Planeta Numeralia. Primero haremos la Misión Cero para ver qué sabes y armar tu ruta ideal de 14 niveles. ¿Listo, ${state.studentName}?`;
+            const introMessage = `¡Hola ${state.studentName}! Vengo desde el Planeta Numeralia. Primero haremos la Misión Cero de 10 preguntas para identificar si es Suma o Resta.`;
 
             const speechEl = document.getElementById('cutscene-speech-text');
             speechEl.textContent = '';
@@ -1142,11 +1188,11 @@
                 }
             }, 26);
 
-            speakFriendlyText(introMessage);
+            speakFriendlyText(`Comienza la Misión Cero con 10 preguntas para identificar si el problema es de Suma o de Resta.`);
         }
 
         function replayCutsceneVoice() {
-            speakFriendlyText(`¡Hola ${state.studentName}! Primero haremos la Misión Cero para ver qué sabes y preparar tus 14 niveles.`);
+            speakFriendlyText(`Comienza la Misión Cero con 10 preguntas para identificar si el problema es de Suma o de Resta.`);
         }
 
         function finishIntroAndStartMissionZero() {
@@ -1167,7 +1213,7 @@
         }
 
         /* ==========================================================================
-           LÓGICA DE MISIÓN CERO (SIN NEGRITAS EN RESPUESTAS Y CON EXPLICACIÓN AL FALLAR)
+           LÓGICA DE MISIÓN CERO (10 PREGUNTAS: SUMA O RESTA)
            ========================================================================== */
         function renderMissionZeroQuestion() {
             state.m0AnsweredCurrent = false;
@@ -1175,13 +1221,12 @@
 
             document.getElementById('m0-progress-badge').textContent = `Pregunta ${state.m0Index + 1} de ${MISSION_ZERO_QUESTIONS.length}`;
             document.getElementById('m0-question-text').textContent = q.prompt(state.studentName);
-            document.getElementById('m0-live-score').textContent = `Aciertos iniciales: ${state.m0Score} / ${MISSION_ZERO_QUESTIONS.length}`;
+            document.getElementById('m0-live-score').textContent = `Aciertos: ${state.m0Score} / ${MISSION_ZERO_QUESTIONS.length}`;
             document.getElementById('m0-explanation-box').classList.add('hidden');
 
             const grid = document.getElementById('m0-options-grid');
             grid.innerHTML = '';
 
-            // Todos los botones comparten estilo neutro y mismo grosor (font-semibold)
             q.options.forEach((opt) => {
                 const btn = document.createElement('button');
                 btn.type = 'button';
@@ -1192,12 +1237,12 @@
                 grid.appendChild(btn);
             });
 
-            speakFriendlyText(q.speech(state.studentName));
+            speakFriendlyText(q.speech());
         }
 
         function speakMissionZeroQuestion() {
             const q = MISSION_ZERO_QUESTIONS[state.m0Index];
-            speakFriendlyText(q.speech(state.studentName));
+            speakFriendlyText(q.speech());
         }
 
         function handleMissionZeroAnswer(chosen, clickedBtn) {
@@ -1210,7 +1255,7 @@
 
             allBtns.forEach(b => {
                 b.disabled = true;
-                if (Number(b.dataset.value) === q.ans) {
+                if (b.dataset.value === q.ans) {
                     b.className = 'py-4 px-5 rounded-2xl text-2xl font-semibold bg-emerald-500 text-white border-2 border-emerald-700 flex items-center justify-center gap-2';
                 } else if (b === clickedBtn && !isRight) {
                     b.className = 'py-4 px-5 rounded-2xl text-2xl font-semibold bg-rose-500 text-white border-2 border-rose-700 flex items-center justify-center gap-2';
@@ -1223,27 +1268,25 @@
 
             if (isRight) {
                 state.m0Score += 1;
-                state.score += 25;
+                state.score += 20;
                 state.stars += 1;
                 playSound('pop');
-                fireConfetti(30);
-                document.getElementById('m0-live-score').textContent = `Aciertos iniciales: ${state.m0Score} / ${MISSION_ZERO_QUESTIONS.length}`;
-                speakFriendlyText(`¡Muy bien, ${state.studentName}! La respuesta ${q.ans} es correcta.`);
+                fireConfetti(25);
+                document.getElementById('m0-live-score').textContent = `Aciertos: ${state.m0Score} / ${MISSION_ZERO_QUESTIONS.length}`;
                 setTimeout(() => {
                     advanceMissionZeroAfterFeedback();
-                }, 1150);
+                }, 850);
             } else {
                 playSound('hint');
                 const expBox = document.getElementById('m0-explanation-box');
-                const expTitle = document.getElementById('m0-explanation-title');
                 const expText = document.getElementById('m0-explanation-text');
-                const explanationStr = q.explanation(state.studentName, chosen);
+                const explanationStr = q.explanation(chosen);
 
-                expTitle.textContent = `¡No pasa nada, ${state.studentName}! Mira cómo se resuelve:`;
                 expText.textContent = explanationStr;
                 expBox.classList.remove('hidden');
 
-                speakFriendlyText(`¡No pasa nada, ${state.studentName}! ${explanationStr}`);
+                // La voz solo dice la explicación cuando se equivoca
+                speakFriendlyText(explanationStr);
             }
         }
 
@@ -1262,9 +1305,8 @@
 
                 document.getElementById('hud-score').textContent = state.score;
                 document.getElementById('hud-stars').textContent = state.stars;
-                document.getElementById('hud-m0-tag').textContent = `M0: ${state.m0Score}/3 (${state.routeLabel})`;
+                document.getElementById('hud-m0-tag').textContent = `M0: ${state.m0Score}/10 (${state.routeLabel})`;
 
-                speakFriendlyText(`¡Terminaste la Misión Cero con ${state.m0Score} de 3 aciertos, ${state.studentName}! Preparé la ${state.routeLabel} para ti.`);
                 loadLevel(0);
                 startEncouragementLoop();
             }
@@ -1275,10 +1317,10 @@
             const medio = ALL_LEVELS_CATALOG.filter(l => l.tier === 'medio');
             const alto = ALL_LEVELS_CATALOG.filter(l => l.tier === 'alto');
 
-            if (state.m0Score <= 1) {
+            if (state.m0Score <= 4) {
                 state.routeLabel = 'Ruta Guiada';
                 state.activeLevels = [...base, ...medio, ...alto];
-            } else if (state.m0Score === 2) {
+            } else if (state.m0Score <= 7) {
                 state.routeLabel = 'Ruta Explorador';
                 state.activeLevels = [
                     base[0], medio[0], base[1], alto[0], base[2], medio[1],
@@ -1337,14 +1379,14 @@
             }
 
             title.textContent = fromGentleError
-                ? `¡No pasa nada, ${state.studentName}! Miremos la pista con bloques:`
-                : `💡 Pista Visual para ${state.studentName}:`;
+                ? 'Explicación paso a paso:'
+                : '💡 Pista Visual:';
 
-            const hintStr = lvl.hintText(state.studentName);
+            const hintStr = lvl.hintText();
             desc.textContent = hintStr;
 
             if (fromGentleError) {
-                speakFriendlyText(`¡Casi, ${state.studentName}! ${hintStr}`);
+                speakFriendlyText(hintStr);
             }
 
             if (op === '+') {
@@ -1410,7 +1452,7 @@
             document.getElementById('problem-bubble-text').innerHTML = lvl.getProblemHTML(state.studentName);
             document.getElementById('arcade-instruction-banner').textContent = lvl.banner;
             document.getElementById('arcade-sub-status').textContent = `Misión ${index + 1} de ${total}`;
-            document.getElementById('leo-mini-feedback').textContent = `✨ ¡Vamos ${state.studentName}! Completa el reto para avanzar.`;
+            document.getElementById('leo-mini-feedback').textContent = `✨ Escucha el problema y resuelve el reto.`;
 
             const pct = Math.round((index / total) * 100);
             document.getElementById('progress-bar-fill').style.width = `${Math.max(7, pct)}%`;
@@ -1445,7 +1487,7 @@
             }
 
             buildTouchControlsForLevel(lvl);
-            speakFriendlyText(lvl.getSpeech(state.studentName));
+            speakFriendlyText(lvl.getSpeech());
         }
 
         function setupDuolingoLevel(lvl) {
@@ -1512,7 +1554,7 @@
                 aBtn.onclick = () => {
                     if (state.matchSolvedIds.includes(pair.id) || state.levelTransitionLock) return;
                     if (!state.matchSelectedLeft) {
-                        triggerGentleWrongChoice('', `Primero toca una pregunta en la fila de la izquierda, ${state.studentName}.`);
+                        triggerGentleWrongChoice('', 'Primero toca una pregunta en la fila de la izquierda.');
                         return;
                     }
                     if (state.matchSelectedLeft === pair.id) {
@@ -1532,7 +1574,7 @@
                             completeCurrentLevel();
                         }
                     } else {
-                        triggerGentleWrongChoice(pair.answer, `Esa respuesta no corresponde a esa pregunta, ${state.studentName}. ¡Inténtalo de nuevo!`);
+                        triggerGentleWrongChoice(pair.answer);
                     }
                 };
                 rightCol.appendChild(aBtn);
@@ -1542,15 +1584,15 @@
         function speakCurrentProblem() {
             const lvl = state.activeLevels[state.levelIndex];
             if (lvl.type === 'river' && mgState.riverStep === 2) {
-                speakFriendlyText(lvl.getSpeechStep2(state.studentName));
+                speakFriendlyText(lvl.getSpeechStep2());
             } else {
-                speakFriendlyText(lvl.getSpeech(state.studentName));
+                speakFriendlyText(lvl.getSpeech());
             }
         }
 
         function triggerGentleWrongChoice(wrongValue, customMessage) {
             playSound('hint');
-            const msg = customMessage || `¡Uy, ${state.studentName}! El ${wrongValue} no es la respuesta. ¡Mira la pista visual de Leo!`;
+            const msg = customMessage || `El ${wrongValue} no es la respuesta correcta. Revisa la explicación.`;
             document.getElementById('leo-mini-feedback').textContent = `💡 ${msg}`;
             openVisualHint(true);
         }
@@ -1587,8 +1629,6 @@
 
             winOverlay.classList.remove('hidden');
             winOverlay.classList.add('flex');
-
-            speakFriendlyText(`¡Excelente trabajo, ${state.studentName}! Superaste este nivel y ganaste 100 puntos.`);
         }
 
         function goToNextLevel() {
@@ -1961,9 +2001,9 @@
                                     r: 35,
                                     color: '#3B82F6'
                                 }));
-                                speakFriendlyText(`¡Eliminaste el dato intruso, ${state.studentName}! Ahora dispara al total correcto.`);
+                                speakFriendlyText(`Ahora dispara al total correcto de baterías.`);
                             } else {
-                                triggerGentleWrongChoice('', `¡Dispara primero al dato intruso: los 4 gatos, ${state.studentName}!`);
+                                triggerGentleWrongChoice('', 'Dispara primero al dato intruso de los 4 gatos.');
                             }
                         } else {
                             if (t.val === lvl.ans) completeCurrentLevel();
@@ -1984,7 +2024,7 @@
                                 mgState.riverStep = 2;
                                 fireConfetti(35);
                                 document.getElementById('problem-bubble-text').innerHTML = lvl.getProblemStep2HTML(state.studentName);
-                                speakFriendlyText(lvl.getSpeechStep2(state.studentName));
+                                speakFriendlyText(lvl.getSpeechStep2());
                             } else {
                                 setTimeout(() => completeCurrentLevel(), 350);
                             }
@@ -2545,14 +2585,12 @@
             document.getElementById('victory-sub-message').textContent = `¡Completaste la Misión Cero y los ${total} niveles en la ${state.routeLabel}!`;
             document.getElementById('final-score-val').textContent = state.score;
             document.getElementById('final-stars-val').textContent = state.stars;
-            document.getElementById('final-m0-val').textContent = `${state.m0Score}/3`;
+            document.getElementById('final-m0-val').textContent = `${state.m0Score}/${MISSION_ZERO_QUESTIONS.length}`;
             document.getElementById('victory-educator-sub').textContent = `${state.studentName}, descarga tu diploma o tómale captura para mostrársela a tu educador.`;
 
             renderDiplomaCanvas();
             playSound('win');
             fireConfetti(140);
-
-            speakFriendlyText(`¡Felicidades, ${state.studentName}! Completaste tu aventura y lograste ${state.score} puntos. ¡Guarda tu puntuación para mostrársela a tu educador!`);
         }
 
         function renderDiplomaCanvas() {
@@ -2589,7 +2627,7 @@
 
             dCtx.fillStyle = '#FFFFFF';
             dCtx.font = '22px Fredoka, sans-serif';
-            dCtx.fillText(`Misión Cero: ${state.m0Score}/3  •  ${state.routeLabel} (${state.activeLevels.length} niveles)`, w / 2, 265);
+            dCtx.fillText(`Misión Cero: ${state.m0Score}/${MISSION_ZERO_QUESTIONS.length}  •  ${state.routeLabel} (${state.activeLevels.length} niveles)`, w / 2, 265);
 
             dCtx.fillStyle = 'rgba(255, 255, 255, 0.12)';
             dCtx.fillRect(120, 295, w - 240, 90);
@@ -2643,7 +2681,7 @@
 
             document.getElementById('map-modal-title').textContent = `Mapa (${state.activeLevels.length} Niveles)`;
             document.getElementById('map-route-caption').textContent =
-                `Misión Cero: ${state.m0Score}/3 aciertos → Orden activo: ${state.routeLabel}`;
+                `Misión Cero: ${state.m0Score}/${MISSION_ZERO_QUESTIONS.length} aciertos → Orden activo: ${state.routeLabel}`;
 
             state.activeLevels.forEach((lvl, idx) => {
                 const isDone = !!state.completedLevels[lvl.id];
